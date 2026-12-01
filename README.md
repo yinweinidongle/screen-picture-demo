@@ -4,7 +4,7 @@
 
 **[打开 Home 展厅](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [English](docs/README.en.md) · [参与贡献](CONTRIBUTING.md) · [路线图](ROADMAP.md)
 
-十三个可交互大屏，用 Three.js、TSL、GLSL 和 D3 展示夜间列车进站、辣椒与番茄植株、市政感知树、超跑风洞、精密机组、立体厂区、地球与运营地图。Home 卡片提供实际截图和实时场景预览，每次只运行一个场景。
+十四个可交互大屏，用 Three.js、TSL、GLSL 和 D3 展示汽车总装、夜间列车进站、辣椒与番茄植株、市政感知树、超跑风洞、精密机组、立体厂区、地球与运营地图。Home 卡片提供实际截图和实时场景预览，每次只运行一个场景。
 
 [![Home 展厅预览](docs/media/home-preview.png)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
 
@@ -14,23 +14,24 @@
 <img src="docs/media/home-mobile-preview.png" alt="手机端单列卡片" width="320">
 </details>
 
-## 体验十三个大屏
+## 体验十四个大屏
 
-| 场景             | 核心交互                                                   | 在线体验                                                                                          |
-| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| 智慧风电         | 透明机舱、部件点选、启停、环绕、线框、爆炸拆解与发电流光   | [wind.html](https://yinweinidongle.github.io/screen-picture-demo/wind.html)                       |
-| 智慧工厂         | 真实三维厂区、建筑点选、日夜扫光、极细发光网格与菲涅耳光   | [factory.html](https://yinweinidongle.github.io/screen-picture-demo/factory.html)                 |
-| 全国人口         | 拖动地球、人口迁徙、分布模式、省级数据与图表交互           | [population.html](https://yinweinidongle.github.io/screen-picture-demo/population.html)           |
-| AI 智能巡检      | 地图厚度与辉光、省份悬停、车辆详情、轨迹回放与事件筛选     | [inspection.html](https://yinweinidongle.github.io/screen-picture-demo/inspection.html)           |
-| 禾境 · 智慧农业  | 温室与农田、模拟灌溉、作物监测、区域指标与农事确认         | [agriculture.html](https://yinweinidongle.github.io/screen-picture-demo/agriculture.html)         |
-| NEXUS · 智慧工业 | 机械臂车间、班次计划、设备效率、工单与维护提醒             | [industry.html](https://yinweinidongle.github.io/screen-picture-demo/industry.html)               |
-| 星屿 · 智慧园区  | 楼宇空间、绿色能源、安防态势、事件确认与对象详情           | [park.html](https://yinweinidongle.github.io/screen-picture-demo/park.html)                       |
-| 全球链路监测     | 地球昼夜切换、跨洲飞线拖尾、地面站聚焦与吞吐趋势           | [earth-link.html](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html)           |
-| 超跑风洞实验室   | 分层车漆与动漫涂装、风洞绕流、时空隧道、雷达与渐变规划路线 | [aero-lab.html](https://yinweinidongle.github.io/screen-picture-demo/aero-lab.html)               |
-| 榕城 · 智慧市政  | 三维感知树、六城区联动、逐时工单流量与现场处置记录         | [civic-pulse.html](https://yinweinidongle.github.io/screen-picture-demo/civic-pulse.html)         |
-| 衡水 · 蔬菜产业  | 番茄果序显影、生育阶段、水肥与出入库监测                   | [verdant-lab.html](https://yinweinidongle.github.io/screen-picture-demo/verdant-lab.html)         |
-| 衡水 · 辣椒产业  | 旋转线框辣椒、切换地块、调节水肥开关和查看气象读数         | [chili-monitor.html](https://yinweinidongle.github.io/screen-picture-demo/chili-monitor.html)     |
-| 望舒站 · 夜行    | 四段运镜、速度与制动图、站台位置、扫描相位与自由观察       | [wangshu-station.html](https://yinweinidongle.github.io/screen-picture-demo/wangshu-station.html) |
+| 场景                | 核心交互                                                   | 在线体验                                                                                          |
+| ------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 智慧风电            | 透明机舱、部件点选、启停、环绕、线框、爆炸拆解与发电流光   | [wind.html](https://yinweinidongle.github.io/screen-picture-demo/wind.html)                       |
+| 智慧工厂            | 真实三维厂区、建筑点选、日夜扫光、极细发光网格与菲涅耳光   | [factory.html](https://yinweinidongle.github.io/screen-picture-demo/factory.html)                 |
+| 全国人口            | 拖动地球、人口迁徙、分布模式、省级数据与图表交互           | [population.html](https://yinweinidongle.github.io/screen-picture-demo/population.html)           |
+| AI 智能巡检         | 地图厚度与辉光、省份悬停、车辆详情、轨迹回放与事件筛选     | [inspection.html](https://yinweinidongle.github.io/screen-picture-demo/inspection.html)           |
+| 禾境 · 智慧农业     | 温室与农田、模拟灌溉、作物监测、区域指标与农事确认         | [agriculture.html](https://yinweinidongle.github.io/screen-picture-demo/agriculture.html)         |
+| NEXUS · 智慧工业    | 机械臂车间、班次计划、设备效率、工单与维护提醒             | [industry.html](https://yinweinidongle.github.io/screen-picture-demo/industry.html)               |
+| 星屿 · 智慧园区     | 楼宇空间、绿色能源、安防态势、事件确认与对象详情           | [park.html](https://yinweinidongle.github.io/screen-picture-demo/park.html)                       |
+| 全球链路监测        | 地球昼夜切换、跨洲飞线拖尾、地面站聚焦与吞吐趋势           | [earth-link.html](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html)           |
+| 超跑风洞实验室      | 分层车漆与动漫涂装、风洞绕流、时空隧道、雷达与渐变规划路线 | [aero-lab.html](https://yinweinidongle.github.io/screen-picture-demo/aero-lab.html)               |
+| 榕城 · 智慧市政     | 三维感知树、六城区联动、逐时工单流量与现场处置记录         | [civic-pulse.html](https://yinweinidongle.github.io/screen-picture-demo/civic-pulse.html)         |
+| 衡水 · 蔬菜产业     | 番茄果序显影、生育阶段、水肥与出入库监测                   | [verdant-lab.html](https://yinweinidongle.github.io/screen-picture-demo/verdant-lab.html)         |
+| 衡水 · 辣椒产业     | 旋转线框辣椒、切换地块、调节水肥开关和查看气象读数         | [chili-monitor.html](https://yinweinidongle.github.io/screen-picture-demo/chili-monitor.html)     |
+| 望舒站 · 夜行       | 四段运镜、速度与制动图、站台位置、扫描相位与自由观察       | [wangshu-station.html](https://yinweinidongle.github.io/screen-picture-demo/wangshu-station.html) |
+| 智能制造 · 总装车间 | 七机位巡航、六轴机械臂、滑橇位移和漆膜覆盖                 | [assembly-hall.html](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)     |
 
 ### 01 / 智慧风电
 
@@ -96,6 +97,12 @@ WS 700 驶入 02 站台时，车速曲线与剩余距离随列车同步变化。
 
 [![望舒站实时三维画面，半透明列车仪表叠在夜间站台上](assets/previews/wangshu-station.webp)](https://yinweinidongle.github.io/screen-picture-demo/wangshu-station.html)
 
+### 14 / 智能制造 · 总装车间
+
+切到漆面喷涂机位，拖动主线节拍，能看到金属漆依次覆盖车顶、侧围和门槛。暂停后换到合装机位，可以对照同一时刻的底盘举升高度和机械臂六轴角度。下面的 15.5 秒实录加速展示了喷涂、装门和举升过程。[操作与数据说明](docs/screens/assembly-hall.md) · [查看原尺寸 GIF](docs/media/assembly-hall-demo.gif)
+
+[![总装车间实录，依次展示整车、焊装、喷涂、车门装配与底盘举升](docs/media/assembly-hall-demo.gif)](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)
+
 ## 本地开发
 
 需要 **Node.js 22+** 和 **Python 3.10+**。CI 使用 Node.js 24、Python 3.13；依赖版本保存在 `package-lock.json` 和 `requirements.txt`。
@@ -146,4 +153,4 @@ PR 自动运行构建、格式、单元测试和 Chromium 交互检查；合并 
 
 原创代码、程序化几何和工厂网格采用 **[MIT](LICENSE)**。地图和地形来自 Natural Earth 公共领域数据。Solar System Scope 的地球贴图和 Arion Digital 的 Aventador 模型采用 CC BY 4.0。风洞影棚 HDRI 采用 CC0，生成的美术素材及第三方软件各自保留许可。[素材声明](THIRD_PARTY_NOTICES.md) · [来源清单](assets/manifest.json) · [重建方法](docs/assets.md)
 
-所有统计和设备控制均为演示。三维场景按单张参考图重建，未提供原始 CAD，不可见结构与尺寸为示意。大屏按固定设计比例适配窗口，横屏桌面效果最佳；Home 支持手机单列浏览。
+所有统计和设备控制均为演示。参考图重建案例中，不可见结构与尺寸为示意。总装车间使用原项目的车身和底盘 GLB 及工位运动程序。大屏按固定设计比例适配窗口，横屏桌面效果最佳；Home 支持手机单列浏览。

@@ -1,0 +1,20 @@
+WERKRAUM assembly hall
+
+The project owner supplied the assembly-hall scene and requested adaptation and
+publication in this gallery. The vehicle and chassis GLBs, their embedded cabin
+materials, workshop geometry, robot motion and seven camera stills originate in
+that project (revision e1aae6e25ffbd2786a05e59f759767724fd574f0). The GLBs
+are packaged losslessly in gzip. The loading and fallback stills are resized
+WebP copies of the corresponding original camera renders. The dashboard preview
+is captured from the integrated scene. See the owner for separate asset licensing.
+
+Industrial Workshop Foundry (1K HDR) is distributed by Poly Haven under CC0.
+Photography: Dimitrios Savva. Processing: Jarod Guest.
+Source: https://polyhaven.com/a/industrial_workshop_foundry
+License: https://polyhaven.com/license
+Official file listing: https://api.polyhaven.com/files/industrial_workshop_foundry
+Upstream file MD5: d65e13e0b4aff7fd0a2fa32a7c0fd4e3
+
+The translucent assembly header was generated with OpenAI ImageGen for this
+screen and exported as RGBA WebP. Gallery interface code is covered by the
+repository MIT license. Three.js and its addons retain their MIT notices.

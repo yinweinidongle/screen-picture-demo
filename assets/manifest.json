@@ -541,6 +541,106 @@
       "license": "Capture of owner-authorized scene and gallery interface; see docs/licensing/wangshu-station-assets.txt",
       "status": "composite",
       "sha256": "c42be21543bafbb74fca2c0d5f1d2d93be3e65cb985e7bddf0e42d7ab0109f90"
+    },
+    {
+      "path": "assets/models/assembly-vehicle.glb.gz",
+      "source": "Owner-supplied assembly-hall vehicle.glb containing the EV body, interior, hinged components and embedded materials, packaged in deterministic gzip.",
+      "author": "Assembly Hall project owner",
+      "license": "Owner-authorized adaptation and publication in this gallery; see docs/licensing/assembly-hall-assets.txt",
+      "status": "original",
+      "sha256": "47ff3fa4ae7498c20ed6e95a3d67e9aaf99d588ef4bdc3972b372795a6e278fc"
+    },
+    {
+      "path": "assets/models/assembly-chassis.glb.gz",
+      "source": "Owner-supplied assembly-hall chassis.glb containing the rolling EV chassis, packaged in deterministic gzip.",
+      "author": "Assembly Hall project owner",
+      "license": "Owner-authorized adaptation and publication in this gallery; see docs/licensing/assembly-hall-assets.txt",
+      "status": "original",
+      "sha256": "b7ae831e214406b4ead7919cdd27e2b055fd139786bda02d9e94136d8b7bffb7"
+    },
+    {
+      "path": "assets/environments/assembly-workshop.hdr",
+      "source": "Poly Haven Industrial Workshop Foundry, original 1K HDR. https://polyhaven.com/a/industrial_workshop_foundry",
+      "author": "Dimitrios Savva (photography), Jarod Guest (processing), via Poly Haven",
+      "license": "CC0-1.0",
+      "status": "verified",
+      "sha256": "3ee689931f2b1a661e1c8d101539cdd82a8546655813c1fdcd26ab6f248aa54f",
+      "licenseEvidence": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true
+    },
+    {
+      "path": "assets/art/assembly-fascia.webp",
+      "source": "OpenAI ImageGen transparent graphite and jade automotive fascia, trimmed and encoded as RGBA WebP for the assembly hall header.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project-generated artwork, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "ea97ca9f16b3c07707fc6b0a97b78f7481f9dfdf0b8cf4f50caab25679e9ceeb"
+    },
+    {
+      "path": "assets/art/assembly/overview.webp",
+      "source": "Owner-supplied assembly-hall camera render shot-1.jpg (overview), resized to 1440 pixels wide and encoded as WebP for the corresponding loading and fallback view.",
+      "author": "Assembly Hall project owner",
+      "license": "Owner-authorized adaptation and publication in this gallery; see docs/licensing/assembly-hall-assets.txt",
+      "status": "original",
+      "sha256": "7d5bc09f7c967b2afce3c4e04dcebd1c6dd7d58b96f01208c242a3cb2d9d060c"
+    },
+    {
+      "path": "assets/art/assembly/weld.webp",
+      "source": "Owner-supplied assembly-hall camera render shot-2.jpg (weld), resized to 1440 pixels wide and encoded as WebP for the corresponding loading and fallback view.",
+      "author": "Assembly Hall project owner",
+      "license": "Owner-authorized adaptation and publication in this gallery; see docs/licensing/assembly-hall-assets.txt",
+      "status": "original",
+      "sha256": "3d43bdc11494e09245c1ebade9300b9b51eac8096d0a20beedfd794c24f91be5"
+    },
+    {
+      "path": "assets/art/assembly/paint.webp",
+      "source": "Owner-supplied assembly-hall camera render shot-3.jpg (paint), resized to 1440 pixels wide and encoded as WebP for the corresponding loading and fallback view.",
+      "author": "Assembly Hall project owner",
+      "license": "Owner-authorized adaptation and publication in this gallery; see docs/licensing/assembly-hall-assets.txt",
+      "status": "original",
+      "sha256": "69d045c73569ccb19e27df22ff892c0d65f36c23e7aa1cd2be91599712c015c6"
+    },
+    {
+      "path": "assets/art/assembly/door.webp",
+      "source": "Owner-supplied assembly-hall camera render shot-4.jpg (door), resized to 1440 pixels wide and encoded as WebP for the corresponding loading and fallback view.",
+      "author": "Assembly Hall project owner",
+      "license": "Owner-authorized adaptation and publication in this gallery; see docs/licensing/assembly-hall-assets.txt",
+      "status": "original",
+      "sha256": "2ac114855e6a295a46feb03e051ba54817c8af68e1ca90b7c9098e9a9b71cb45"
+    },
+    {
+      "path": "assets/art/assembly/cabin.webp",
+      "source": "Owner-supplied assembly-hall camera render shot-5.jpg (cabin), resized to 1440 pixels wide and encoded as WebP for the corresponding loading and fallback view.",
+      "author": "Assembly Hall project owner",
+      "license": "Owner-authorized adaptation and publication in this gallery; see docs/licensing/assembly-hall-assets.txt",
+      "status": "original",
+      "sha256": "de95589c4a4f525f82e3724a2659f6f9a912c241995cd2c850ff2bf01cbd0746"
+    },
+    {
+      "path": "assets/art/assembly/marriage.webp",
+      "source": "Owner-supplied assembly-hall camera render shot-6.jpg (marriage), resized to 1440 pixels wide and encoded as WebP for the corresponding loading and fallback view.",
+      "author": "Assembly Hall project owner",
+      "license": "Owner-authorized adaptation and publication in this gallery; see docs/licensing/assembly-hall-assets.txt",
+      "status": "original",
+      "sha256": "7ef336bc8f103943dba9bd586c963e1ad959fafb1c367e42e5e2ee3959446abe"
+    },
+    {
+      "path": "assets/art/assembly/inspection.webp",
+      "source": "Owner-supplied assembly-hall camera render shot-7.jpg (inspection), resized to 1440 pixels wide and encoded as WebP for the corresponding loading and fallback view.",
+      "author": "Assembly Hall project owner",
+      "license": "Owner-authorized adaptation and publication in this gallery; see docs/licensing/assembly-hall-assets.txt",
+      "status": "original",
+      "sha256": "da18a19e699e343ae52ae223cf740e2241ade2fb564b04819d1d95b6db45681c"
+    },
+    {
+      "path": "assets/previews/assembly-hall.webp",
+      "source": "1440 × 810 thumbnail from a live 1536 × 864 browser capture of the dashboard, stopped at 7.2 seconds in the overview camera.",
+      "author": "VIZ / LAB contributors",
+      "license": "Capture of owner-authorized scene and gallery interface; see docs/licensing/assembly-hall-assets.txt",
+      "status": "composite",
+      "sha256": "c5a34ac573eebdc6de01fe89f536d9e32f63c5c282c2780a1b9bea76e6199f8b"
     }
   ]
 }
