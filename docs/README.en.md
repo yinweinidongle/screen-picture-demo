@@ -2,9 +2,11 @@
 
 [Live gallery](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [中文](../README.md) · [Contributing](../CONTRIBUTING.md)
 
-Thirteen interactive scenes cover wind energy, a factory, population, inspection, agriculture, an automated workshop, a smart campus, a global relay network, a supercar wind tunnel, municipal operations, greenhouse vegetables, chili pepper cultivation and a night train arrival. The gallery shows actual page captures and runs one live preview at a time.
+Fourteen interactive scenes cover wind energy, a factory, population, inspection, agriculture, an automated workshop, a smart campus, a global relay network, a supercar wind tunnel, municipal operations, greenhouse vegetables, chili pepper cultivation, a night train arrival and an automotive assembly hall. The gallery shows actual page captures and runs one live preview at a time.
 
 ![Gallery](media/home-preview.png)
+
+WERKRAUM follows two production lines through seven camera views. Pause during a paint pass or door fitment, switch stations and compare the deposited coating, skid displacement and six robot joint angles at that same instant. The readings come from the running model. [Open the assembly hall](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html) · [Controls and data](screens/assembly-hall.md)
 
 At Wangshu Station, follow the WS 700 using the four camera buttons at the bottom of the scene or scrub the velocity curve and inspect the holographic scan in free orbit. The speed trace, deceleration histogram, track locator and hologram phase dial follow the same 19-second arrival as the train. [Open Wangshu Station](https://yinweinidongle.github.io/screen-picture-demo/wangshu-station.html)
 

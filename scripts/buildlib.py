@@ -315,6 +315,35 @@ class Builder:
             replacements["/*__RELAY_LOCATOR__*/"] = self.resource(
                 locator_mask(), "relay-landmask", "png"
             )
+        if "/*__ASSEMBLY_VEHICLE__*/" in content:
+            extra_notices.append("docs/licensing/assembly-hall-assets.txt")
+            for token, filename, mime in [
+                ("VEHICLE", "models/assembly-vehicle.glb.gz", "application/gzip"),
+                ("CHASSIS", "models/assembly-chassis.glb.gz", "application/gzip"),
+                (
+                    "ENVIRONMENT",
+                    "environments/assembly-workshop.hdr",
+                    "application/octet-stream",
+                ),
+            ]:
+                asset = safe_path("assets/" + filename)
+                replacements[f"/*__ASSEMBLY_{token}__*/"] = self.resource(
+                    asset.read_bytes(), asset.stem, asset.suffix[1:], mime
+                )
+            replacements["/*__ASSEMBLY_STILLS__*/"] = json.dumps(
+                [
+                    self.image(f"assets/art/assembly/{view}.webp")
+                    for view in (
+                        "overview",
+                        "weld",
+                        "paint",
+                        "door",
+                        "cabin",
+                        "marriage",
+                        "inspection",
+                    )
+                ]
+            )
         if "/*__WANGSHU_MODEL__*/" in content:
             extra_notices.extend(
                 [
@@ -372,6 +401,7 @@ class Builder:
             ("VERDANT_HOUSE", "art/verdant-glasshouse.webp", None),
             ("VERDANT_FASCIA", "art/verdant-fascia.webp", None),
             ("VERDANT_BEZEL", "art/verdant-bezel.webp", None),
+            ("ASSEMBLY_HEADER", "art/assembly-fascia.webp", None),
             ("WANGSHU_HEADER", "art/wangshu-fascia.webp", None),
             ("WANGSHU_POSTER", "art/wangshu-platform.webp", None),
             ("CHILI_BACKGROUND", "art/chili-substrate.webp", None),
@@ -509,7 +539,8 @@ class Builder:
         notices = [
             f"docs/licensing/{entry['id']}-assets.txt"
             for entry in entries
-            if entry["id"] in {"earth-link", "aero-lab", "wangshu-station"}
+            if entry["id"]
+            in {"earth-link", "aero-lab", "wangshu-station", "assembly-hall"}
         ]
         self.finish("home.html", content, notices)
         shutil.copyfile(self.out / "home.html", self.out / "index.html")

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#15221e" />
+    <meta
+      name="description"
+      content="在同一座实时三维汽车车间里观察焊装、喷涂、车门装配、底盘合装与整车检测。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23162623'/%3E%3Cpath d='m7 26 7-14h5l-7 14zm8 0 7-14h5l-7 14zm8 0 6-12 3 5-4 7z' fill='%23efb36e'/%3E%3C/svg%3E"
+    />
+    <title>智能制造 · 总装车间</title>
+    <style>
+      /*__SCREEN_CSS__*/
+    </style>
+  </head>
+  <body>
+    <main
+      id="assembly"
+      data-renderer="loading"
+      data-vehicle="/*__ASSEMBLY_VEHICLE__*/"
+      data-chassis="/*__ASSEMBLY_CHASSIS__*/"
+      data-environment="/*__ASSEMBLY_ENVIRONMENT__*/"
+    >
+      <div class="viewport">
+        <img id="poster" alt="" />
+        <div id="scene" aria-label="可交互的三维汽车总装车间"></div>
+      </div>
+      <header class="mast">
+        <div class="fascia" aria-hidden="true"><img src="/*__ASSEMBLY_HEADER__*/" alt="" /></div>
+        <div class="signature">
+          <svg aria-hidden="true" viewBox="0 0 40 32">
+            <path
+              fill="currentColor"
+              d="m1 26 10-20h7L8 26zm11 0L22 6h7L19 26zm11 0 8-16 4 7-5 9z"
+            />
+          </svg>
+          <div><b>WERKRAUM</b><span>汽车总装实验线</span></div>
+        </div>
+        <div class="identity">
+          <span class="brand-rule" aria-hidden="true"></span>
+          <div>
+            <h1>智能制造<span> · </span>总装车间</h1>
+            <p>AUTOMOTIVE ASSEMBLY HALL</p>
+          </div>
+          <span class="brand-rule" aria-hidden="true"></span>
+        </div>
+        <div class="utilities">
+          <span class="live"><i></i><span id="status" role="status">载入车间</span></span>
+          <button type="button" class="tool" id="play" aria-label="暂停仿真" title="暂停仿真">
+            <svg><use href="#icon-pause" /></svg>
+          </button>
+          <button
+            type="button"
+            class="tool"
+            id="panels"
+            aria-label="收起仪表"
+            title="收起仪表"
+            aria-controls="instruments"
+          >
+            <svg><use href="#icon-dashboard" /></svg>
+          </button>
+          <a class="tool home" href="home.html" target="_top" aria-label="返回展厅" title="返回展厅"
+            ><svg><use href="#icon-home" /></svg
+          ></a>
+        </div>
+      </header>
+      <div class="rail-switch" role="group" aria-label="仪表分组">
+        <button type="button" data-rail="left" aria-pressed="true">产线工艺</button
+        ><button type="button" data-rail="right" aria-pressed="false">设备监测</button>
+      </div>
+      <div id="instruments">
+        <aside class="rail left" aria-label="产线工艺">
+          <section class="plate cycle">
+            <div class="plate-title">
+              <svg><use href="#icon-wave" /></svg>
+              <h2>主线节拍</h2>
+              <span>CYCLE</span>
+            </div>
+            <div class="plate-body">
+              <div class="metric-line">
+                <div><b class="readout" id="clock">—</b><small> / 24 s</small></div>
+                <span id="segment" class="flag">工位作业</span>
+              </div>
+              <svg
+                id="cadence"
+                class="cadence"
+                viewBox="0 0 240 64"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label="输送滑橇在一个节拍内的位移曲线"
+              >
+                <defs>
+                  <linearGradient id="underfill" x2="0" y2="1">
+                    <stop stop-color="#e9b57d" stop-opacity=".45" />
+                    <stop offset="1" stop-color="#e9b57d" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path class="gridline" d="M2 8h236M2 31h236M2 54h236" />
+                <path class="boundary" d="M172 3v51" />
+                <path id="area" fill="url(#underfill)" />
+                <path id="curve" />
+                <path id="cursor" />
+                <circle id="dot" r="3.2" />
+              </svg>
+              <label class="seek"
+                ><input
+                  id="seek"
+                  type="range"
+                  min="0"
+                  max="23.99"
+                  step=".01"
+                  value="7.2"
+                  aria-label="回看当前节拍（秒）"
+              /></label>
+              <div class="axis"><span>0 s</span><span>17.28</span><span>24 s</span></div>
+              <div class="base"><span>滑橇位移</span><b id="travel">—</b></div>
+            </div>
+          </section>
+          <section class="plate paint">
+            <div class="plate-title">
+              <svg><use href="#icon-drop" /></svg>
+              <h2>漆膜覆盖</h2>
+              <span>COATING</span>
+            </div>
+            <div class="plate-body">
+              <div class="paint-total">
+                <div class="dial">
+                  <svg viewBox="0 0 70 70">
+                    <circle cx="35" cy="35" r="29" />
+                    <circle
+                      id="ring"
+                      cx="35"
+                      cy="35"
+                      r="29"
+                      pathLength="100"
+                      stroke-dasharray="0 100"
+                    /></svg
+                  ><svg class="spray-mark"><use href="#icon-spray" /></svg>
+                </div>
+                <div>
+                  <div><b class="readout" id="coverage">—</b><small> %</small></div>
+                  <span class="muted" id="flow">漆面采样</span>
+                </div>
+              </div>
+              <div id="passes"></div>
+            </div>
+          </section>
+        </aside>
+        <aside class="rail right" aria-label="设备监测">
+          <section class="plate robotic">
+            <div class="plate-title">
+              <svg><use href="#icon-arm" /></svg>
+              <h2>机械臂遥测</h2>
+              <span>6 AXIS</span>
+            </div>
+            <div class="plate-body">
+              <label class="arm-choice"
+                ><span>机械臂</span
+                ><select id="arm" aria-label="选择机械臂"></select
+              ></label>
+              <div id="joints"></div>
+              <div class="tcp">
+                <span>工具中心 <i>/ m</i></span
+                ><span id="tcp">—</span>
+              </div>
+            </div>
+          </section>
+          <section class="plate stations">
+            <div class="plate-title">
+              <svg><use href="#icon-station" /></svg>
+              <h2>工位状态</h2>
+              <span>CELLS</span>
+            </div>
+            <div class="plate-body cell-list" id="cells"></div>
+          </section>
+        </aside>
+      </div>
+      <footer class="deck">
+        <div class="view-line">
+          <div class="view-name">
+            <span class="camera-label"
+              ><svg><use href="#icon-camera" /></svg><span id="cameraId">CAM 01</span></span
+            >
+            <div>
+              <strong id="view-title">车间全景</strong><small id="view-type">全景机位</small>
+            </div>
+          </div>
+          <div class="view-actions">
+            <button id="tour" aria-pressed="false">
+              <svg><use href="#icon-tour" /></svg><span>巡航</span></button
+            ><button id="orbit" disabled aria-pressed="false">
+              <svg><use href="#icon-orbit" /></svg><span>自由观察</span>
+            </button>
+          </div>
+        </div>
+        <nav id="views" aria-label="车间机位"></nav>
+      </footer>
+    </main>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <defs>
+        <symbol id="icon-pause" viewBox="0 0 24 24">
+          <path d="M8 5v14m8-14v14" stroke-width="3" />
+        </symbol>
+        <symbol id="icon-start" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" /></symbol>
+        <symbol id="icon-dashboard" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M8 5v14m8-14v14" />
+        </symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24">
+          <path d="m3 11 9-8 9 8m-15-1v10h12V10" />
+        </symbol>
+        <symbol id="icon-wave" viewBox="0 0 24 24"><path d="M2 15h4l4-10 4 14 3-9 2 5h3" /></symbol>
+        <symbol id="icon-drop" viewBox="0 0 24 24">
+          <path d="M12 3s-6.5 7-6.5 11.3a6.5 6.5 0 0 0 13 0C18.5 10 12 3 12 3Z" />
+          <path d="M9 15a3 3 0 0 0 3 3" />
+        </symbol>
+        <symbol id="icon-arm" viewBox="0 0 24 24">
+          <circle cx="7" cy="14" r="2.5" />
+          <circle cx="13.5" cy="6.5" r="2.5" />
+          <path d="m8 11 3.8-4m-3 8.9L11 20H3l2.2-4m10.9-9.3 3.1 3-1.1 2.1m1.1-2.1 2 .4" />
+        </symbol>
+        <symbol id="icon-station" viewBox="0 0 24 24">
+          <path d="M3 20V10l5 3v-4l5 3V6h3l2 7h3v7Z" />
+          <path d="M7 16h2m4 0h2" />
+        </symbol>
+        <symbol id="icon-camera" viewBox="0 0 24 24">
+          <rect x="2.5" y="6" width="13" height="12" rx="2" />
+          <path d="m16 10 5-3v10l-5-3" />
+        </symbol>
+        <symbol id="icon-tour" viewBox="0 0 24 24">
+          <path d="M5 7h12l-3-3m5 13H7l3 3M19 7a7 7 0 0 1 1.2 6M5 17a7 7 0 0 1-1.2-6" />
+        </symbol>
+        <symbol id="icon-orbit" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="12" rx="10" ry="4.3" transform="rotate(-32 12 12)" />
+          <circle cx="12" cy="12" r="6.7" />
+        </symbol>
+        <symbol id="icon-spray" viewBox="0 0 24 24">
+          <path d="M3 7h9v6H7l-2 5H3l1.6-5H3Zm9 1h3v4h-3m5-4 4-2m-4 4h4m-4 2 4 2" />
+        </symbol>
+        <symbol id="icon-forward" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+      </defs>
+    </svg>
+    <script type="application/json" id="stills">
+      /*__ASSEMBLY_STILLS__*/
+    </script>
+    <script>
+      /*__RUNTIME__*/
+    </script>
+    <script>
+      /*__MODULE_BUNDLE__*/
+    </script>
+  </body>
+</html>

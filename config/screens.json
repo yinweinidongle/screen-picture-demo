@@ -154,5 +154,17 @@
     "preview": "assets/previews/wangshu-station.webp",
     "tags": ["列车运镜", "进站遥测", "全息扫描"],
     "renderer": "generic"
+  },
+  {
+    "id": "assembly-hall",
+    "title": "智能制造 · 总装车间",
+    "description": "穿行汽车总装双线，切换七个机位，观察机械臂关节、车身喷涂与底盘合装的实时仿真。",
+    "category": "3d",
+    "label": "WERKRAUM ASSEMBLY HALL",
+    "width": 1920,
+    "height": 1080,
+    "preview": "assets/previews/assembly-hall.webp",
+    "tags": ["六轴机械臂", "漆膜覆盖", "七机位巡检"],
+    "renderer": "generic"
   }
 ]
