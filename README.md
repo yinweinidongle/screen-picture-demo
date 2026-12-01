@@ -99,9 +99,9 @@ WS 700 驶入 02 站台时，车速曲线与剩余距离随列车同步变化。
 
 ### 14 / 智能制造 · 总装车间
 
-切到漆面喷涂机位，拖动主线节拍，能看到金属漆依次覆盖车顶、侧围和门槛。暂停后换到合装机位，可以对照同一时刻的底盘举升高度和机械臂六轴角度。[操作与数据说明](docs/screens/assembly-hall.md)
+切到漆面喷涂机位，拖动主线节拍，能看到金属漆依次覆盖车顶、侧围和门槛。暂停后换到合装机位，可以对照同一时刻的底盘举升高度和机械臂六轴角度。下面的 15.5 秒实录加速展示了喷涂、装门和举升过程。[操作与数据说明](docs/screens/assembly-hall.md) · [查看原尺寸 GIF](docs/media/assembly-hall-demo.gif)
 
-[![机械臂与青色整车前方叠加主线节拍、漆膜覆盖和工位仪表](assets/previews/assembly-hall.webp)](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)
+[![总装车间实录，依次展示整车、焊装、喷涂、车门装配与底盘举升](docs/media/assembly-hall-demo.gif)](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)
 
 ## 本地开发
 
@@ -153,4 +153,4 @@ PR 自动运行构建、格式、单元测试和 Chromium 交互检查；合并 
 
 原创代码、程序化几何和工厂网格采用 **[MIT](LICENSE)**。地图和地形来自 Natural Earth 公共领域数据。Solar System Scope 的地球贴图和 Arion Digital 的 Aventador 模型采用 CC BY 4.0。风洞影棚 HDRI 采用 CC0，生成的美术素材及第三方软件各自保留许可。[素材声明](THIRD_PARTY_NOTICES.md) · [来源清单](assets/manifest.json) · [重建方法](docs/assets.md)
 
-所有统计和设备控制均为演示。三维场景按单张参考图重建，未提供原始 CAD，不可见结构与尺寸为示意。大屏按固定设计比例适配窗口，横屏桌面效果最佳；Home 支持手机单列浏览。
+所有统计和设备控制均为演示。参考图重建案例中，不可见结构与尺寸为示意。总装车间使用原项目的车身和底盘 GLB 及工位运动程序。大屏按固定设计比例适配窗口，横屏桌面效果最佳；Home 支持手机单列浏览。
