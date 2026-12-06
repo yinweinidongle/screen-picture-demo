@@ -641,6 +641,126 @@
       "license": "Capture of owner-authorized scene and gallery interface; see docs/licensing/assembly-hall-assets.txt",
       "status": "composite",
       "sha256": "c5a34ac573eebdc6de01fe89f536d9e32f63c5c282c2780a1b9bea76e6199f8b"
+    },
+    {
+      "path": "assets/art/hydro-trees.webp",
+      "source": "Three original ImageGen temperate forest tree cutouts packed into a 1536 × 1024 RGBA atlas for instanced reservoir shore vegetation.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "33bb422ef053196ad6895a3aeb9a6c299ea11d022e427e9aba9c22dc4c3db815"
+    },
+    {
+      "path": "assets/art/hydro-concrete.webp",
+      "source": "1024 px Poly Haven Concrete Wall 003 diffuse photograph converted to WebP. https://polyhaven.com/a/concrete_wall_003",
+      "author": "Dimitrios Savva (photography), Rico Cilliers (processing), via Poly Haven",
+      "license": "CC0-1.0",
+      "status": "verified",
+      "sha256": "faafefaa808d41c2d5bf4f0a3ef85ea75278ddec4b1ecb639264faeefb72ef50",
+      "licenseEvidence": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true
+    },
+    {
+      "path": "assets/art/hydro-rock.webp",
+      "source": "1024 px Poly Haven Rock Face 03 diffuse photograph converted to WebP. https://polyhaven.com/a/rock_face_03",
+      "author": "Dario Barresi (photography), Rico Cilliers (processing), via Poly Haven",
+      "license": "CC0-1.0",
+      "status": "verified",
+      "sha256": "cc1dc5a4016e9701e50db801444b2ef0e55942001b371dedeaf52e519c6d38ed",
+      "licenseEvidence": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true
+    },
+    {
+      "path": "assets/art/hydro-reference.webp",
+      "source": "Hells Canyon Dam - 2 (2007), resized and encoded in WebP. https://commons.wikimedia.org/wiki/File:Hells_Canyon_Dam_-_2.jpg",
+      "author": "Sam Beebe",
+      "license": "CC-BY-2.0",
+      "status": "verified",
+      "sha256": "79d72e3a57eb4ee5859eae6fe43c207ac47ec1caaf0415beb95c84f3b595b0bb",
+      "licenseEvidence": "https://creativecommons.org/licenses/by/2.0/",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true
+    },
+    {
+      "path": "assets/art/hydro-reference-detail.webp",
+      "source": "Hells Canyon Dam, 2018, resized and encoded in WebP. Adaptation distributed under CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Hells_Canyon_Dam,_2018.jpg",
+      "author": "Flytzjl93",
+      "license": "CC-BY-SA-4.0",
+      "status": "verified",
+      "sha256": "28c8b06016288fdd1edfe064cfb706f1c9e1f883a0048ea4dec8cbd6855217df",
+      "licenseEvidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true
+    },
+    {
+      "path": "assets/models/hydro-plunge-sdf.bin.gz",
+      "source": "Normal-flow Mantaflow flume bake from scripts/prepare_hydro_splash.py. Sixty-four signed-distance volumes of the original liquid meshes, 56 × 60 × 32 cells per frame.",
+      "author": "VIZ / LAB contributors",
+      "license": "MIT",
+      "status": "original",
+      "sha256": "f081968e39bf2c8ab72fb3ea37f518ace4ae19b1881b30ab06a22c87410f73cb"
+    },
+    {
+      "path": "assets/models/hydro-plunge-sdf-flood.bin.gz",
+      "source": "Independent flood-flow Mantaflow flume bake from scripts/prepare_hydro_splash.py. Sixty-four signed-distance volumes preserve the three-dimensional liquid boundaries.",
+      "author": "VIZ / LAB contributors",
+      "license": "MIT",
+      "status": "original",
+      "sha256": "6730ddb4ac0fd176056f8b56df8ccf65016f5f4c0117336027736617c91a4103"
+    },
+    {
+      "path": "assets/art/hydro-splash.webp",
+      "source": "Original normal-flow liquid meshes sampled into a 768 × 768 lossless surface atlas with 64 frames of height, normal and breaking data by scripts/prepare_hydro_splash.py.",
+      "author": "VIZ / LAB contributors",
+      "license": "MIT",
+      "status": "original",
+      "sha256": "3b5db6fef0731757c2bfe9b7a4fa43619e33410d24b15d9721fa4d9c19424ced"
+    },
+    {
+      "path": "assets/art/hydro-splash-flood.webp",
+      "source": "Original flood-flow liquid meshes sampled into a 768 × 768 lossless surface atlas with 64 frames of height, normal and breaking data by scripts/prepare_hydro_splash.py.",
+      "author": "VIZ / LAB contributors",
+      "license": "MIT",
+      "status": "original",
+      "sha256": "34d13a2c3804e2256e091f414010a23e2f4c74231665f4427490f1e3f47b0d17"
+    },
+    {
+      "path": "assets/art/hydro-spray-atlas.png",
+      "source": "Original 64 × 64 lossless data texture of tracked centres and effective radii of dense secondary spray particle groups from the flood flume bake. Generated by scripts/prepare_hydro_splash.py.",
+      "author": "VIZ / LAB contributors",
+      "license": "MIT",
+      "status": "original",
+      "sha256": "2149929584c402a5cd0e78a7f66e1fcd6263ef01179dba9b334490a2870f9d17"
+    },
+    {
+      "path": "assets/art/hydro-spray-density.png",
+      "source": "Original 64-frame spray density atlas from the flood flume. Each 40 × 40 × 24 volume bins detached Mantaflow particles above the liquid surface. Generated by scripts/prepare_hydro_splash.py.",
+      "author": "VIZ / LAB contributors",
+      "license": "MIT",
+      "status": "original",
+      "sha256": "18f2694f8932de947c0085fc9b5dfd7bdd90fb437eb60464b6fbf7e6740a5b36"
+    },
+    {
+      "path": "assets/models/hydro-hoist.glb",
+      "source": "Original dual-drum cable hoist authored by scripts/prepare_hydro_hoist.py and exported with Blender. Includes articulated winding drums, wire ropes and lower blocks.",
+      "author": "VIZ / LAB contributors",
+      "license": "MIT",
+      "status": "original",
+      "sha256": "fc31eb25c7e40894b333c59d60c57250f3d804ac3f191ecb523b239d183a466b"
+    },
+    {
+      "path": "assets/previews/hydro-works.webp",
+      "source": "Browser capture of the live three-dimensional Lanchuan dam overview, reservoir and operating instruments.",
+      "author": "VIZ / LAB contributors",
+      "license": "Capture of original artwork and project interface; see docs/licensing/hydro-works-assets.txt",
+      "status": "composite",
+      "sha256": "ad15e260b1547ff574e369533c40373cefbcec04ed9876e171c1dad1f9a68636"
     }
   ]
 }

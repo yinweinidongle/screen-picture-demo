@@ -2,9 +2,13 @@
 
 [Live gallery](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [中文](../README.md) · [Contributing](../CONTRIBUTING.md)
 
-Fourteen interactive scenes cover wind energy, a factory, population, inspection, agriculture, an automated workshop, a smart campus, a global relay network, a supercar wind tunnel, municipal operations, greenhouse vegetables, chili pepper cultivation, a night train arrival and an automotive assembly hall. The gallery shows actual page captures and runs one live preview at a time.
+Fifteen interactive scenes cover wind energy, a factory, population, inspection, agriculture, an automated workshop, a smart campus, a global relay network, a supercar wind tunnel, municipal operations, greenhouse vegetables, chili pepper cultivation, a night train arrival, an automotive assembly hall and a reservoir dam. The gallery shows actual page captures and runs one live preview at a time.
 
 ![Gallery](media/home-preview.png)
+
+Start Lanchuan’s six-stop 3D tour from the live 3D overview to inspect the dam, reservoir, spillway, hoist, stilling basin and powerhouse. Switch to free orbit at any stop. A gate target drives a rate-limited hoist; the reported discharge and animated gate follow its actual lift. Hydrology and controls run locally. [Open the hydro works](https://yinweinidongle.github.io/screen-picture-demo/hydro-works.html) · [Spillway and stilling basin recording](media/hydro-spillway.webp) · [Controls and data](screens/hydro-works.md)
+
+[![Three-dimensional reservoir, dam and spillway with water monitoring instruments](../assets/previews/hydro-works.webp)](https://yinweinidongle.github.io/screen-picture-demo/hydro-works.html)
 
 WERKRAUM follows two production lines through seven camera views. Pause during a paint pass or door fitment, switch stations and compare the deposited coating, skid displacement and six robot joint angles at that same instant. The readings come from the running model. The 15.5-second recording speeds up the paint, door and lift sequences. [Open the assembly hall](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html) · [Controls and data](screens/assembly-hall.md)
 

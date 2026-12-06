@@ -4,7 +4,7 @@
 
 **[打开 Home 展厅](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [English](docs/README.en.md) · [参与贡献](CONTRIBUTING.md) · [路线图](ROADMAP.md)
 
-十四个可交互大屏，用 Three.js、TSL、GLSL 和 D3 展示汽车总装、夜间列车进站、辣椒与番茄植株、市政感知树、超跑风洞、精密机组、立体厂区、地球与运营地图。Home 卡片提供实际截图和实时场景预览，每次只运行一个场景。
+十五个可交互大屏，用 Three.js、TSL、GLSL 和 D3 展示水利枢纽、汽车总装、夜间列车进站、辣椒与番茄植株、市政感知树、超跑风洞、精密机组、立体厂区、地球与运营地图。Home 卡片提供实际截图和实时场景预览，每次只运行一个场景。
 
 [![Home 展厅预览](docs/media/home-preview.png)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
 
@@ -14,7 +14,7 @@
 <img src="docs/media/home-mobile-preview.png" alt="手机端单列卡片" width="320">
 </details>
 
-## 体验十四个大屏
+## 体验十五个大屏
 
 | 场景                | 核心交互                                                   | 在线体验                                                                                          |
 | ------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -32,6 +32,7 @@
 | 衡水 · 辣椒产业     | 旋转线框辣椒、切换地块、调节水肥开关和查看气象读数         | [chili-monitor.html](https://yinweinidongle.github.io/screen-picture-demo/chili-monitor.html)     |
 | 望舒站 · 夜行       | 四段运镜、速度与制动图、站台位置、扫描相位与自由观察       | [wangshu-station.html](https://yinweinidongle.github.io/screen-picture-demo/wangshu-station.html) |
 | 智能制造 · 总装车间 | 七机位巡航、六轴机械臂、滑橇位移和漆膜覆盖                 | [assembly-hall.html](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)     |
+| 澜川 · 智能水利枢纽 | 水库巡检、分孔闸门调度、水雨情趋势与坝体监测               | [hydro-works.html](https://yinweinidongle.github.io/screen-picture-demo/hydro-works.html)         |
 
 ### 01 / 智慧风电
 
@@ -102,6 +103,12 @@ WS 700 驶入 02 站台时，车速曲线与剩余距离随列车同步变化。
 切到漆面喷涂机位，拖动主线节拍，能看到金属漆依次覆盖车顶、侧围和门槛。暂停后换到合装机位，可以对照同一时刻的底盘举升高度和机械臂六轴角度。下面的 15.5 秒实录加速展示了喷涂、装门和举升过程。[操作与数据说明](docs/screens/assembly-hall.md) · [查看原尺寸 GIF](docs/media/assembly-hall-demo.gif)
 
 [![总装车间实录，依次展示整车、焊装、喷涂、车门装配与底盘举升](docs/media/assembly-hall-demo.gif)](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)
+
+### 15 / 澜川 · 智能水利枢纽
+
+从实时三维全景开启六站自动巡检，可以绕行坝体、库区、泄洪闸、启闭机、消力池和厂房。拖动目标开度观察启闭机逐步起落、泄流和水位响应，随时停止巡检并转为自由观察。[泄洪与消能实录](docs/media/hydro-spillway.webp) · [操作与数据说明](docs/screens/hydro-works.md)
+
+[![澜川水利枢纽大屏，展示山谷水库、坝体及水情仪表](assets/previews/hydro-works.webp)](https://yinweinidongle.github.io/screen-picture-demo/hydro-works.html)
 
 ## 本地开发
 

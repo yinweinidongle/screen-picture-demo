@@ -33,3 +33,9 @@ The Wangshu Station dashboard adapts the project owner’s supplied Blender scen
 ## WERKRAUM assembly hall
 
 The owner-supplied assembly-hall project provides the workshop, robot kinematics, paint program, vehicle and chassis GLBs and seven fallback camera renders. The HDR lighting uses Poly Haven’s CC0 Industrial Workshop Foundry by Dimitrios Savva and Jarod Guest. The header is original ImageGen artwork. [Source and asset permissions](docs/licensing/assembly-hall-assets.txt)
+
+## Lanchuan hydro works
+
+The project team authored the fictional dam scene, Blender cable hoist and illustrative flume. The hoist GLB, its modelling script, the Mantaflow authoring script and its exported water volumes, surface atlases and spray tracks are distributed under MIT. Hightopo’s 2021 article informed the inspection and water-monitoring interactions. The tree atlas follows the project-generated artwork policy. [Asset sources](docs/licensing/hydro-works-assets.txt) · [Reference article](https://www.hightopo.com/blog/2307.html)
+
+Poly Haven’s Concrete Wall 003 and Rock Face 03 diffuse photographs are CC0. The in-page engineering references are photographs of Hells Canyon Dam by Sam Beebe (CC BY 2.0) and Flytzjl93 (CC BY-SA 4.0). The adaptation of Flytzjl93’s photograph retains CC BY-SA 4.0. [Photo credits, changes and license links](docs/licensing/hydro-works-assets.txt)
