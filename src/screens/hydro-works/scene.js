@@ -74,7 +74,14 @@ export function createHydroScene(
     alpha: false,
   });
   renderer.info.autoReset = false;
-  const budget = createPerformanceBudget();
+  const gl = renderer.getContext();
+  const rendererInfo = gl.getExtension('WEBGL_debug_renderer_info');
+  const software =
+    rendererInfo &&
+    /swiftshader|llvmpipe|softpipe|software/i.test(
+      gl.getParameter(rendererInfo.UNMASKED_RENDERER_WEBGL),
+    );
+  const budget = createPerformanceBudget(software);
   const scene = new T.Scene();
   scene.fog = new T.FogExp2(0xa4bfca, 0.00135);
   const camera = new T.PerspectiveCamera(44, 1, 0.5, 4350);
@@ -103,7 +110,7 @@ export function createHydroScene(
   sun.position.set(-150, 197, 80);
   sun.target.position.set(2, 21, -6);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.setScalar(software ? 1024 : 2048);
   Object.assign(sun.shadow.camera, {
     left: -159,
     right: 159,

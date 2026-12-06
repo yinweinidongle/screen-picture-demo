@@ -1,10 +1,12 @@
 import { gunzipSync } from 'node:zlib';
 import { expect, test } from '@playwright/test';
 
+// Include creation of the next browser context in the software WebGL budget.
+test.describe.configure({ timeout: 120000 });
+
 test('the hoist inspection camera, automatic inspection and reference dialog work together', async ({
   page,
 }) => {
-  test.setTimeout(90000);
   await page.setViewportSize({ width: 1000, height: 600 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const errors = [];
@@ -72,7 +74,6 @@ test('the flood plunge pool draws the two volume caches and switches to dry infl
   page,
   context,
 }) => {
-  test.setTimeout(90000);
   await page.setViewportSize({ width: 1024, height: 600 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const faults = [];
@@ -195,7 +196,6 @@ test('the flood plunge pool draws the two volume caches and switches to dry infl
 });
 
 test('load maps follow head, actual gate movement and paused probe selection', async ({ page }) => {
-  test.setTimeout(100000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 850 });
   const errors = [];

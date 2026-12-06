@@ -1,15 +1,24 @@
 // Keep HUD text at native resolution. Only the 3D drawing buffer follows frame time.
-export function createPerformanceBudget() {
+export function createPerformanceBudget(software = false) {
   const scales = [1, 0.88, 0.75, 0.62];
   const spans = [];
   let quality = 0,
     last = null,
     windowStart = 0,
-    fastWindows = 0;
+    fastWindows = 0,
+    slowFrames = 0;
   function pixelRatio(now, width, height) {
     const delta = last === null ? 0 : now - last;
     last = now;
-    if (delta <= 0 || delta > 300) {
+    // A single long gap can be a background tab. Repeated long frames on a
+    // visible canvas need a smaller buffer even below the sampling window's FPS.
+    slowFrames = delta >= 120 ? slowFrames + 1 : 0;
+    if (slowFrames >= 3 && quality < scales.length - 1) {
+      quality++;
+      fastWindows = slowFrames = 0;
+      spans.length = 0;
+      windowStart = now;
+    } else if (delta <= 0 || delta > 300) {
       spans.length = 0;
       windowStart = now;
     } else if (delta >= 4) {
@@ -32,7 +41,13 @@ export function createPerformanceBudget() {
       spans.length = 0;
       windowStart = now;
     }
-    const cap = window.parent !== window ? 900000 : width < 760 ? 1050000 : 1750000;
+    const cap = software
+      ? 260000
+      : window.parent !== window
+        ? 900000
+        : width < 760
+          ? 1050000
+          : 1750000;
     return (
       Math.min(window.devicePixelRatio || 1, 1.6, Math.sqrt(cap / (width * height))) *
       scales[quality]
