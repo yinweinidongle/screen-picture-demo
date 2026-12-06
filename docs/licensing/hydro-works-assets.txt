@@ -1,0 +1,66 @@
+Lanchuan hydro works
+
+The dam and reservoir are fictional. The gallery's original Three.js scene,
+shaders, instrumentation and demonstration logic are covered by the project's
+MIT license. This includes assets/models/hydro-hoist.glb and its reproducible
+Blender 4.5 LTS construction script, scripts/prepare_hydro_hoist.py. The model's
+original meshes and materials depict the fixed frame, double drums, moving
+blocks and wire ropes. Three.js and its addons retain their MIT notices.
+
+The following runtime water data and their authoring script are original project
+work distributed under MIT. scripts/prepare_hydro_splash.py constructs an
+illustrative flume, then uses Blender 4.5 LTS and Mantaflow to bake two liquid
+simulations. Each clip contains 64 consecutive mesh samples at 18 frames/s.
+
+assets/models/hydro-plunge-sdf.bin.gz and hydro-plunge-sdf-flood.bin.gz contain
+the normal and flood clips as signed-distance volume grids, sampled from the
+triangle surfaces. The runtime can reconstruct overhangs and enclosed air.
+assets/art/hydro-splash.webp and hydro-splash-flood.webp store 96 x 96 surface
+samples per frame in lossless 8 x 8 atlases. Their linear data channels encode
+height, two normal components and a breaking index derived from the geometry.
+assets/art/hydro-spray-atlas.png stores the tracked positions and effective
+radii of selected dense groups of above-surface secondary spray particles.
+assets/art/hydro-spray-density.png contains 64 frames of the same above-surface
+particles binned into 40 x 40 x 24 density volumes for rendering spray.
+These caches come from the project's own simulated flume and inputs. The
+browser uses the arriving flow in each bay to drive the caches and transports
+the tailwater velocity and foam fields at runtime.
+
+The tree atlas, assets/art/hydro-trees.webp, is a project-generated transparent
+image of three trees for the damside slopes, under the gallery's artwork policy.
+The gallery thumbnail is a browser capture of this dashboard.
+
+The ground and dam surface materials use 1K diffuse photographs from Poly Haven,
+converted to WebP for the gallery. Poly Haven publishes both assets under CC0.
+License: https://polyhaven.com/license
+
+Concrete Wall 003, assets/art/hydro-concrete.webp
+Photography: Dimitrios Savva. Processing: Rico Cilliers.
+Source: https://polyhaven.com/a/concrete_wall_003
+File listing: https://api.polyhaven.com/files/concrete_wall_003
+Upstream JPEG MD5: 1277cc6bcfc8e4f074f9852fbf19b2d3
+
+Rock Face 03, assets/art/hydro-rock.webp
+Photography: Dario Barresi. Processing: Rico Cilliers.
+Source: https://polyhaven.com/a/rock_face_03
+File listing: https://api.polyhaven.com/files/rock_face_03
+Upstream JPEG MD5: e4c34abb1aad5befe12754fad507147a
+
+Functional reference: Hightopo, 16 June 2021, a 3D dam visualization covering
+water monitoring, hydraulic structures, camera inspections and gate opening.
+https://www.hightopo.com/blog/2307.html
+The reference article and its media remain with their respective creators.
+
+Engineering reference photographs:
+Hells Canyon Dam - 2, photographed by Sam Beebe (2007). Resized and converted
+to assets/art/hydro-reference.webp under Creative Commons Attribution 2.0.
+https://commons.wikimedia.org/wiki/File:Hells_Canyon_Dam_-_2.jpg
+https://creativecommons.org/licenses/by/2.0/
+Hells Canyon Dam, 2018, photographed by Flytzjl93. Resized and converted to
+assets/art/hydro-reference-detail.webp. This adaptation is distributed under
+Creative Commons Attribution-ShareAlike 4.0.
+https://commons.wikimedia.org/wiki/File:Hells_Canyon_Dam,_2018.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+The reference for the three crest gates and pier-mounted hoisting mechanism is
+Idaho Power's public description of the Hells Canyon project.
+https://docs.idahopower.com/pdfs/relicensing/hellscanyon/hellspdfs/hc_licenseapp.pdf#page=103

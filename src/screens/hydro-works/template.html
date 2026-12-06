@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#172c34" />
+    <title>澜川 · 智能水利枢纽</title>
+    <meta
+      name="description"
+      content="在澜川水利枢纽巡检三维工程模型，查看库区水雨情，模拟三孔泄洪闸开度和下泄流量。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%231e353c'/%3E%3Cpath d='m7 22 7-13h5l-7 13zm10 0 7-13h5l-7 13zM5 27q6-3 13 0t16 0' fill='none' stroke='%23a7e1d0' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <style>
+      /*__SCREEN_CSS__*/
+    </style>
+  </head>
+  <body>
+    <main
+      id="hydro"
+      data-mode="loading"
+      data-renderer="idle"
+      data-view="overview"
+      data-concrete="/*__HYDRO_CONCRETE__*/"
+      data-rock="/*__HYDRO_ROCK__*/"
+      data-plunge="/*__HYDRO_PLUNGE__*/"
+      data-flood="/*__HYDRO_FLOOD__*/"
+      data-volume="/*__HYDRO_VOLUME__*/"
+      data-volumehigh="/*__HYDRO_VOLUME_HIGH__*/"
+      data-density="/*__HYDRO_SPRAY_DENSITY__*/"
+      data-droplets="/*__HYDRO_DROPLETS__*/"
+      data-trees="/*__HYDRO_TREES__*/"
+      data-hoist="/*__HYDRO_HOIST__*/"
+      data-scene="/*__HYDRO_SCENE__*/"
+    >
+      <div class="stage">
+        <div id="workshop" aria-label="水利枢纽三维巡检场景"></div>
+        <button id="retry-three" type="button">重新载入三维场景</button>
+      </div>
+      <header class="mast">
+        <div class="identity">
+          <svg class="crest" viewBox="0 0 46 46" aria-hidden="true">
+            <rect x="1" y="1" width="44" height="44" rx="9" />
+            <path d="m9 25 6-13h5l-6 13zm10 0 6-13h5l-6 13zm10 0 4-8 3 6-1 2z" />
+            <path class="wave" d="M8 31q5-2.8 10 0t10 0 10 0" />
+          </svg>
+          <div>
+            <h1>澜川水利枢纽</h1>
+            <span class="subtitle">智能水利工程<span> / </span>LANCHUAN HYDRO</span>
+          </div>
+        </div>
+        <div class="scenario-wrap">
+          <span class="scenario-caption">情景推演</span>
+          <div id="scenarios" role="group" aria-label="水文仿真情景">
+            <button data-case="normal" aria-pressed="true">常规来水</button
+            ><button data-case="flood" aria-pressed="false">汛期来水</button
+            ><button data-case="dry" aria-pressed="false">枯水来水</button>
+          </div>
+        </div>
+        <div class="tools">
+          <span class="sim-clock"><i></i><span>仿真时间</span><b id="clock">14:00</b></span
+          ><button id="pause" class="icon-btn" type="button" aria-label="暂停推演" title="暂停推演">
+            <svg><use href="#ico-pause" /></svg></button
+          ><button
+            id="panels"
+            class="icon-btn"
+            aria-expanded="true"
+            aria-controls="instruments"
+            aria-label="收起仪表"
+            title="收起仪表"
+          >
+            <svg><use href="#ico-panel" /></svg></button
+          ><a class="icon-btn" href="home.html" target="_top" aria-label="返回展厅" title="返回展厅"
+            ><svg><use href="#ico-home" /></svg
+          ></a>
+        </div>
+      </header>
+      <div id="instruments">
+        <div class="rail-tabs" role="group" aria-label="仪表分类">
+          <button data-rail="water" aria-pressed="true">水雨情</button
+          ><button data-rail="engineering" aria-pressed="false">工程监测</button>
+        </div>
+        <aside class="rail water" aria-label="水雨情仪表">
+          <section class="card primary">
+            <div class="card-heading">
+              <svg><use href="#ico-wave" /></svg>
+              <h2>库区水情</h2>
+              <span>上游测站</span>
+            </div>
+            <div class="stage-value">
+              <div>
+                <span class="small">库水位</span>
+                <div><b id="level" class="big">142.36</b><small>m</small></div>
+              </div>
+              <div class="change"><span>较 24 小时前</span><b id="delta">+0.67 m</b></div>
+            </div>
+            <div class="chart-top">
+              <h3>近 24 小时</h3>
+              <div class="chart-tabs" role="group" aria-label="趋势指标">
+                <button data-series="level" aria-pressed="true">水位</button
+                ><button data-series="rain" aria-pressed="false">降雨</button>
+              </div>
+            </div>
+            <div class="plot" id="plot">
+              <svg
+                id="trend"
+                viewBox="0 0 250 68"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label="24小时库水位趋势"
+              >
+                <defs>
+                  <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+                    <stop stop-color="#91ded0" stop-opacity=".38" />
+                    <stop offset="1" stop-color="#91ded0" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path class="chart-grid" d="M0 7.5h250M0 32.5h250M0 57.5h250" />
+                <path id="trend-area" fill="url(#wash)" />
+                <path id="trend-line" />
+                <g id="rain-bars"></g>
+                <line id="read-line" x1="249" x2="249" y1="3" y2="65" />
+                <circle id="read-dot" cx="248" cy="16" r="2.6" />
+              </svg>
+              <div class="chart-scale">
+                <span id="chart-max"></span><span id="chart-min"></span>
+              </div>
+              <input
+                id="chart-sample"
+                type="range"
+                min="0"
+                max="24"
+                value="24"
+                step="1"
+                aria-label="查看逐时测值"
+              />
+              <div class="chart-tip" id="chart-tip" hidden></div>
+            </div>
+            <div class="chart-axis"><span>−24 h</span><span>−12 h</span><span>现在</span></div>
+          </section>
+          <section class="card secondary">
+            <div class="card-heading">
+              <svg><use href="#ico-flow" /></svg>
+              <h2>水量平衡</h2>
+              <span>m³/s</span>
+            </div>
+            <div class="flow-row">
+              <span class="flow-name">入库流量</span><b id="inflow">—</b>
+              <div class="meter"><i id="inbar"></i></div>
+            </div>
+            <div class="flow-row out">
+              <span class="flow-name">出库流量</span><b id="outflow">—</b>
+              <div class="meter"><i id="outbar"></i></div>
+            </div>
+            <div class="minor">
+              <span>机组出力</span><b><span id="power">—</span> <small>MW</small></b>
+            </div>
+          </section>
+        </aside>
+        <aside class="rail water load-readout" aria-label="水工受力分析" hidden>
+          <section class="card load-card">
+            <div class="card-heading">
+              <svg><use href="#ico-load" /></svg>
+              <h2>受力分析</h2>
+              <span>模型估算</span>
+            </div>
+            <div class="load-tabs" role="group" aria-label="选择载荷模型">
+              <button data-load-mode="impact">入水冲击</button
+              ><button data-load-mode="pressure">弧门水压</button>
+            </div>
+            <div class="load-legend">
+              <h3 data-load-caption>消力池 · 入水平面</h3>
+              <div data-load-ramp></div>
+              <div class="load-ticks">
+                <span>0</span><span data-load-mid>60</span><span data-load-limit>120+ kPa</span>
+              </div>
+            </div>
+            <div class="load-bays">
+              <h3>各孔峰值 <small>kPa</small></h3>
+              <div role="group" aria-label="选择受力分析孔位">
+                <button data-load-bay="0"><span>G01</span><b>—</b></button>
+                <button data-load-bay="1"><span>G02</span><b>—</b></button>
+                <button data-load-bay="2"><span>G03</span><b>—</b></button>
+              </div>
+            </div>
+            <div class="load-result">
+              <span data-load-sum-label>竖向冲击力 ↓</span
+              ><strong><b data-load-sum>—</b> <small>MN</small></strong>
+            </div>
+            <div class="load-section">
+              <div>
+                <h3 title="点选三维云图可切换测线和取样位置" data-load-station-name>
+                  G01 中心测线
+                </h3>
+                <strong><b data-load-probe>—</b> <small>kPa</small></strong>
+              </div>
+              <svg viewBox="0 0 244 42" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 4H242M2 21H242M2 39H242" class="load-grid" />
+                <path data-load-fill />
+                <path data-load-curve />
+                <line data-load-line y1="2" y2="40" />
+                <circle data-load-point r="2.6" />
+              </svg>
+              <input
+                data-load-station
+                type="range"
+                min="0"
+                max="1000"
+                step="1"
+                value="0"
+                aria-label="沿测线取样"
+              />
+              <div class="load-probe-caption">
+                <span>测点位置</span><output data-load-station-value>—</output>
+              </div>
+            </div>
+            <p data-load-note>按入水动量估算附加压力</p>
+          </section>
+        </aside>
+        <aside class="rail engineering" aria-label="工程监测仪表">
+          <section class="card primary gates">
+            <div class="card-heading">
+              <svg><use href="#ico-gates" /></svg>
+              <h2>泄洪闸调度</h2>
+              <span>三孔溢洪道</span>
+            </div>
+            <div
+              id="gate-diagram"
+              class="gate-diagram"
+              role="group"
+              aria-label="选择单孔闸门"
+            ></div>
+            <div class="gate-data">
+              <span class="actuator-label"
+                ><span id="gate-caption">三孔平均实际开度</span
+                ><small id="gate-motion">已到位</small></span
+              ><b><span id="setting">38</span><small>%</small></b>
+            </div>
+            <div class="gate-slider">
+              <input
+                id="gate"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="38"
+                aria-label="目标闸门开度"
+              />
+              <div class="slider-ticks">
+                <span>全闭</span><b id="target-label">目标 38%</b><span>全开</span>
+              </div>
+            </div>
+            <div class="gate-bottom">
+              <button id="link-gates" aria-pressed="true">
+                <svg><use href="#ico-link" /></svg>三孔联动</button
+              ><span>泄流 <b id="spill">—</b> m³/s</span>
+            </div>
+          </section>
+          <section class="card secondary safety">
+            <div class="card-heading">
+              <svg><use href="#ico-sensor" /></svg>
+              <h2>坝体观测</h2>
+              <span>模拟测点</span>
+            </div>
+            <div class="sensor">
+              <div><small>DP-01</small><strong>坝顶位移</strong></div>
+              <b><span id="shift">—</span> <small>mm</small></b>
+            </div>
+            <div class="sensor">
+              <div><small>SP-02</small><strong>坝基渗流</strong></div>
+              <b><span id="seep">—</span> <small>L/s</small></b>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <footer class="dock">
+        <div class="view-tools">
+          <div class="imagery">
+            <i></i><span id="image-status" role="status">正在载入三维场景</span>
+            <button
+              type="button"
+              id="prototype-open"
+              aria-haspopup="dialog"
+              aria-controls="prototype"
+            >
+              工程原型
+            </button>
+          </div>
+          <div class="camera-actions">
+            <button id="load-toggle" type="button" aria-pressed="false" title="查看水工载荷分布">
+              <svg><use href="#ico-load" /></svg><span>受力分析</span>
+            </button>
+            <button id="inspect" aria-pressed="false" title="沿六个工程部位自动巡检">
+              <svg><use href="#ico-tour" /></svg><span>自动巡检</span>
+            </button>
+            <button id="orbit" hidden aria-pressed="false">
+              <svg><use href="#ico-orbit" /></svg>自由观察
+            </button>
+          </div>
+        </div>
+        <nav id="views" aria-label="枢纽巡检机位">
+          <button data-view="overview" aria-current="true" title="查看枢纽全景">
+            <svg><use href="#ico-cube" /></svg>枢纽全景</button
+          ><button data-view="spillway">
+            <svg><use href="#ico-gates" /></svg>泄洪闸</button
+          ><button data-view="reservoir">
+            <svg><use href="#ico-wave" /></svg>上游库区</button
+          ><button data-view="powerhouse">
+            <svg><use href="#ico-power" /></svg>水电厂房</button
+          ><button data-view="hoist">
+            <svg><use href="#ico-hoist" /></svg>启闭机</button
+          ><button data-view="stilling">
+            <svg><use href="#ico-stilling" /></svg>消力池
+          </button>
+        </nav>
+      </footer>
+    </main>
+    <dialog id="prototype" aria-labelledby="prototype-title">
+      <header class="ref-head">
+        <div>
+          <span>工程原型实拍</span>
+          <h2 id="prototype-title">地狱峡谷大坝</h2>
+        </div>
+        <button type="button" id="prototype-close" aria-label="关闭工程原型">×</button>
+      </header>
+      <div class="ref-switch" role="group" aria-label="选择实拍角度">
+        <button type="button" data-photo="overview">峡谷全景</button
+        ><button type="button" data-photo="dam">坝前实景</button>
+      </div>
+      <figure>
+        <img data-src="/*__HYDRO_REFERENCE__*/" alt="蛇河穿过峡谷，坝体横跨两岸，库区在上游展开" />
+        <figcaption>
+          Sam Beebe 摄 · 2007 · 缩放并转为 WebP ·
+          <a
+            href="https://commons.wikimedia.org/wiki/File:Hells_Canyon_Dam_-_2.jpg"
+            target="_blank"
+            rel="noopener"
+            >原作</a
+          >
+          ·
+          <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener"
+            >CC BY 2.0</a
+          >
+        </figcaption>
+      </figure>
+      <figure hidden>
+        <img
+          data-src="/*__HYDRO_REFERENCE_DETAIL__*/"
+          alt="从下游看三扇坝顶弧形闸门、闸墩和右侧贴坝厂房"
+        />
+        <figcaption>
+          Flytzjl93 摄 · 2018 · 缩放并转为 WebP ·
+          <a
+            href="https://commons.wikimedia.org/wiki/File:Hells_Canyon_Dam,_2018.jpg"
+            target="_blank"
+            rel="noopener"
+            >原作</a
+          >
+          ·
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"
+            >CC BY-SA 4.0</a
+          >
+        </figcaption>
+      </figure>
+      <p>
+        澜川模型参考了蛇河地狱峡谷大坝的三孔弧形表闸、墩顶卷扬和坝后厂房。山谷、设备尺寸和运行工况采用演示设定。
+      </p>
+      <a
+        class="ref-source"
+        href="https://docs.idahopower.com/pdfs/relicensing/hellscanyon/hellspdfs/hc_licenseapp.pdf#page=103"
+        target="_blank"
+        rel="noopener"
+        >查阅运营方工程资料 ↗</a
+      >
+    </dialog>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="ico-load" viewBox="0 0 24 24">
+          <path d="m2 15 5-8 7-3 6 4 2 7-7 5-8-1zM7 14l3-5 5-1 3 3-1 4-5 2z" />
+          <circle cx="13" cy="12.5" r="1.4" />
+        </symbol>
+        <symbol id="ico-hoist" viewBox="0 0 24 24">
+          <path d="M3 20h18M5 20V5h15v3H5m9 0v4m3-4v4m-1 0v4a2 2 0 1 1-4 0" />
+        </symbol>
+        <symbol id="ico-stilling" viewBox="0 0 24 24">
+          <path d="m2 6 6 8h12v4M3 20h18M2 10l5 7m5-7 2 2 2-2m1-3 2 2 2-2" />
+        </symbol>
+        <symbol id="ico-tour" viewBox="0 0 24 24">
+          <path d="m9 7 7 5-7 5zM4 7a9 9 0 1 1-.5 9M4 3v4h4" />
+        </symbol>
+        <symbol id="ico-wave" viewBox="0 0 24 24">
+          <path d="M2 8q3-3 6 0t6 0 8 0M2 14q3-3 6 0t6 0 8 0m-20 5q3-3 6 0t6 0 8 0" />
+        </symbol>
+        <symbol id="ico-flow" viewBox="0 0 24 24">
+          <path d="M2 8h16m-4-4 4 4-4 4M22 16H6m4-4-4 4 4 4" />
+        </symbol>
+        <symbol id="ico-gates" viewBox="0 0 24 24">
+          <path d="M2 5h20M4 5v15h2V9h4v11h3V9h4v11h3V5M2 21h20" />
+        </symbol>
+        <symbol id="ico-sensor" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="2" />
+          <path
+            d="M8 7a7 7 0 0 0 0 10m8-10a7 7 0 0 1 0 10M5 4a11 11 0 0 0 0 16m14-16a11 11 0 0 1 0 16"
+          />
+        </symbol>
+        <symbol id="ico-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8m-15-1v10h12V10" /></symbol>
+        <symbol id="ico-pause" viewBox="0 0 24 24">
+          <path d="M8 5v14m8-14v14" stroke-width="2.8" />
+        </symbol>
+        <symbol id="ico-play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z" /></symbol>
+        <symbol id="ico-panel" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M8 5v14m8-14v14" />
+        </symbol>
+        <symbol id="ico-link" viewBox="0 0 24 24">
+          <path d="m9 15 6-6m-4-1 3-3a4 4 0 0 1 6 6l-3 3m-4 2-3 3a4 4 0 0 1-6-6l3-3" />
+        </symbol>
+        <symbol id="ico-orbit" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="12" rx="10.5" ry="4.2" transform="rotate(-31 12 12)" />
+          <circle cx="12" cy="12" r="6.6" />
+        </symbol>
+        <symbol id="ico-cube" viewBox="0 0 24 24">
+          <path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5m-9 5-9-5m9 5v10" />
+        </symbol>
+        <symbol id="ico-power" viewBox="0 0 24 24">
+          <path d="M3 20V9l6 3V8l6 3V5h3l2 8h1v7ZM7 16h2m4 0h2" />
+        </symbol>
+      </defs>
+    </svg>
+    <script>
+      /*__RUNTIME__*/
+    </script>
+    <script>
+      /*__MODULE_BUNDLE__*/
+    </script>
+  </body>
+</html>

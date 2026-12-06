@@ -166,5 +166,17 @@
     "preview": "assets/previews/assembly-hall.webp",
     "tags": ["六轴机械臂", "漆膜覆盖", "七机位巡检"],
     "renderer": "generic"
+  },
+  {
+    "id": "hydro-works",
+    "title": "澜川 · 智能水利枢纽",
+    "description": "沿峡谷水库巡看大坝、泄洪闸与厂房，逐孔调节闸门，观察泄流和库水位的变化。",
+    "category": "3d",
+    "label": "LANCHUAN HYDRO WORKS",
+    "width": 1920,
+    "height": 1080,
+    "preview": "assets/previews/hydro-works.webp",
+    "tags": ["水情监测", "闸门调度", "枢纽巡检"],
+    "renderer": "generic"
   }
 ]

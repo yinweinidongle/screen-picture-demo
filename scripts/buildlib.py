@@ -310,6 +310,29 @@ class Builder:
                 check=True,
             ).stdout.decode("utf-8")
             extra_notices.append("docs/licensing/three-webgpu-MIT.txt")
+        if "/*__HYDRO_SCENE__*/" in content:
+            extra_notices.append("docs/licensing/hydro-works-assets.txt")
+            scene_module = subprocess.check_output(
+                ["node", "scripts/bundle-screen.mjs", str(source / "scene.js"), "esm"],
+                cwd=ROOT,
+            )
+            replacements["/*__HYDRO_SCENE__*/"] = self.resource(
+                scene_module, "hydro-scene", "js", "text/javascript"
+            )
+        if "/*__HYDRO_HOIST__*/" in content:
+            asset = safe_path("assets/models/hydro-hoist.glb")
+            replacements["/*__HYDRO_HOIST__*/"] = self.resource(
+                asset.read_bytes(), asset.stem, "glb", "model/gltf-binary"
+            )
+        for token, filename in [
+            ("/*__HYDRO_VOLUME__*/", "hydro-plunge-sdf.bin.gz"),
+            ("/*__HYDRO_VOLUME_HIGH__*/", "hydro-plunge-sdf-flood.bin.gz"),
+        ]:
+            if token in content:
+                asset = safe_path("assets/models/" + filename)
+                replacements[token] = self.resource(
+                    asset.read_bytes(), asset.stem, "gz", "application/gzip"
+                )
         if "/*__RELAY_LOCATOR__*/" in content:
             extra_notices.append("docs/licensing/earth-link-assets.txt")
             replacements["/*__RELAY_LOCATOR__*/"] = self.resource(
@@ -401,6 +424,15 @@ class Builder:
             ("VERDANT_HOUSE", "art/verdant-glasshouse.webp", None),
             ("VERDANT_FASCIA", "art/verdant-fascia.webp", None),
             ("VERDANT_BEZEL", "art/verdant-bezel.webp", None),
+            ("HYDRO_CONCRETE", "art/hydro-concrete.webp", None),
+            ("HYDRO_ROCK", "art/hydro-rock.webp", None),
+            ("HYDRO_FLOOD", "art/hydro-splash-flood.webp", None),
+            ("HYDRO_SPRAY_DENSITY", "art/hydro-spray-density.png", None),
+            ("HYDRO_DROPLETS", "art/hydro-spray-atlas.png", None),
+            ("HYDRO_PLUNGE", "art/hydro-splash.webp", None),
+            ("HYDRO_REFERENCE", "art/hydro-reference.webp", None),
+            ("HYDRO_REFERENCE_DETAIL", "art/hydro-reference-detail.webp", None),
+            ("HYDRO_TREES", "art/hydro-trees.webp", None),
             ("ASSEMBLY_HEADER", "art/assembly-fascia.webp", None),
             ("WANGSHU_HEADER", "art/wangshu-fascia.webp", None),
             ("WANGSHU_POSTER", "art/wangshu-platform.webp", None),
@@ -540,7 +572,13 @@ class Builder:
             f"docs/licensing/{entry['id']}-assets.txt"
             for entry in entries
             if entry["id"]
-            in {"earth-link", "aero-lab", "wangshu-station", "assembly-hall"}
+            in {
+                "earth-link",
+                "aero-lab",
+                "wangshu-station",
+                "assembly-hall",
+                "hydro-works",
+            }
         ]
         self.finish("home.html", content, notices)
         shutil.copyfile(self.out / "home.html", self.out / "index.html")

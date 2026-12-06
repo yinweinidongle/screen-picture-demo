@@ -4,7 +4,7 @@ const { outputFiles } = await build({
   entryPoints: [process.argv[2]],
   platform: 'browser',
   target: 'es2022',
-  format: 'iife',
+  format: process.argv[3] ?? 'iife',
   bundle: true,
   minify: true,
   legalComments: 'inline',
