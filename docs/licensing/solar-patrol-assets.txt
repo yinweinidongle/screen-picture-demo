@@ -1,0 +1,21 @@
+Heliofield — solar inspection simulation
+
+The aircraft, photovoltaic modules, structures, shaders, flight path and
+simulated temperature fields are original procedural work under the project
+MIT license. Three.js and its addons are used under MIT.
+
+Qwantani Sunrise, photographed by Greg Zaal and processed by Jarod Guest.
+The original 2K HDR panorama supplies the sky, lighting and reflections.
+https://polyhaven.com/a/qwantani_sunrise
+
+Gravelly Sand, authored by Dario Barresi. The 1K diffuse and OpenGL normal
+images are resized to 768 pixels and encoded as WebP for local delivery.
+https://polyhaven.com/a/gravelly_sand
+
+Both Poly Haven assets are distributed under CC0 1.0.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The gallery preview is a browser capture of this simulated scene.
+The distant windbreak reuses the project's generated hydro-trees.webp atlas.
+Its original provenance is recorded in assets/manifest.json.

@@ -178,5 +178,17 @@
     "preview": "assets/previews/hydro-works.webp",
     "tags": ["水情监测", "闸门调度", "枢纽巡检"],
     "renderer": "generic"
+  },
+  {
+    "id": "solar-patrol",
+    "title": "曦巡 · 光伏无人机巡检",
+    "description": "跟随无人机逐排扫描光伏组件，观察光锥命中、红外热像和热斑回放。",
+    "category": "3d",
+    "label": "HELIOFIELD UAV",
+    "width": 1536,
+    "height": 864,
+    "preview": "assets/previews/solar-patrol.webp",
+    "tags": ["无人机巡检", "体积光锥", "组件热像"],
+    "renderer": "generic"
   }
 ]

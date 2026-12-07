@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#101418" />
+    <link rel="icon" href="data:," />
+    <title>曦巡 · 光伏无人机巡检</title>
+    <style>
+      /*__SCREEN_CSS__*/
+    </style>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="mark" viewBox="0 0 32 32">
+          <path
+            fill="currentColor"
+            d="m4 24 7.6-16h4.8L8.8 24zm8.4 0L20 8h4.8l-7.6 16zm8.4 0 3-6.3h4.8l-3 6.3z"
+          />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" /></symbol>
+        <symbol id="pin" viewBox="0 0 24 24">
+          <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z" />
+          <circle cx="12" cy="10" r="2" />
+        </symbol>
+        <symbol id="camera" viewBox="0 0 24 24">
+          <rect x="3" y="6" width="13" height="12" rx="2" />
+          <path d="m16 10 5-3v10l-5-3" />
+        </symbol>
+        <symbol id="map" viewBox="0 0 24 24">
+          <path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zm6-2v15m6-12v15" />
+        </symbol>
+        <symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M7 4v16l13-8z" />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M6 4h4v16H6zm8 0h4v16h-4z" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24">
+          <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+        </symbol>
+        <symbol id="alt" viewBox="0 0 24 24"><path d="M4 19h16M12 15V4m-4 4 4-4 4 4" /></symbol>
+        <symbol id="speed" viewBox="0 0 24 24">
+          <path d="M4 18a9 9 0 1 1 16 0M12 14l5-6M4 18h16" />
+        </symbol>
+        <symbol id="range" viewBox="0 0 24 24">
+          <path d="m3 17 14-14 4 4L7 21zm6-6 3 3m1-7 3 3" />
+        </symbol>
+        <symbol id="battery" viewBox="0 0 24 24">
+          <rect x="2" y="7" width="17" height="10" rx="2" />
+          <path d="M22 10v4M5 10v4m4-4v4m4-4v4" />
+        </symbol>
+        <symbol id="cross" viewBox="0 0 24 24">
+          <path d="M2 12h6m8 0h6M12 2v6m0 8v6" />
+          <circle cx="12" cy="12" r="6" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="mast">
+      <div class="brand">
+        <span class="brand-mark"
+          ><svg><use href="#mark" /></svg
+        ></span>
+        HELIO<span>FIELD</span>
+      </div>
+      <i class="divider"></i><span class="mast-title">光伏运维中心</span>
+      <div class="end">
+        <span class="sim"><i></i>仿真模式</span><i class="divider"></i
+        ><a href="home.html"
+          ><svg><use href="#arrow" /></svg>返回展厅</a
+        >
+      </div>
+    </header>
+    <main
+      id="patrol"
+      data-sky="/*__SOLAR_SKY__*/"
+      data-trees="/*__HYDRO_TREES__*/"
+      data-gravel="/*__SOLAR_GRAVEL__*/"
+      data-normal="/*__SOLAR_NORMAL__*/"
+    >
+      <div class="page-head">
+        <div>
+          <p class="eyebrow"><i></i> FLIGHT OPERATIONS</p>
+          <h1>光伏无人机巡检</h1>
+        </div>
+        <div class="site">
+          <svg><use href="#pin" /></svg>
+          <div><b>祁原光伏电站</b><small>Q I Y U A N &nbsp; / &nbsp; A 区阵列</small></div>
+        </div>
+      </div>
+      <div class="workspace">
+        <section class="live" aria-label="飞行监视">
+          <div class="scene" id="viewport">
+            <canvas id="world" aria-label="无人机在光伏阵列上方飞行并扫描组件"></canvas>
+            <div class="unavailable" hidden>三维视图暂不可用，可在右侧航线上查看巡检进度。</div>
+            <div class="camera-info">
+              <span class="onair"></span><strong>巡检画面</strong><small>CAM 01</small>
+            </div>
+            <div class="cameras" role="group" aria-label="机位">
+              <button data-view="follow" aria-pressed="true">
+                <svg><use href="#camera" /></svg>跟随机位</button
+              ><button data-view="overview" aria-pressed="false">
+                <svg><use href="#map" /></svg>场站俯瞰
+              </button>
+            </div>
+            <div class="frame-mark tl"></div>
+            <div class="frame-mark tr"></div>
+            <div class="frame-mark bl"></div>
+            <div class="frame-mark br"></div>
+            <div class="camera-bottom">
+              <div class="flight-label">
+                <i></i>
+                <div>
+                  <small>AIRCRAFT</small><b>巡检机 <em>/</em> UAV–07</b>
+                </div>
+              </div>
+              <button id="expand" aria-label="全屏显示巡检画面" title="全屏显示巡检画面">
+                <svg><use href="#expand" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="transport">
+            <button id="toggle" class="primary" aria-label="暂停巡检">
+              <svg><use href="#pause" /></svg>
+            </button>
+            <time id="time">00:00</time
+            ><input
+              id="seek"
+              type="range"
+              min="0"
+              step=".05"
+              value="0"
+              aria-label="巡检回放进度"
+            /><time id="total"></time> <button id="rate" aria-label="切换播放倍速">1×</button
+            ><button id="reset" aria-label="从头巡检" title="从头巡检">
+              <svg><use href="#restart" /></svg>
+            </button>
+          </div>
+          <div class="metrics">
+            <div>
+              <label
+                ><svg><use href="#alt" /></svg>相对高度</label
+              ><b id="altitude"></b><small> m</small>
+            </div>
+            <div>
+              <label
+                ><svg><use href="#speed" /></svg>飞行速度</label
+              ><b id="velocity"></b><small> m/s</small>
+            </div>
+            <div>
+              <label
+                ><svg><use href="#range" /></svg>累计航程</label
+              ><b id="distance"></b><small> m</small>
+            </div>
+            <div>
+              <label
+                ><svg><use href="#battery" /></svg>剩余电量</label
+              ><b id="charge"></b><small> %</small>
+            </div>
+          </div>
+        </section>
+        <aside class="rail" aria-label="巡检数据">
+          <section class="mission-section">
+            <div class="section-title">
+              <h2>任务概览</h2>
+              <span class="idtag">PV–A01</span>
+            </div>
+            <div class="progress-line">
+              <div><strong id="percent">0</strong><span> %</span></div>
+              <p><b id="count">0 / 96</b><br />组件已检</p>
+            </div>
+            <div class="progress-track"><i id="fill"></i></div>
+            <div class="map-head">
+              <span>阵列航线</span><span class="route-key"><i></i>无人机</span>
+            </div>
+            <canvas
+              id="route"
+              width="480"
+              height="104"
+              aria-label="六行光伏组件的巡检覆盖图"
+            ></canvas>
+          </section>
+          <section class="thermal-section">
+            <div class="section-title">
+              <h2>组件热像</h2>
+              <span class="sensor-id">IR / CH 02</span>
+            </div>
+            <div class="thermal-display">
+              <canvas
+                id="thermal"
+                width="270"
+                height="112"
+                aria-label="已扫描组件的温度分布"
+              ></canvas
+              ><b id="thermal-id"></b><strong id="temp"></strong>
+            </div>
+            <div class="scale"><span>22°C</span><i></i><span>76°C</span></div>
+          </section>
+          <section class="log-section">
+            <div class="section-title">
+              <h2>异常记录</h2>
+              <span class="alert-count" id="alerts">00</span>
+            </div>
+            <div id="log" aria-label="点击异常组件以回看命中时刻"></div>
+          </section>
+        </aside>
+      </div>
+      <footer>
+        <span><i></i><b id="state">航线巡检中</b></span
+        ><span>模拟巡检数据 <em>/</em> 任务 PV–A01</span>
+      </footer>
+    </main>
+    <script>
+      /*__RUNTIME__*/
+    </script>
+    <script>
+      /*__MODULE_BUNDLE__*/
+    </script>
+  </body>
+</html>

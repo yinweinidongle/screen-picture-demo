@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "checkedOn": "2026-11-24",
-  "provider": "Natural Earth / NACIS and Solar System Scope",
+  "provider": "Natural Earth / NACIS, Solar System Scope and Poly Haven",
   "sources": [
     {
       "id": "admin1",
@@ -119,6 +119,32 @@
       "sourcePage": "https://www.solarsystemscope.com/textures/",
       "license": "CC-BY-4.0",
       "licenseEvidence": "https://www.solarsystemscope.com/textures/",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true
+    },
+    {
+      "id": "solar-gravel-diff",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_diff_1k.jpg",
+      "bytes": 1062525,
+      "sha256": "bc1624594ce807f04eaa023f6f9df93ffefd20904570cd46ca302b954ef80eec",
+      "version": "1K JPEG",
+      "sourcePage": "https://polyhaven.com/a/gravelly_sand",
+      "license": "CC0-1.0",
+      "licenseEvidence": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true
+    },
+    {
+      "id": "solar-gravel-normal",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_nor_gl_1k.jpg",
+      "bytes": 1387739,
+      "sha256": "7ccb08525d46520a6d00262f4f73483b3569cc6cbc2908da069f033290d1c2f8",
+      "version": "1K JPEG",
+      "sourcePage": "https://polyhaven.com/a/gravelly_sand",
+      "license": "CC0-1.0",
+      "licenseEvidence": "https://polyhaven.com/license",
       "commercialUse": true,
       "redistribution": true,
       "modification": true

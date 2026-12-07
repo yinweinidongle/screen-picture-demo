@@ -761,6 +761,50 @@
       "license": "Capture of original artwork and project interface; see docs/licensing/hydro-works-assets.txt",
       "status": "composite",
       "sha256": "ad15e260b1547ff574e369533c40373cefbcec04ed9876e171c1dad1f9a68636"
+    },
+    {
+      "path": "assets/textures/solar-gravel-diff.webp",
+      "source": "Gravelly Sand diffuse map, resized from 1K to 768 px and encoded as WebP. https://polyhaven.com/a/gravelly_sand",
+      "author": "Dario Barresi / Poly Haven",
+      "license": "CC0-1.0",
+      "status": "verified",
+      "upstream": [
+        "solar-gravel-diff"
+      ],
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "sha256": "e1bfefb861ab5c265b4e076a54b4ef657db8ecfab13b06e3dedc3f63d7238bc0"
+    },
+    {
+      "path": "assets/textures/solar-gravel-normal.webp",
+      "source": "Gravelly Sand OpenGL normal map, resized from 1K to 768 px and encoded as WebP. https://polyhaven.com/a/gravelly_sand",
+      "author": "Dario Barresi / Poly Haven",
+      "license": "CC0-1.0",
+      "status": "verified",
+      "upstream": [
+        "solar-gravel-normal"
+      ],
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "sha256": "aa33798619c5bc1031f897f6ef8cdad51631a890407e06f3fff5c6f536653189"
+    },
+    {
+      "path": "assets/environments/solar-sunrise.hdr",
+      "source": "Unmodified Qwantani Sunrise 2K HDR, used for image-based lighting, reflections and the sky. https://polyhaven.com/a/qwantani_sunrise",
+      "author": "Greg Zaal and Jarod Guest / Poly Haven",
+      "license": "CC0-1.0",
+      "status": "verified",
+      "sha256": "abafc40d54f2f9b2f6d3167bebad55fbf2ab250656a27cf08fad0dd885ac0c2b"
+    },
+    {
+      "path": "assets/previews/solar-patrol.webp",
+      "source": "Browser capture of the running Heliofield dashboard and its solar UAV inspection scene.",
+      "author": "VIZ / LAB contributors",
+      "license": "Capture of project interface and local scene assets; see docs/licensing/solar-patrol-assets.txt",
+      "status": "composite",
+      "sha256": "12b0ecc05f469accf0ef74460ea01ca2c7b91fe8f2260e733d7ff91e1fbf9d98"
     }
   ]
 }
