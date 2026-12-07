@@ -12,7 +12,9 @@ test('solar patrol replays cone contacts, heat images and alerts on the same clo
   await page.goto('/solar-patrol.html');
   await expect(page.locator('#world')).toHaveAttribute('data-ready', 'true');
   await expect(page.locator('#thermal-id')).toHaveText('PV / A-04');
-  // A-01 stays selected during these samples. Count developed thermal pixels
+  await expect(page.locator('#leg')).toHaveText('A 排');
+  expect(Number(await page.locator('#altitude').innerText())).toBeGreaterThan(8);
+  // A-02 stays selected during these samples. Count developed thermal pixels
   // before/after the same front and compare the whole image on a backward seek.
   const sample = async (time) => {
     await page.getByRole('slider').fill(String(time));
@@ -27,12 +29,12 @@ test('solar patrol replays cone contacts, heat images and alerts on the same clo
       return { count, checksum };
     });
   };
-  const first = await sample(2.1),
-    later = await sample(2.5);
+  const first = await sample(2.5),
+    later = await sample(2.85);
   expect(first.count).toBeGreaterThan(0);
   expect(later.count).toBeGreaterThan(first.count);
   expect(later.count).toBeLessThan(270 * 112);
-  expect(await sample(2.1)).toEqual(first);
+  expect(await sample(2.5)).toEqual(first);
   await page.getByRole('button', { name: '场站俯瞰' }).click();
   await expect(page.getByRole('button', { name: '场站俯瞰' })).toHaveAttribute(
     'aria-pressed',
@@ -48,6 +50,7 @@ test('solar patrol replays cone contacts, heat images and alerts on the same clo
   await page.getByRole('slider').press('End');
   await expect(page.locator('#count')).toHaveText('96 / 96');
   await expect(page.locator('#state')).toHaveText('巡检已完成');
+  await expect(page.locator('#leg')).toHaveText('F 排');
   await expect(page.locator('#log button')).toHaveCount(7);
   await page.locator('#log button').last().click();
   await expect(page.locator('#thermal-id')).toHaveText('PV / A-04');

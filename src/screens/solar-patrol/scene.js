@@ -8,6 +8,7 @@ import { buildField, packetTexture } from './field.js';
 import { plantMargins } from './landscape.js';
 import {
   SENSOR_DROP,
+  FLIGHT_HEIGHT,
   packets,
   ROW_GAP,
   ROWS,
@@ -18,19 +19,30 @@ import {
   panelX,
 } from './mission.js';
 
-import { BEAM_SLOPE, DESCENT, SPREAD, SCAN_PERIOD } from './scan.js';
+import { BEAM_SLOPE, RIM_TRAVEL, SCAN_PERIOD } from './scan.js';
 
 function scanner(uniforms) {
-  const height = 4.9;
-  const geometry = new T.ConeGeometry(height * BEAM_SLOPE * 1.22, height, 72, 1, true);
+  const height = FLIGHT_HEIGHT + 0.3;
+  const geometry = new T.ConeGeometry(height * BEAM_SLOPE * 1.035, height, 72, 1, true);
   geometry.translate(0, -height / 2, 0);
   const material = new T.ShaderMaterial({
     uniforms,
     transparent: true,
     depthWrite: false,
-    blending: T.AdditiveBlending,
     vertexShader: `varying vec3 world;void main(){world=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);}`,
-    fragmentShader: `uniform vec3 sensor;uniform float missionTime;varying vec3 world;
+    fragmentShader: `uniform vec3 sensor;uniform float missionTime;uniform int latestPacket;
+      uniform highp sampler2D packetTable;varying vec3 world;
+      const float slope=${BEAM_SLOPE.toFixed(4)};
+      const float travel=${RIM_TRAVEL.toFixed(8)};
+      const float shell=slope*1.035;
+      float band(vec3 p,vec4 packet,vec2 velocity) {
+        float depth=packet.y-p.y;
+        float r=max(.02,depth*slope);
+        vec2 center=packet.xz+velocity*depth*travel;
+        float edge=(length(p.xz-center)/r-.83)/.17;
+        float slice=(depth-(missionTime-packet.w)/travel)/(.062+.024*depth);
+        return exp(-slice*slice-edge*edge)*smoothstep(.6,4.5,depth);
+      }
       float opaqueDistance(vec3 origin,vec3 ray){
         float limit=ray.y<-.001?-origin.y/ray.y:100.;
         for(int i=-1;i<=1;i++){
@@ -51,20 +63,31 @@ function scanner(uniforms) {
       }
       void main(){
         vec3 ray=normalize(world-cameraPosition);
-        float limit=opaqueDistance(world,ray);
-        float extinction=0.;
-        float stepSize=min(limit,5.8)/24.;
+        vec3 start=world-sensor;
+        float a=dot(ray.xz,ray.xz)-shell*shell*ray.y*ray.y;
+        float b=dot(start.xz,ray.xz)-shell*shell*start.y*ray.y;
+        float exitDistance=a>.0001 ? max(.001,-2.*b/a) : 18.;
+        float stepSize=min(opaqueDistance(world,ray),exitDistance)/24.;
+        vec4 current=texelFetch(packetTable,ivec2(0,latestPacket),0);
+        vec2 velocity=texelFetch(packetTable,ivec2(1,latestPacket),0).xy;
+        int prev=max(0,latestPacket-1);
+        vec4 previous=texelFetch(packetTable,ivec2(0,prev),0);
+        vec2 prevVelocity=texelFetch(packetTable,ivec2(1,prev),0).xy;
+        float haze=0.,light=0.;
         for(int i=0;i<24;i++){
           vec3 p=world+ray*(float(i)+.5)*stepSize;
           float depth=sensor.y-p.y;
           if(depth<=.015 || p.y<0.)continue;
-          float radial=length(p.xz-sensor.xz)/(depth*${BEAM_SLOPE.toFixed(3)});
-          float core=exp(-2.8*radial*radial);
-          float feather=1.-smoothstep(.50,1.18,radial);
-          extinction += stepSize*core*feather/(.48+.28*depth);
+          float r=length(p.xz-sensor.xz)/(depth*slope);
+          float edge=1.-smoothstep(.92,1.025,r);
+          float density=(.50+.60*smoothstep(.6,.96,r))*edge;
+          haze+=stepSize*density/max(.24,depth*slope);
+          light+=stepSize*max(band(p,current,velocity),band(p,previous,prevVelocity));
         }
-        float a=1.-exp(-.44*extinction);
-        gl_FragColor=vec4(vec3(.59,.87,.78),a);
+        float veil=1.-exp(-.135*haze),shine=1.-exp(-.83*light);
+        float alpha=veil+shine*(1.-veil);
+        vec3 rgb=mix(vec3(.32,.54,.67),vec3(.65,.84,.96),shine/max(.001,alpha));
+        gl_FragColor=vec4(rgb,alpha);
         #include <colorspace_fragment>
       }`,
   });
@@ -109,28 +132,6 @@ export function mountScene(host, resources, invalidate) {
   scene.add(drone, beam);
   drone.traverse((part) => part.layers.enable(1));
   const mirror = aircraftMirror(renderer, scene, uniforms, compact);
-  const pulseGeometry = new T.RingGeometry(0.927, 1.054, 96);
-  pulseGeometry.rotateX(-Math.PI / 2);
-  const pulses = Array.from({ length: 3 }, () => {
-    const material = new T.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      side: T.DoubleSide,
-      blending: T.AdditiveBlending,
-      uniforms: { strength: { value: 0 } },
-      vertexShader: `varying vec2 ringPos;void main(){ringPos=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader: `varying vec2 ringPos;uniform float strength;void main(){
-        float d=abs(length(ringPos)-1.);
-        float core=exp(-d*d/.000075),halo=exp(-d*d/.00070);
-        gl_FragColor=vec4(.63,.92,.80,(core+.35*halo)*strength);
-        #include <colorspace_fragment>
-      }`,
-    });
-    const pulse = new T.Mesh(pulseGeometry, material);
-    pulse.renderOrder = 5;
-    scene.add(pulse);
-    return pulse;
-  });
   const sun = new T.DirectionalLight(0xffebd7, 2.24);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(compact ? 1024 : 2048);
@@ -147,7 +148,7 @@ export function mountScene(host, resources, invalidate) {
   sun.shadow.bias = -0.000085;
   scene.add(sun, sun.target);
   scene.add(new T.HemisphereLight(0xc5dbef, 0x927f68, 0.27));
-  const lamp = new T.PointLight(0xb7ffe6, 1.6, 7);
+  const lamp = new T.PointLight(0xc8e8ff, 1.6, 12);
   scene.add(lamp);
   const manager = new T.LoadingManager();
   let mapsReady = false,
@@ -247,22 +248,6 @@ export function mountScene(host, resources, invalidate) {
     beam.visible = active;
     const latest = Math.min(packets.length - 1, Math.floor(time / SCAN_PERIOD));
     uniforms.latestPacket.value = latest;
-    for (let i = 0; i < pulses.length; i++) {
-      const pulse = pulses[i],
-        packet = packets[latest - i];
-      pulse.visible = false;
-      if (!active || !packet) continue;
-      const depth = (time - packet.time) / (1 / DESCENT + BEAM_SLOPE / SPREAD);
-      if (depth <= 0.035 || depth >= packet.y) continue;
-      pulse.visible = true;
-      pulse.position.set(
-        packet.x + (packet.vx * depth) / DESCENT,
-        packet.y - depth,
-        packet.z + (packet.vz * depth) / DESCENT,
-      );
-      pulse.scale.setScalar(depth * BEAM_SLOPE);
-      pulse.material.uniforms.strength.value = 0.45 * (1 - (0.45 * depth) / packet.y);
-    }
     lamp.position.copy(beam.position);
     lamp.intensity = active ? 1.6 : 0;
     const topView = mode === 'overview',
@@ -286,8 +271,8 @@ export function mountScene(host, resources, invalidate) {
       eye.set(8, Math.max(28, 30 / camera.aspect), 13);
     } else {
       const zoom = Math.max(1, 0.98 / camera.aspect);
-      eye.set(pose.x + 2.55 * zoom, pose.y + 1.44 * zoom, pose.z + 4.85 * zoom);
-      focus.set(pose.x - 0.28, pose.y - 0.99, pose.z - 0.5);
+      eye.set(pose.x + 4.25 * zoom, pose.y - 0.72 * zoom, pose.z + 9.45 * zoom);
+      focus.set(pose.x - 0.28, (pose.y + PANEL_Y) * 0.5 + 0.31, pose.z - 0.3);
     }
     camera.position.copy(eye);
     camera.lookAt(focus);
@@ -300,7 +285,7 @@ export function mountScene(host, resources, invalidate) {
       probe = new T.WebGLCubeRenderTarget(compact ? 128 : 256, { type });
       const capture = new T.CubeCamera(0.15, 220, probe);
       capture.position.set(0, 2.5, -ROW_GAP * 2.5);
-      const moving = [drone, beam, ...pulses],
+      const moving = [drone, beam],
         visibility = moving.map((obj) => obj.visible);
       moving.forEach((obj) => (obj.visible = false));
       uniforms.scanActive.value = 0;

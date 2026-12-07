@@ -81,7 +81,7 @@ float echo(){
     int k=latestPacket-i;
     if(k<0)break;
     float age=missionTime-hitTime(k);
-    ring=max(ring,exp(-age*age/.0013));
+    ring=max(ring,exp(-age*age/.00075));
   }
   return ring;
 }`;
@@ -197,7 +197,7 @@ function shade(mat, uniforms, modules) {
     }
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <opaque_fragment>',
-      'outgoingLight+=vec3(.13,.48,.37)*surfaceLit()*.22+vec3(.22,.85,.66)*echo()*.67;\n#include <opaque_fragment>',
+      'outgoingLight+=vec3(.23,.40,.54)*surfaceLit()*.18+vec3(.51,.78,.93)*echo()*.24;\n#include <opaque_fragment>',
     );
   };
   mat.customProgramCacheKey = () => (modules ? 'pv-module' : 'pv-ground');

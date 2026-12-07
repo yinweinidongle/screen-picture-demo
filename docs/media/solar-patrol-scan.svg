@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 298" role="img" aria-labelledby="title description">
+  <title id="title">无人机巡检的光罩覆盖与热像显影示意</title>
+  <desc id="description">左侧是巡航高度约 8.4 米的侧视图。中央板面上的光斑直径约 3.3 米。右侧为组件表面，脉冲先接触的位置先形成热像。</desc>
+  <defs>
+    <linearGradient id="veil" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#8fbace" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#9ed5e8" stop-opacity=".34"/>
+    </linearGradient>
+    <radialGradient id="heat" cx=".57" cy=".57" r=".69">
+      <stop stop-color="#fff0aa"/><stop offset=".11" stop-color="#fbab65"/>
+      <stop offset=".26" stop-color="#c9556b"/><stop offset=".5" stop-color="#71386f"/>
+      <stop offset="1" stop-color="#352952"/>
+    </radialGradient>
+    <pattern id="cells" width="28" height="16" patternUnits="userSpaceOnUse" x="538" y="96">
+      <path d="M0 16V0H28" fill="none" stroke="#a7bed3" stroke-opacity=".45" stroke-width="1"/>
+      <path d="M3 8H25" stroke="#a7bed3" stroke-opacity=".18" stroke-width=".7"/>
+    </pattern>
+    <clipPath id="module"><rect x="538" y="96" width="336" height="96" rx="3"/></clipPath>
+    <filter id="bloom" x="-.3" y="-.8" width="1.6" height="2.6">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+  </defs>
+  <rect width="960" height="298" rx="9" fill="#181f22"/>
+  <path d="M474 24v248" stroke="#384446"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#edf2ed">
+    <g font-weight="650" font-size="18">
+      <text x="29" y="36">光罩覆盖</text><text x="501" y="36">板面成像</text>
+    </g>
+    <g fill="#a9beb9" font-size="12">
+      <text x="29" y="57">沿航向侧视</text><text x="501" y="57">单块组件俯视</text>
+    </g>
+    <path d="M42 238H440" stroke="#60716d"/>
+    <path d="M139 214h253v4H139z" fill="#597588"/>
+    <path d="M147 218v19m222-19v19" stroke="#6a7777" stroke-width="3"/>
+    <path d="m236 70-35 144q35 9 70 0Z" fill="url(#veil)" stroke="#a3cddf" stroke-opacity=".36"/>
+    <ellipse cx="236" cy="171" rx="24" ry="5.2" fill="none" stroke="#cdefff" stroke-width="4" filter="url(#bloom)"/>
+    <ellipse cx="236" cy="171" rx="24" ry="5.2" fill="none" stroke="#ccedf7" stroke-width="1.4"/>
+    <g stroke="#c7d2d0" stroke-linecap="round">
+      <path d="m205 56 21 6h19l21-6m-44 9-3 7m30-7 3 7" stroke-width="3" fill="none"/>
+      <path d="M192 53h26m35 0h27"/>
+      <rect x="222" y="56" width="27" height="10" rx="5" fill="#879495"/>
+      <circle cx="236" cy="68" r="2.5" fill="#c6eeff"/>
+    </g>
+    <g fill="none" stroke="#86968c">
+      <path d="M108 60v177m-5-177h10m-10 177h10"/>
+      <path d="M201 244v7m70-7v7m-70-4h70"/>
+      <path d="M262 171h18l16-12h19"/>
+    </g>
+    <g fill="#d8ef8f" font-size="15" font-weight="600">
+      <text x="47" y="150">8.4 m</text>
+      <text x="236" y="273" text-anchor="middle">约 3.3 m</text>
+    </g>
+    <text x="320" y="162" fill="#c8e6ee" font-size="13">下降光圈</text>
+    <text x="386" y="208" fill="#a9beb9" font-size="12">板面</text>
+    <g clip-path="url(#module)">
+      <rect x="538" y="96" width="336" height="96" fill="#263a48"/>
+      <ellipse cx="596" cy="145" rx="145" ry="110" fill="url(#heat)"/>
+      <ellipse cx="596" cy="145" rx="149" ry="111" fill="none" stroke="#b8e6f2" stroke-width="4" filter="url(#bloom)"/>
+      <ellipse cx="596" cy="145" rx="149" ry="111" fill="none" stroke="#c4e9f6" stroke-width="1.3"/>
+      <rect x="538" y="96" width="336" height="96" fill="url(#cells)"/>
+    </g>
+    <rect x="537" y="95" width="338" height="98" rx="4" fill="none" stroke="#7a8a90"/>
+    <path d="M540 79h73m-5-4 5 4-5 4" fill="none" stroke="#cae584"/>
+    <text x="622" y="83" fill="#c9d8bd" font-size="12">扫描方向</text>
+    <g fill="#dbe5e0" font-size="13" text-anchor="middle">
+      <text x="603" y="222">已显影</text><text x="741" y="222">接触前沿</text><text x="837" y="222">待扫描</text>
+    </g>
+    <path d="M603 197v9m138-9v9m96-9v9" stroke="#879898"/>
+    <text x="538" y="266" fill="#a9beb9" font-size="13">光圈每 0.66 秒发出一次，接触处在 0.32 秒内显影。</text>
+  </g>
+</svg>

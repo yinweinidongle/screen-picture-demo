@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-import { arrival, BEAM_SLOPE, DESCENT, SCAN_PERIOD } from './scan.js';
+import { arrival, BEAM_SLOPE, RIM_TRAVEL, SCAN_PERIOD } from './scan.js';
 
 export const ROWS = 6;
 export const COLS = 16;
@@ -9,6 +9,7 @@ export const TILT = 0.26;
 export const PANEL_Y = 1.06;
 export const ROW_GAP = 4.7;
 export const SENSOR_DROP = 0.48;
+export const FLIGHT_HEIGHT = 8.4;
 const SPEED = 1.45;
 const startX = -14.2;
 const endX = -startX;
@@ -28,7 +29,7 @@ export function flightAt(time) {
   return {
     x,
     z,
-    y: 4.45 + 0.12 * Math.sin(time * 0.47),
+    y: FLIGHT_HEIGHT + 0.12 * Math.sin(time * 0.47),
     row,
     yaw: Math.atan2(forward * Math.cos(angle), -Math.sin(angle)),
     distance,
@@ -88,7 +89,7 @@ for (const panel of panels) {
   const indices = [];
   packets.forEach((p, i) => {
     const depth = p.y - PANEL_Y + rise / 2,
-      reach = depth * (BEAM_SLOPE + SPEED / DESCENT);
+      reach = depth * (BEAM_SLOPE + SPEED * RIM_TRAVEL);
     if (Math.abs(p.x - panel.x) <= reach + WIDTH / 2 && Math.abs(p.z - panel.z) <= reach + span / 2)
       indices.push(i);
   });

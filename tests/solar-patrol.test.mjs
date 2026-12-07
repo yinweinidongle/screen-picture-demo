@@ -16,6 +16,7 @@ import {
   arrival,
   BEAM_SLOPE,
   DESCENT,
+  RIM_TRAVEL,
   SPREAD,
   developed,
   DEVELOP_TIME,
@@ -46,7 +47,8 @@ test('packets reach individual points on each inclined module at the visible rin
       const packet = packets.find((packet) => arrival(packet, x, y, z) === t);
       assert.ok(packet);
       const fall = (packet.y - y) / DESCENT;
-      const radius = Math.hypot(x - packet.x - packet.vx * fall, z - packet.z - packet.vz * fall);
+      const drift = (packet.y - y) * RIM_TRAVEL;
+      const radius = Math.hypot(x - packet.x - packet.vx * drift, z - packet.z - packet.vz * drift);
       assert.ok(radius <= (packet.y - y) * BEAM_SLOPE);
       assert.ok(Math.abs(radius - (t - packet.time - fall) * SPREAD) < 1e-9);
     }

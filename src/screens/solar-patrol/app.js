@@ -12,7 +12,7 @@ const screen = $('patrol'),
 const life = new AbortController(),
   options = { signal: life.signal };
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let time = 6.8,
+let time = 6.55,
   running = !motion.matches,
   rate = 1,
   view = 'follow',
@@ -22,6 +22,8 @@ let lastUi = -1,
   previousCount = -1,
   previousAlerts = -1,
   scene = null;
+const legMarks = document.querySelectorAll('.leg-strip i');
+let lastLeg = -1;
 const drawThermogram = createThermogram($('thermal'));
 seek.max = String(Math.ceil(duration * 20) / 20);
 $('total').textContent = timestamp(duration);
@@ -80,6 +82,14 @@ function display(timeChanged = true) {
   const pose = flightAt(time);
   scene?.draw(time, pose, view, time < duration);
   if (!timeChanged) return;
+  if (lastLeg !== pose.row) {
+    lastLeg = pose.row;
+    $('leg').textContent = String.fromCharCode(65 + pose.row) + ' 排';
+    legMarks.forEach((mark, i) => {
+      mark.classList.toggle('flown', i < pose.row);
+      mark.classList.toggle('current', i === pose.row);
+    });
+  }
   const seen = detectedAt(time),
     hot = seen.filter((p) => p.hot && time >= p.peakContact),
     count = seen.length;
