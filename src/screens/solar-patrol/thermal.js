@@ -1,4 +1,7 @@
 /* SPDX-License-Identifier: MIT */
+import { arrivalAtUv } from './mission.js';
+import { developed, DEVELOP_TIME } from './scan.js';
+
 // Temperature is evaluated in module UV coordinates in both sensor views.
 // The same peak and cell position drive the 3D material and the thermal imager.
 export function temperatureAt(p, u, v) {
@@ -38,41 +41,78 @@ vec3 iron(float temp) {
     +(e-d)*clamp(t-3.,0.,1.)+(f-e)*clamp(t-4.,0.,1.)+(g-f)*clamp(t-5.,0.,1.))/255.;
 }`;
 
-export function drawThermogram(canvas, p) {
+export function createThermogram(canvas) {
   const ctx = canvas.getContext('2d'),
     w = canvas.width,
-    h = canvas.height;
-  ctx.fillStyle = '#14151d';
-  ctx.fillRect(0, 0, w, h);
-  if (!p) return;
+    h = canvas.height,
+    n = w * h;
+  const base = new Uint8ClampedArray(n * 3),
+    first = new Float32Array(n),
+    temperatures = new Float32Array(n);
   const image = ctx.createImageData(w, h);
-  for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) {
-      // A portrait module fills a landscape monitor rotated ninety degrees.
-      const u = (y + 0.5) / h,
-        v = (x + 0.5) / w,
-        color = heatColor(temperatureAt(p, u, v));
-      const grid = (u * 6) % 1 < 0.035 || (v * 12) % 1 < 0.028 ? 0.65 : 1;
-      const grain = 0.975 + 0.045 * Math.sin(x * 41.3 + y * 13.7);
-      const i = (y * w + x) * 4;
-      for (let k = 0; k < 3; k++) image.data[i + k] = color[k] * grid * grain;
-      image.data[i + 3] = 255;
+  let current,
+    finished = false,
+    lastPeak = null,
+    lastArrival = 0;
+  return (p, time) => {
+    if (!p) {
+      if (current !== null) {
+        ctx.fillStyle = '#14151d';
+        ctx.fillRect(0, 0, w, h);
+      }
+      current = null;
+      return null;
     }
-  ctx.putImageData(image, 0, 0);
-  const x = p.v * w,
-    y = p.u * h;
-  ctx.beginPath();
-  ctx.strokeStyle = 'rgba(255,255,230,0.95)';
-  ctx.lineWidth = 1;
-  ctx.arc(x, y, 5, 0, Math.PI * 2);
-  for (const [a, b, c, d] of [
-    [-11, 0, -6, 0],
-    [6, 0, 11, 0],
-    [0, -11, 0, -6],
-    [0, 6, 0, 11],
-  ]) {
-    ctx.moveTo(x + a, y + b);
-    ctx.lineTo(x + c, y + d);
-  }
-  ctx.stroke();
+    if (current !== p) {
+      current = p;
+      finished = false;
+      lastArrival = 0;
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+          const i = y * w + x,
+            u = (y + 0.5) / h,
+            v = (x + 0.5) / w;
+          first[i] = arrivalAtUv(p, u, v);
+          lastArrival = Math.max(lastArrival, first[i]);
+          temperatures[i] = temperatureAt(p, u, v);
+          const color = heatColor(temperatures[i]);
+          const grid = (u * 6) % 1 < 0.035 || (v * 12) % 1 < 0.028 ? 0.65 : 1;
+          const grain = 0.975 + 0.045 * Math.sin(x * 41.3 + y * 13.7);
+          for (let k = 0; k < 3; k++) base[i * 3 + k] = color[k] * grid * grain;
+        }
+    } else if (finished && time >= lastArrival + DEVELOP_TIME) return lastPeak;
+    let peak = -Infinity;
+    for (let i = 0; i < n; i++) {
+      const opacity = developed(time - first[i]);
+      if (opacity > 0) peak = Math.max(peak, temperatures[i]);
+      for (let k = 0; k < 3; k++) {
+        const dark = 15 + 3 * k;
+        image.data[i * 4 + k] = dark + (base[i * 3 + k] - dark) * opacity;
+      }
+      image.data[i * 4 + 3] = 255;
+    }
+    ctx.putImageData(image, 0, 0);
+    if (time >= p.peakContact) {
+      peak = p.peak;
+      const x = p.v * w,
+        y = p.u * h;
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(255,255,230,.94)';
+      ctx.lineWidth = 1;
+      ctx.arc(x, y, 5, 0, Math.PI * 2);
+      for (const [a, b, c, d] of [
+        [-11, 0, -6, 0],
+        [6, 0, 11, 0],
+        [0, -11, 0, -6],
+        [0, 6, 0, 11],
+      ]) {
+        ctx.moveTo(x + a, y + b);
+        ctx.lineTo(x + c, y + d);
+      }
+      ctx.stroke();
+    }
+    finished = time >= lastArrival + DEVELOP_TIME;
+    lastPeak = Number.isFinite(peak) ? peak : null;
+    return lastPeak;
+  };
 }

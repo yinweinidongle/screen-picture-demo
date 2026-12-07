@@ -1,4 +1,6 @@
 /* SPDX-License-Identifier: MIT */
+import { arrival, BEAM_SLOPE, DESCENT, SCAN_PERIOD } from './scan.js';
+
 export const ROWS = 6;
 export const COLS = 16;
 export const WIDTH = 1.22;
@@ -6,7 +8,6 @@ export const LENGTH = 2.24;
 export const TILT = 0.26;
 export const PANEL_Y = 1.06;
 export const ROW_GAP = 4.7;
-export const BEAM_SLOPE = 0.56;
 export const SENSOR_DROP = 0.48;
 const SPEED = 1.45;
 const startX = -14.2;
@@ -58,23 +59,48 @@ export const panels = Array.from({ length: ROWS * COLS }, (_, index) => {
   };
 });
 
-// The horizontal slices of the cone widen below the sensor. Intersect each
-// tilted rectangle in z, minimizing its squared separation from that cone.
-export function touchesPanel(p, pose) {
-  const dx = Math.max(0, Math.abs(pose.x - p.x) - WIDTH / 2);
-  const dz = pose.z - p.z;
-  const height = pose.y - SENSOR_DROP - PANEL_Y;
-  const slope = Math.tan(TILT);
-  const k = BEAM_SLOPE * BEAM_SLOPE;
-  const half = (Math.cos(TILT) * LENGTH) / 2;
-  const z = clamp((dz + k * height * slope) / (1 - k * slope * slope), -half, half);
-  return dx * dx + (dz - z) ** 2 <= k * (height + z * slope) ** 2;
+export const packets = Array.from({ length: Math.ceil(duration / SCAN_PERIOD) }, (_, i) => {
+  const time = i * SCAN_PERIOD;
+  const pose = flightAt(time);
+  return {
+    x: pose.x,
+    y: pose.y - SENSOR_DROP,
+    z: pose.z,
+    time,
+    vx: SPEED * Math.sin(pose.yaw),
+    vz: SPEED * Math.cos(pose.yaw),
+  };
+});
+
+const rise = LENGTH * Math.sin(TILT);
+const span = LENGTH * Math.cos(TILT);
+export function arrivalAtUv(panel, u, v) {
+  const x = panel.x + (u - 0.5) * WIDTH,
+    y = PANEL_Y + (v - 0.5) * rise,
+    z = panel.z - (v - 0.5) * span;
+  let first = Infinity;
+  for (let i = panel.firstPacket; i < panel.endPacket; i++)
+    first = Math.min(first, arrival(packets[i], x, y, z));
+  return first;
 }
-for (let t = 0; t <= duration; t += 1 / 24) {
-  const pose = flightAt(t);
-  for (const panel of panels) {
-    if (panel.contact === Infinity && touchesPanel(panel, pose)) panel.contact = t;
-  }
+for (const panel of panels) {
+  // Cull using the farthest possible radius and horizontal drift on this module.
+  const indices = [];
+  packets.forEach((p, i) => {
+    const depth = p.y - PANEL_Y + rise / 2,
+      reach = depth * (BEAM_SLOPE + SPEED / DESCENT);
+    if (Math.abs(p.x - panel.x) <= reach + WIDTH / 2 && Math.abs(p.z - panel.z) <= reach + span / 2)
+      indices.push(i);
+  });
+  panel.firstPacket = indices[0] ?? 0;
+  panel.endPacket = (indices.at(-1) ?? -1) + 1;
+  // Bounds for report timing only. Both renderers solve each surface point independently.
+  for (let j = 0; j <= 24; j++)
+    for (let i = 0; i <= 16; i++) {
+      const hit = arrivalAtUv(panel, i / 16, j / 24);
+      panel.contact = Math.min(panel.contact, hit);
+    }
+  panel.peakContact = arrivalAtUv(panel, panel.u, panel.v);
 }
 export const detections = [...panels].sort((a, b) => a.contact - b.contact);
 export function detectedAt(time) {

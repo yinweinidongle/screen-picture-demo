@@ -4,9 +4,9 @@ The aircraft, photovoltaic modules, structures, shaders, flight path and
 simulated temperature fields are original procedural work under the project
 MIT license. Three.js and its addons are used under MIT.
 
-Qwantani Sunrise, photographed by Greg Zaal and processed by Jarod Guest.
+Kloofendal 48d Partly Cloudy, photographed by Greg Zaal.
 The original 2K HDR panorama supplies the sky, lighting and reflections.
-https://polyhaven.com/a/qwantani_sunrise
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy
 
 Gravelly Sand, authored by Dario Barresi. The 1K diffuse and OpenGL normal
 images are resized to 768 pixels and encoded as WebP for local delivery.

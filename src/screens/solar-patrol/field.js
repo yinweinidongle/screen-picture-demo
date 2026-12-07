@@ -8,10 +8,12 @@ import {
   PANEL_Y,
   ROW_GAP,
   TILT,
-  BEAM_SLOPE,
+  packets,
   COLS,
   ROWS,
 } from './mission.js';
+import { BEAM_SLOPE, DEVELOP_TIME, pulseGlsl } from './scan.js';
+import { glassFinish } from './finishes.js';
 import { thermalGlsl } from './thermal.js';
 
 function cellTexture() {
@@ -19,7 +21,7 @@ function cellTexture() {
   c.width = 384;
   c.height = 768;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#8496a8';
+  ctx.fillStyle = '#64798b';
   ctx.fillRect(0, 0, c.width, c.height);
   for (let j = 0; j < 12; j++)
     for (let i = 0; i < 6; i++) {
@@ -27,8 +29,8 @@ function cellTexture() {
         y = j * 64,
         n = (17 * i + 31 * j) % 12;
       const grad = ctx.createLinearGradient(x, y, x + 64, y + 64);
-      grad.addColorStop(0, 'rgb(' + (21 + n) + ',' + (43 + n) + ',' + (65 + n) + ')');
-      grad.addColorStop(1, '#233d58');
+      grad.addColorStop(0, 'rgb(' + (13 + n) + ',' + (27 + n) + ',' + (42 + n) + ')');
+      grad.addColorStop(1, '#162a3c');
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.moveTo(x + 4, y + 0.8);
@@ -60,16 +62,59 @@ uniform vec3 sensor;
 uniform float missionTime;
 uniform float scanActive;
 varying vec3 scanWorld;
+uniform sampler2D packetTable;
+uniform int latestPacket;
+${pulseGlsl}
+float hitTime(int packet) {
+  return arrival(scanWorld,texelFetch(packetTable,ivec2(0,packet),0),
+                 texelFetch(packetTable,ivec2(1,packet),0).xy);
+}
 float surfaceLit(){
- float depth=sensor.y-scanWorld.y;
- float radius=max(0.01,depth*${BEAM_SLOPE.toFixed(3)});
- float d=length(scanWorld.xz-sensor.xz);
- return (1.-smoothstep(radius*.74,radius,d))*step(.01,depth)*scanActive;
+  float depth=sensor.y-scanWorld.y;
+  float radial=length(scanWorld.xz-sensor.xz)/max(.01,depth*${BEAM_SLOPE.toFixed(3)});
+  return (1.-smoothstep(.05,1.,radial))*step(.01,depth)*scanActive;
 }
 float echo(){
- float d=length(scanWorld.xz-sensor.xz);
- float wave=fract(d/1.55-missionTime*.88);
- return (1.-smoothstep(.012,.065,abs(wave-.5)))*surfaceLit();
+  if(scanActive==0. || distance(scanWorld.xz,sensor.xz)>5.) return 0.;
+  float ring=0.;
+  for(int i=0;i<3;i++){
+    int k=latestPacket-i;
+    if(k<0)break;
+    float age=missionTime-hitTime(k);
+    ring=max(ring,exp(-age*age/.0013));
+  }
+  return ring;
+}`;
+
+const panelOptics = `
+varying vec4 reading;
+varying vec2 cellUv;
+varying vec2 packetRange;
+varying float batchSeed;
+uniform sampler2D aircraftMap;
+uniform mat4 mirrorProjection;
+uniform vec2 mirrorTexel;
+uniform float mirrorPlane;
+${thermalGlsl}
+vec4 reflectedAircraft(float film){
+  vec3 n=vec3(0.,${Math.cos(TILT).toFixed(7)},${Math.sin(TILT).toFixed(7)});
+  if(abs(dot(n,scanWorld)-mirrorPlane)>.01)return vec4(0.);
+  vec4 p=mirrorProjection*vec4(scanWorld,1.);
+  vec2 uv=p.xy/p.w*.5+.5;
+  if(p.w<=0. || any(greaterThan(abs(uv-.5),vec2(.5))))return vec4(0.);
+  vec2 blur=mirrorTexel*(.9+film*2.5);
+  return .4*texture2D(aircraftMap,uv)+.15*(texture2D(aircraftMap,uv+vec2(blur.x,0.))+
+    texture2D(aircraftMap,uv-vec2(blur.x,0.))+texture2D(aircraftMap,uv+vec2(0.,blur.y))+
+    texture2D(aircraftMap,uv-vec2(0.,blur.y)));
+}
+float localCoverage(){
+  float age=missionTime-reading.x;
+  if(age<-.03)return 0.;
+  float first=10000.;
+  for(int k=int(packetRange.x); k<int(packetRange.y); k++){
+    first=min(first,hitTime(k));
+  }
+  return smoothstep(0.,${DEVELOP_TIME.toFixed(3)},missionTime-first);
 }`;
 
 function shade(mat, uniforms, modules) {
@@ -78,43 +123,92 @@ function shade(mat, uniforms, modules) {
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
-        '#include <common>\nvarying vec3 scanWorld;\n' +
-          (modules ? 'attribute vec4 report; varying vec4 reading; varying vec2 cellUv;' : ''),
+        `#include <common>
+        varying vec3 scanWorld;
+        ${modules ? 'attribute vec4 report; attribute vec2 pulseRange; varying vec4 reading; varying vec2 packetRange; varying vec2 cellUv; varying float batchSeed;' : ''}`,
       )
       .replace(
         '#include <project_vertex>',
-        '#include <project_vertex>\nvec4 wp=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwp=instanceMatrix*wp;\n#endif\nscanWorld=(modelMatrix*wp).xyz;\n' +
-          (modules ? 'reading=report;cellUv=uv;' : ''),
+        `#include <project_vertex>
+        vec4 wp=vec4(transformed,1.);
+        #ifdef USE_INSTANCING
+          wp=instanceMatrix*wp;
+        #endif
+        scanWorld=(modelMatrix*wp).xyz;
+        ${modules ? 'reading=report; cellUv=uv; packetRange=pulseRange; batchSeed=fract(float(gl_InstanceID)*.618034);' : ''}`,
       );
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        '#include <common>',
-        '#include <common>\n' +
-          scanGlsl +
-          (modules ? '\nvarying vec4 reading; varying vec2 cellUv;\n' + thermalGlsl : ''),
-      )
-      .replace(
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <common>',
+      '#include <common>\n' + scanGlsl + (modules ? panelOptics : ''),
+    );
+    if (modules) {
+      // Develop the thermal image beneath the dielectric layer. Directional
+      // highlights, the sky reflection and shadows remain visible on the glass.
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <roughnessmap_fragment>',
+          `#include <roughnessmap_fragment>
+          float film=texture2D(roughnessMap,cellUv*.74+vec2(batchSeed, batchSeed*.63)).g;
+          float settled=exp(-cellUv.y*18.)*.06;
+          roughnessFactor=clamp(.095+.22*film+settled,.09,.38);`,
+        )
+        .replace(
+          '#include <lights_physical_fragment>',
+          `#include <lights_physical_fragment>
+          material.clearcoatRoughness=.055+.16*film+settled;`,
+        )
+        .replace(
+          '#include <transmission_fragment>',
+          `#include <transmission_fragment>
+          float exposed=localCoverage();
+          if(exposed>0.){
+            float temp=panelTemp(cellUv,reading.yzw);
+            vec3 ink=pow(iron(temp),vec3(2.2));
+            vec2 grid=abs(fract(cellUv*vec2(6.,12.)+.5)-.5);
+            ink*=mix(.78,1.,smoothstep(.012,.06,min(grid.x,grid.y)));
+            vec3 lighting=(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.008));
+            totalDiffuse=mix(totalDiffuse,ink*(.32+.64*clamp(lighting,vec3(.08),vec3(1.8))),
+                             exposed*mix(.69,.96,smoothstep(40.,56.,temp)));
+          }`,
+        );
+    } else {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <aomap_fragment>',
+        `#include <aomap_fragment>
+        float rowZ=mod(scanWorld.z+${(ROW_GAP / 2).toFixed(3)},${ROW_GAP.toFixed(3)})-${(ROW_GAP / 2).toFixed(3)};
+        float rackX=mod(scanWorld.x+12.9,25.8)-12.9;
+        float shade=(1.-smoothstep(.15,1.7,abs(rowZ)))*(1.-smoothstep(10.,11.,abs(rackX)));
+        float rackCenter=clamp(floor((rackX+11.)/5.50),0.,3.)*5.50-8.25;
+        float foot=length(vec2(abs(rackX-rackCenter)-1.84,rowZ));
+        float site=step(-58.,scanWorld.z)*step(scanWorld.z,.8)*step(abs(scanWorld.x),63.);
+        reflectedLight.indirectDiffuse*=1.-site*(.34*shade+.38*exp(-foot*4.5));`,
+      );
+    }
+    if (modules) {
+      shader.fragmentShader = shader.fragmentShader.replace(
         '#include <opaque_fragment>',
-        (modules
-          ? `
-        float age=missionTime-reading.x;
-        if(age>=0.){
-          float temp=panelTemp(cellUv,reading.yzw);
-          float mixAmount=(temp>48.?0.86:0.40)+0.32*exp(-0.16*age);
-          vec3 ink=pow(iron(temp),vec3(2.2))*1.65;
-          vec2 line=abs(fract(cellUv*vec2(6.,12.)+.5)-.5);
-          ink*=mix(.78,1.,smoothstep(.012,.055,min(line.x,line.y)));
-          outgoingLight=mix(outgoingLight,ink,clamp(mixAmount,0.,.98));
-        }`
-          : `float rowDistance=abs(mod(scanWorld.z+${(ROW_GAP / 2).toFixed(3)},${ROW_GAP.toFixed(3)})-${(ROW_GAP / 2).toFixed(3)});
-             float rackDistance=abs(mod(scanWorld.x+12.9,25.8)-12.9);
-             float rowShade=(1.-smoothstep(.12,1.65,rowDistance))*(1.-smoothstep(10.,11.,rackDistance));
-             float site=step(-58.,scanWorld.z)*step(scanWorld.z,.6)*step(abs(scanWorld.x),63.);
-             outgoingLight*=1.-.25*rowShade*site;`) +
-          '\noutgoingLight+=vec3(.08,.54,.36)*surfaceLit()*.37+vec3(.19,.88,.53)*echo()*.70;\n#include <opaque_fragment>',
+        `
+        vec4 localImage=reflectedAircraft(film);
+        float fresnel=.043+.957*pow(1.-abs(dot(geometryViewDir,geometryClearcoatNormal)),5.);
+        vec3 skyLight=reflectedLight.indirectSpecular+clearcoatSpecularIndirect*material.clearcoat;
+        outgoingLight=max(vec3(0.),outgoingLight-skyLight*localImage.a)+localImage.rgb*fresnel;
+        #include <opaque_fragment>`,
       );
+    }
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <opaque_fragment>',
+      'outgoingLight+=vec3(.13,.48,.37)*surfaceLit()*.22+vec3(.22,.85,.66)*echo()*.67;\n#include <opaque_fragment>',
+    );
   };
   mat.customProgramCacheKey = () => (modules ? 'pv-module' : 'pv-ground');
+}
+
+export function packetTexture() {
+  const data = new Float32Array(packets.length * 8);
+  packets.forEach((p, i) => data.set([p.x, p.y, p.z, p.time, p.vx, p.vz, 0, 0], i * 8));
+  const tex = new T.DataTexture(data, 2, packets.length, T.RGBAFormat, T.FloatType);
+  tex.needsUpdate = true;
+  return tex;
 }
 
 function batch(scene, geo, mat, poses, shadows = true) {
@@ -134,17 +228,22 @@ function batch(scene, geo, mat, poses, shadows = true) {
 }
 
 export function buildField(scene, uniforms, maps) {
+  const { glassFilm, glassNormals } = glassFinish();
   const steel = new T.MeshStandardMaterial({ color: 0x96a0a2, metalness: 0.75, roughness: 0.39 });
   const casing = new T.MeshStandardMaterial({ color: 0x939c91, metalness: 0.44, roughness: 0.59 });
   const support = new T.MeshStandardMaterial({ color: 0x58616a, metalness: 0.67, roughness: 0.48 });
   const concrete = new T.MeshStandardMaterial({ color: 0x97938b, roughness: 0.92 });
   const face = new T.MeshPhysicalMaterial({
     map: cellTexture(),
-    metalness: 0.34,
+    metalness: 0.08,
     roughness: 0.29,
-    clearcoat: 0.48,
+    clearcoat: 0.43,
     clearcoatRoughness: 0.24,
-    ior: 1.41,
+    ior: 1.47,
+    specularIntensity: 0.57,
+    roughnessMap: glassFilm,
+    clearcoatNormalMap: glassNormals,
+    clearcoatNormalScale: new T.Vector2(0.065, 0.065),
     envMapIntensity: 0.55,
   });
   shade(face, uniforms, true);
@@ -169,11 +268,13 @@ export function buildField(scene, uniforms, maps) {
         });
       }
   const poses = [],
-    report = [];
+    report = [],
+    ranges = [];
   for (const p of all) {
     bases.push([p.x, PANEL_Y - 0.055, p.z, WIDTH + 0.033, 0.084, LENGTH + 0.033, TILT]);
     poses.push([p.x, PANEL_Y, p.z, WIDTH, LENGTH, 1, -Math.PI / 2 + TILT]);
     report.push(p.contact, p.peak, p.u, p.v);
+    ranges.push(p.firstPacket ?? 0, p.endPacket ?? 0);
   }
   for (let r = -1; r < 13; r++)
     for (let block = -2; block <= 2; block++) {
@@ -195,6 +296,7 @@ export function buildField(scene, uniforms, maps) {
   batch(scene, box, steel, rails);
   batch(scene, box, concrete, feet, false);
   const geo = new T.PlaneGeometry();
+  geo.setAttribute('pulseRange', new T.InstancedBufferAttribute(new Float32Array(ranges), 2));
   geo.setAttribute('report', new T.InstancedBufferAttribute(new Float32Array(report), 4));
   batch(scene, geo, face, poses, false);
   for (const tex of maps) {
@@ -208,7 +310,7 @@ export function buildField(scene, uniforms, maps) {
     normalMap: maps[1],
     normalScale: new T.Vector2(0.57, 0.57),
     roughness: 0.95,
-    color: 0xd3c6ae,
+    color: 0xb8bbb4,
   });
   shade(dirt, uniforms, false);
   const ground = new T.Mesh(new T.PlaneGeometry(215, 190), dirt);

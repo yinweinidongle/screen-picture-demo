@@ -113,7 +113,7 @@ WS 700 驶入 02 站台时，车速曲线与剩余距离随列车同步变化。
 
 ### 16 / 曦巡 · 光伏无人机巡检
 
-机腹的光锥扫到组件后，板面显出对应的红外热像。点击异常记录，可以回到该块组件第一次被照到的瞬间。[巡检操作与数据说明](docs/screens/solar-patrol.md)
+光圈扫过玻璃，红外热像从接触处逐渐显影。点击异常记录，可以回到光圈首次扫到热斑的位置。[巡检操作与数据说明](docs/screens/solar-patrol.md)
 
 [![光伏阵列中的无人机扫描与热斑回放](docs/media/solar-patrol-demo.webp)](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)
 

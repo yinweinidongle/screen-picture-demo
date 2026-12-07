@@ -12,6 +12,27 @@ test('solar patrol replays cone contacts, heat images and alerts on the same clo
   await page.goto('/solar-patrol.html');
   await expect(page.locator('#world')).toHaveAttribute('data-ready', 'true');
   await expect(page.locator('#thermal-id')).toHaveText('PV / A-04');
+  // A-01 stays selected during these samples. Count developed thermal pixels
+  // before/after the same front and compare the whole image on a backward seek.
+  const sample = async (time) => {
+    await page.getByRole('slider').fill(String(time));
+    return page.locator('#thermal').evaluate((canvas) => {
+      const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+      let count = 0,
+        checksum = 0;
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i + 2] > 35) count++;
+        checksum = (Math.imul(checksum, 31) + pixels[i] + 2 * pixels[i + 2]) >>> 0;
+      }
+      return { count, checksum };
+    });
+  };
+  const first = await sample(2.1),
+    later = await sample(2.5);
+  expect(first.count).toBeGreaterThan(0);
+  expect(later.count).toBeGreaterThan(first.count);
+  expect(later.count).toBeLessThan(270 * 112);
+  expect(await sample(2.1)).toEqual(first);
   await page.getByRole('button', { name: '场站俯瞰' }).click();
   await expect(page.getByRole('button', { name: '场站俯瞰' })).toHaveAttribute(
     'aria-pressed',

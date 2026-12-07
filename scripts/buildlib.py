@@ -302,7 +302,7 @@ class Builder:
         extra_notices = []
         if "/*__SOLAR_SKY__*/" in content:
             extra_notices.append("docs/licensing/solar-patrol-assets.txt")
-            sky = safe_path("assets/environments/solar-sunrise.hdr")
+            sky = safe_path("assets/environments/solar-clouds.hdr")
             replacements["/*__SOLAR_SKY__*/"] = self.resource(
                 sky.read_bytes(), sky.stem, "hdr", "application/octet-stream"
             )

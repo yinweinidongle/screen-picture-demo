@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 import { ROWS, ROW_GAP, panels, flightAt, detectedAt, duration, timestamp } from './mission.js';
-import { drawThermogram } from './thermal.js';
+import { createThermogram } from './thermal.js';
 import { mountScene } from './scene.js';
 
 const $ = (id) => document.getElementById(id);
@@ -20,8 +20,9 @@ let time = 6.8,
   frame = 0;
 let lastUi = -1,
   previousCount = -1,
-  imagerId = '',
+  previousAlerts = -1,
   scene = null;
+const drawThermogram = createThermogram($('thermal'));
 seek.max = String(Math.ceil(duration * 20) / 20);
 $('total').textContent = timestamp(duration);
 try {
@@ -53,7 +54,7 @@ function drawRoute(pose, seen) {
   ctx.setLineDash([]);
   for (const p of panels) {
     const hit = p.contact <= time;
-    ctx.fillStyle = hit ? (p.hot ? '#eda06b' : '#9fae79') : '#354145';
+    ctx.fillStyle = hit ? (p.hot && time >= p.peakContact ? '#eda06b' : '#9fae79') : '#354145';
     ctx.fillRect(x(p.x) - 6, z(p.z) - 4, 12, 8);
   }
   for (let r = 0; r < ROWS; r++) {
@@ -80,7 +81,7 @@ function display(timeChanged = true) {
   scene?.draw(time, pose, view, time < duration);
   if (!timeChanged) return;
   const seen = detectedAt(time),
-    hot = seen.filter((p) => p.hot),
+    hot = seen.filter((p) => p.hot && time >= p.peakContact),
     count = seen.length;
   const pct = Math.round((count * 100) / panels.length),
     simPct = (time / duration) * 100;
@@ -98,7 +99,8 @@ function display(timeChanged = true) {
   );
   toggle.querySelector('use').setAttribute('href', running ? '#pause' : '#play');
   $('state').textContent = time >= duration ? '巡检已完成' : running ? '航线巡检中' : '巡检已暂停';
-  if (previousCount !== count) {
+  if (previousCount !== count || previousAlerts !== hot.length) {
+    previousAlerts = hot.length;
     previousCount = count;
     $('percent').textContent = String(pct);
     $('count').textContent = count + ' / ' + panels.length;
@@ -123,19 +125,16 @@ function display(timeChanged = true) {
         '</b><small>局部热斑 · ' +
         p.peak.toFixed(1) +
         ' °C</small></span><time>' +
-        timestamp(p.contact) +
+        timestamp(p.peakContact) +
         ' ↗</time>';
       log.append(b);
     }
   }
   const recent = seen.slice(-4);
-  const p = recent.findLast((item) => item.hot) ?? seen.at(-1);
-  if ((p?.id ?? 'empty') !== imagerId) {
-    imagerId = p?.id ?? 'empty';
-    drawThermogram($('thermal'), p);
-    $('thermal-id').textContent = p ? 'PV / ' + p.id : '等待扫描';
-    $('temp').textContent = p ? p.peak.toFixed(1) + ' °C' : '— °C';
-  }
+  const p = recent.findLast((item) => item.hot && time >= item.peakContact) ?? seen.at(-1);
+  const peak = drawThermogram(p, time);
+  $('thermal-id').textContent = p ? 'PV / ' + p.id : '等待扫描';
+  $('temp').textContent = peak === null ? '— °C' : peak.toFixed(1) + ' °C';
   drawRoute(pose, seen);
 }
 function queueFrame() {
@@ -204,7 +203,7 @@ $('log').addEventListener(
   (e) => {
     const button = e.target.closest('[data-index]');
     if (!button) return;
-    time = panels[Number(button.dataset.index)].contact + 0.08;
+    time = panels[Number(button.dataset.index)].peakContact + 0.08;
     running = false;
     sync();
     $('state').textContent = '回看异常 · ' + panels[Number(button.dataset.index)].id;

@@ -791,12 +791,12 @@
       "sha256": "aa33798619c5bc1031f897f6ef8cdad51631a890407e06f3fff5c6f536653189"
     },
     {
-      "path": "assets/environments/solar-sunrise.hdr",
-      "source": "Unmodified Qwantani Sunrise 2K HDR, used for image-based lighting, reflections and the sky. https://polyhaven.com/a/qwantani_sunrise",
-      "author": "Greg Zaal and Jarod Guest / Poly Haven",
+      "path": "assets/environments/solar-clouds.hdr",
+      "source": "Original 2K Kloofendal 48d Partly Cloudy HDR, used for daylight, local reflections and the sky. https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+      "author": "Greg Zaal / Poly Haven",
       "license": "CC0-1.0",
       "status": "verified",
-      "sha256": "abafc40d54f2f9b2f6d3167bebad55fbf2ab250656a27cf08fad0dd885ac0c2b"
+      "sha256": "3fbd33f279f29bd64925c1dd3214fd46c627493d21f1100248b6b1098da4d06e"
     },
     {
       "path": "assets/previews/solar-patrol.webp",
@@ -804,7 +804,7 @@
       "author": "VIZ / LAB contributors",
       "license": "Capture of project interface and local scene assets; see docs/licensing/solar-patrol-assets.txt",
       "status": "composite",
-      "sha256": "12b0ecc05f469accf0ef74460ea01ca2c7b91fe8f2260e733d7ff91e1fbf9d98"
+      "sha256": "40c5343b774058c71c91f871ceafafa8321ac6cf251a227f445f0b953ccd2b8a"
     }
   ]
 }
