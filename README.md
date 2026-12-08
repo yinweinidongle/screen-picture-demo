@@ -6,7 +6,7 @@
 
 十六个可交互大屏，用 Three.js、TSL、GLSL 和 D3 展示光伏无人机巡检、水利枢纽、汽车总装、夜间列车进站、辣椒与番茄植株、市政感知树、超跑风洞、精密机组、立体厂区、地球与运营地图。Home 卡片提供实际截图和实时场景预览，每次只运行一个场景。
 
-[![Home 展厅预览](docs/media/home-preview.png)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
+[![16 个大屏的展厅总览，末行从左到右为澜川水利枢纽和曦巡光伏无人机巡检](docs/media/home-preview.png)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
 
 <details>
 <summary>手机首页预览</summary>
