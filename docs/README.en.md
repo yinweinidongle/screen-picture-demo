@@ -4,7 +4,7 @@
 
 Sixteen interactive scenes cover wind energy, a factory, population, inspection, agriculture, an automated workshop, a smart campus, a global relay network, a supercar wind tunnel, municipal operations, greenhouse vegetables, chili pepper cultivation, a night train arrival, an automotive assembly hall, a reservoir dam and a solar inspection flight. The gallery shows actual page captures and runs one live preview at a time.
 
-![Gallery](media/home-preview.png)
+![Gallery of 16 dashboards, with Lanchuan Hydro Works and Heliofield Solar Inspection in the last row](media/home-preview.png)
 
 Follow the inspection drone over six rows of photovoltaic modules. The beam reveals each simulated thermogram on contact. Select a hotspot in the log to replay the detection. [Open Heliofield](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)
 

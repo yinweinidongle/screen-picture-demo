@@ -1,10 +1,10 @@
 {
-  "capturedOn": "2026-12-06",
-  "assetInventorySha256": "788f34ef7a3529b94e3f99fca114c8ce5e881e6c64b34abb2bd241a1802e450e",
-  "notes": "The 15-screen Home gallery, Lanchuan 3D overview and hoist close-up were captured from the browser on 2026-12-06. On 2026-12-01 the 14-screen Home gallery was captured at desktop and mobile widths, and the assembly hall preview was captured from the WebGL overview at 7.2 seconds. The 15.50-second assembly demonstration contains 186 browser frames at 960 × 540. It shows the overview, a welding pulse, paint passing over the shell, door fitment and the chassis lift. The paint, door and lift segments run at 3.2×, 2.5× and 2.7× respectively. The 13-screen Home gallery and Wangshu Station preview were captured on 2026-11-28. The Wangshu preview shows the image-generated rail-light fascia, aligned instrument columns and four camera navigation buttons at 15.55 seconds. Verdant Observatory and the eleven-screen Home gallery were recorded on 2026-11-27. The vegetable-production recording shows the 70-leaflet specimen in vein imaging and daylight modes and the three warehouse types updating on a greenhouse change. Civic Pulse was recorded on 2026-11-26. The 11-second civic GIF shows the generated metal fascia and panel artwork with source-aligned glows, a district and service selection, a camera orbit and an individual work order. Home and the current AERO / LAB captures show the CC BY 4.0 Lamborghini Aventador by Arion Digital. The 19.58-second GIF was recorded from the interactive page on 2026-11-25 and includes an animated paint reveal, silver crosswind ribbons, an interactive orbit through the multicolour tunnel, successive pairs of detached radar dashes disappearing against traffic and guardrails and traffic-dependent routes in three scenarios. The earlier AERO WebP recording features Khronos Car Concept. Orbital Relay was captured on 2026-11-24 with a fixed camera. Its day and night captures share one view and signal phase. The Astra previews date to 2026-10-21. Earlier recordings retain their original capture dates. The 6-second spillway recording shows 120 browser frames of ordinary release and flood tailwater at 20 fps on 2026-12-06.",
+  "capturedOn": "2026-12-08",
+  "assetInventorySha256": "bf69a91f36426620bdbeae68147f043a4116b081ae5455e1c44130a0e179f9a1",
+  "notes": "The desktop and mobile Home captures from 2026-12-08 show all 16 entries. Heliofield is beside Lanchuan in the final desktop row and below it on mobile. The 15-screen Home gallery, Lanchuan 3D overview and hoist close-up were captured from the browser on 2026-12-06. On 2026-12-01 the 14-screen Home gallery was captured at desktop and mobile widths, and the assembly hall preview was captured from the WebGL overview at 7.2 seconds. The 15.50-second assembly demonstration contains 186 browser frames at 960 × 540. It shows the overview, a welding pulse, paint passing over the shell, door fitment and the chassis lift. The paint, door and lift segments run at 3.2×, 2.5× and 2.7× respectively. The 13-screen Home gallery and Wangshu Station preview were captured on 2026-11-28. The Wangshu preview shows the image-generated rail-light fascia, aligned instrument columns and four camera navigation buttons at 15.55 seconds. Verdant Observatory and the eleven-screen Home gallery were recorded on 2026-11-27. The vegetable-production recording shows the 70-leaflet specimen in vein imaging and daylight modes and the three warehouse types updating on a greenhouse change. Civic Pulse was recorded on 2026-11-26. The 11-second civic GIF shows the generated metal fascia and panel artwork with source-aligned glows, a district and service selection, a camera orbit and an individual work order. Home and the current AERO / LAB captures show the CC BY 4.0 Lamborghini Aventador by Arion Digital. The 19.58-second GIF was recorded from the interactive page on 2026-11-25 and includes an animated paint reveal, silver crosswind ribbons, an interactive orbit through the multicolour tunnel, successive pairs of detached radar dashes disappearing against traffic and guardrails and traffic-dependent routes in three scenarios. The earlier AERO WebP recording features Khronos Car Concept. Orbital Relay was captured on 2026-11-24 with a fixed camera. Its day and night captures share one view and signal phase. The Astra previews date to 2026-10-21. Earlier recordings retain their original capture dates. The 6-second spillway recording shows 120 browser frames of ordinary release and flood tailwater at 20 fps on 2026-12-06.",
   "files": {
-    "home-preview.png": "b56cade0282703f6052d87b493f40888d14d05954c3dab7e84f86bc9e8d5a670",
-    "home-mobile-preview.png": "26c56eba67c07e15e4fa61f7bedfa6505012c42c19b9d427e61ff73883b2d962",
+    "home-preview.png": "e1ea87a8896e3d976fa243cbef5bf888a9f4d8218a8522c56335e67cbae85d9b",
+    "home-mobile-preview.png": "d590760aed994884dbba3efbaecb1de72ecce91ecfc1636fe919d540bbfa1422",
     "factory-demo.gif": "e6082d03653ee2fbf0a4bf678c1d35b3f2e39e49a216fcbec0da983267319c2a",
     "population-demo.gif": "9f8769a8d5dc1f14f6d1a05e49e7d98abd91f26002d5ecdc637c17e7caf1efa5",
     "inspection-demo.gif": "fc4b57b20db66b6c2d956fa15f9c44821b6ea28c048319737c3730ecfdef3762",
@@ -19,7 +19,8 @@
     "verdant-leaf-study.webp": "d469c6e753c87c3df6be181989571b0ce2a45b190a2ad174d11e546b5efe6529",
     "assembly-hall-demo.gif": "91befdc052fe840811ae3e41c4ce46aeb5c08557853d40450c4f4e1bd9682f80",
     "hydro-hoist.webp": "0d9d558ae3e60cb6770e1ede1874a9bca2ea750ed69a8a0fbe5cc7c28dbc21ed",
-    "hydro-spillway.webp": "89e56bf0199064232696fc3ac1ae414ceab39bff1fd8426bad1019044084a122"
+    "hydro-spillway.webp": "89e56bf0199064232696fc3ac1ae414ceab39bff1fd8426bad1019044084a122",
+    "solar-patrol-demo.webp": "2ca39b9aa38010c199c66f1c2eac0921a7ca31c01a483293d29b54ed7bf2b34b"
   },
   "previewFiles": {
     "assets/previews/agriculture.webp": "e2aceee2dea1bc7c96b81522272bbc10fa118900f4dbef07f0ea17ff89109c6d",
@@ -31,6 +32,7 @@
     "assets/previews/verdant-lab.webp": "f4a62dc5d6f443f4fb810996bb72e81a88e75b297eb5c33a585ada5003263f82",
     "assets/previews/wangshu-station.webp": "c42be21543bafbb74fca2c0d5f1d2d93be3e65cb985e7bddf0e42d7ab0109f90",
     "assets/previews/assembly-hall.webp": "c5a34ac573eebdc6de01fe89f536d9e32f63c5c282c2780a1b9bea76e6199f8b",
-    "assets/previews/hydro-works.webp": "ad15e260b1547ff574e369533c40373cefbcec04ed9876e171c1dad1f9a68636"
+    "assets/previews/hydro-works.webp": "ad15e260b1547ff574e369533c40373cefbcec04ed9876e171c1dad1f9a68636",
+    "assets/previews/solar-patrol.webp": "3acf439d03239a9661bc1c76061fc55154150b9683648637f4267ed9fd5f9d47"
   }
 }
