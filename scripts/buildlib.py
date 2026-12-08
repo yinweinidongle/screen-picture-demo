@@ -300,6 +300,12 @@ class Builder:
                 f"assets/art/astra/{entry['id']}-header.png", 94
             )
         extra_notices = []
+        if "/*__SOLAR_SKY__*/" in content:
+            extra_notices.append("docs/licensing/solar-patrol-assets.txt")
+            sky = safe_path("assets/environments/solar-clouds.hdr")
+            replacements["/*__SOLAR_SKY__*/"] = self.resource(
+                sky.read_bytes(), sky.stem, "hdr", "application/octet-stream"
+            )
         for bundle in ["/*__EARTH_BUNDLE__*/", "/*__MODULE_BUNDLE__*/"]:
             if bundle not in content:
                 continue
@@ -405,6 +411,8 @@ class Builder:
                     asset.read_bytes(), asset.stem, asset.suffix[1:], mime
                 )
         for marker, filename, quality in [
+            ("SOLAR_GRAVEL", "textures/solar-gravel-diff.webp", None),
+            ("SOLAR_NORMAL", "textures/solar-gravel-normal.webp", None),
             ("EARTH_DAY", "textures/earth-day.jpg", 91),
             ("EARTH_NIGHT", "textures/earth-night.png", 90),
             ("EARTH_NORMAL", "textures/earth-normal.jpg", 89),
@@ -578,6 +586,7 @@ class Builder:
                 "wangshu-station",
                 "assembly-hall",
                 "hydro-works",
+                "solar-patrol",
             }
         ]
         self.finish("home.html", content, notices)

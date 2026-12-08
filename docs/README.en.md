@@ -2,9 +2,11 @@
 
 [Live gallery](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [中文](../README.md) · [Contributing](../CONTRIBUTING.md)
 
-Fifteen interactive scenes cover wind energy, a factory, population, inspection, agriculture, an automated workshop, a smart campus, a global relay network, a supercar wind tunnel, municipal operations, greenhouse vegetables, chili pepper cultivation, a night train arrival, an automotive assembly hall and a reservoir dam. The gallery shows actual page captures and runs one live preview at a time.
+Sixteen interactive scenes cover wind energy, a factory, population, inspection, agriculture, an automated workshop, a smart campus, a global relay network, a supercar wind tunnel, municipal operations, greenhouse vegetables, chili pepper cultivation, a night train arrival, an automotive assembly hall, a reservoir dam and a solar inspection flight. The gallery shows actual page captures and runs one live preview at a time.
 
 ![Gallery](media/home-preview.png)
+
+Follow the inspection drone over six rows of photovoltaic modules. The beam reveals each simulated thermogram on contact. Select a hotspot in the log to replay the detection. [Open Heliofield](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)
 
 Start Lanchuan’s six-stop 3D tour from the live 3D overview to inspect the dam, reservoir, spillway, hoist, stilling basin and powerhouse. Switch to free orbit at any stop. A gate target drives a rate-limited hoist; the reported discharge and animated gate follow its actual lift. Hydrology and controls run locally. [Open the hydro works](https://yinweinidongle.github.io/screen-picture-demo/hydro-works.html) · [Spillway and stilling basin recording](media/hydro-spillway.webp) · [Controls and data](screens/hydro-works.md)
 
