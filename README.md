@@ -4,9 +4,9 @@
 
 **[打开 Home 展厅](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [English](docs/README.en.md) · [参与贡献](CONTRIBUTING.md) · [路线图](ROADMAP.md)
 
-十六个可交互大屏，用 Three.js、TSL、GLSL 和 D3 展示光伏无人机巡检、水利枢纽、汽车总装、夜间列车进站、辣椒与番茄植株、市政感知树、超跑风洞、精密机组、立体厂区、地球与运营地图。Home 卡片提供实际截图和实时场景预览，每次只运行一个场景。
+十八个可交互大屏，用 Three.js、TSL、GLSL 和 D3 展示智慧楼宇、火箭发射与回收、光伏无人机巡检、水利枢纽、汽车总装、夜间列车进站、辣椒与番茄植株、市政感知树、超跑风洞、精密机组、立体厂区、地球与运营地图。Home 卡片提供实际截图和实时场景预览，每次只运行一个场景。
 
-[![16 个大屏的展厅总览，末行从左到右为澜川水利枢纽和曦巡光伏无人机巡检](docs/media/home-preview.png)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
+[![18 个大屏的展厅总览，末行为猎鹰九号与云序中心](docs/media/home-preview.png)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
 
 <details>
 <summary>手机首页预览</summary>
@@ -14,26 +14,28 @@
 <img src="docs/media/home-mobile-preview.png" alt="手机端单列卡片" width="320">
 </details>
 
-## 体验十六个大屏
+## 体验十八个大屏
 
-| 场景                  | 核心交互                                                   | 在线体验                                                                                          |
-| --------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| 智慧风电              | 透明机舱、部件点选、启停、环绕、线框、爆炸拆解与发电流光   | [wind.html](https://yinweinidongle.github.io/screen-picture-demo/wind.html)                       |
-| 智慧工厂              | 真实三维厂区、建筑点选、日夜扫光、极细发光网格与菲涅耳光   | [factory.html](https://yinweinidongle.github.io/screen-picture-demo/factory.html)                 |
-| 全国人口              | 拖动地球、人口迁徙、分布模式、省级数据与图表交互           | [population.html](https://yinweinidongle.github.io/screen-picture-demo/population.html)           |
-| AI 智能巡检           | 地图厚度与辉光、省份悬停、车辆详情、轨迹回放与事件筛选     | [inspection.html](https://yinweinidongle.github.io/screen-picture-demo/inspection.html)           |
-| 禾境 · 智慧农业       | 温室与农田、模拟灌溉、作物监测、区域指标与农事确认         | [agriculture.html](https://yinweinidongle.github.io/screen-picture-demo/agriculture.html)         |
-| NEXUS · 智慧工业      | 机械臂车间、班次计划、设备效率、工单与维护提醒             | [industry.html](https://yinweinidongle.github.io/screen-picture-demo/industry.html)               |
-| 星屿 · 智慧园区       | 楼宇空间、绿色能源、安防态势、事件确认与对象详情           | [park.html](https://yinweinidongle.github.io/screen-picture-demo/park.html)                       |
-| 全球链路监测          | 地球昼夜切换、跨洲飞线拖尾、地面站聚焦与吞吐趋势           | [earth-link.html](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html)           |
-| 超跑风洞实验室        | 分层车漆与动漫涂装、风洞绕流、时空隧道、雷达与渐变规划路线 | [aero-lab.html](https://yinweinidongle.github.io/screen-picture-demo/aero-lab.html)               |
-| 榕城 · 智慧市政       | 三维感知树、六城区联动、逐时工单流量与现场处置记录         | [civic-pulse.html](https://yinweinidongle.github.io/screen-picture-demo/civic-pulse.html)         |
-| 衡水 · 蔬菜产业       | 番茄果序显影、生育阶段、水肥与出入库监测                   | [verdant-lab.html](https://yinweinidongle.github.io/screen-picture-demo/verdant-lab.html)         |
-| 衡水 · 辣椒产业       | 旋转线框辣椒、切换地块、调节水肥开关和查看气象读数         | [chili-monitor.html](https://yinweinidongle.github.io/screen-picture-demo/chili-monitor.html)     |
-| 望舒站 · 夜行         | 四段运镜、速度与制动图、站台位置、扫描相位与自由观察       | [wangshu-station.html](https://yinweinidongle.github.io/screen-picture-demo/wangshu-station.html) |
-| 智能制造 · 总装车间   | 七机位巡航、六轴机械臂、滑橇位移和漆膜覆盖                 | [assembly-hall.html](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)     |
-| 澜川 · 智能水利枢纽   | 水库巡检、分孔闸门调度、水雨情趋势与坝体监测               | [hydro-works.html](https://yinweinidongle.github.io/screen-picture-demo/hydro-works.html)         |
-| 曦巡 · 光伏无人机巡检 | 跟随无人机观察扫描光锥、逐板热像与热斑回放                 | [solar-patrol.html](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)       |
+| 场景                  | 核心交互                                                       | 在线体验                                                                                          |
+| --------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 智慧风电              | 透明机舱、部件点选、启停、环绕、线框、爆炸拆解与发电流光       | [wind.html](https://yinweinidongle.github.io/screen-picture-demo/wind.html)                       |
+| 智慧工厂              | 真实三维厂区、建筑点选、日夜扫光、极细发光网格与菲涅耳光       | [factory.html](https://yinweinidongle.github.io/screen-picture-demo/factory.html)                 |
+| 全国人口              | 拖动地球、人口迁徙、分布模式、省级数据与图表交互               | [population.html](https://yinweinidongle.github.io/screen-picture-demo/population.html)           |
+| AI 智能巡检           | 地图厚度与辉光、省份悬停、车辆详情、轨迹回放与事件筛选         | [inspection.html](https://yinweinidongle.github.io/screen-picture-demo/inspection.html)           |
+| 禾境 · 智慧农业       | 温室与农田、模拟灌溉、作物监测、区域指标与农事确认             | [agriculture.html](https://yinweinidongle.github.io/screen-picture-demo/agriculture.html)         |
+| NEXUS · 智慧工业      | 机械臂车间、班次计划、设备效率、工单与维护提醒                 | [industry.html](https://yinweinidongle.github.io/screen-picture-demo/industry.html)               |
+| 星屿 · 智慧园区       | 楼宇空间、绿色能源、安防态势、事件确认与对象详情               | [park.html](https://yinweinidongle.github.io/screen-picture-demo/park.html)                       |
+| 全球链路监测          | 地球昼夜切换、跨洲飞线拖尾、地面站聚焦与吞吐趋势               | [earth-link.html](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html)           |
+| 超跑风洞实验室        | 分层车漆与动漫涂装、风洞绕流、时空隧道、雷达与渐变规划路线     | [aero-lab.html](https://yinweinidongle.github.io/screen-picture-demo/aero-lab.html)               |
+| 榕城 · 智慧市政       | 三维感知树、六城区联动、逐时工单流量与现场处置记录             | [civic-pulse.html](https://yinweinidongle.github.io/screen-picture-demo/civic-pulse.html)         |
+| 衡水 · 蔬菜产业       | 番茄果序显影、生育阶段、水肥与出入库监测                       | [verdant-lab.html](https://yinweinidongle.github.io/screen-picture-demo/verdant-lab.html)         |
+| 衡水 · 辣椒产业       | 旋转线框辣椒、切换地块、调节水肥开关和查看气象读数             | [chili-monitor.html](https://yinweinidongle.github.io/screen-picture-demo/chili-monitor.html)     |
+| 望舒站 · 夜行         | 四段运镜、速度与制动图、站台位置、扫描相位与自由观察           | [wangshu-station.html](https://yinweinidongle.github.io/screen-picture-demo/wangshu-station.html) |
+| 智能制造 · 总装车间   | 七机位巡航、六轴机械臂、滑橇位移和漆膜覆盖                     | [assembly-hall.html](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)     |
+| 澜川 · 智能水利枢纽   | 水库巡检、分孔闸门调度、水雨情趋势与坝体监测                   | [hydro-works.html](https://yinweinidongle.github.io/screen-picture-demo/hydro-works.html)         |
+| 曦巡 · 光伏无人机巡检 | 跟随无人机观察扫描光锥、逐板热像与热斑回放                     | [solar-patrol.html](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)       |
+| 猎鹰九号 · 发射与回收 | 追踪升空与分离、箭载视角看海上回收、按阶段回放一级飞行数据     | [falcon-flight.html](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html)     |
+| 云序中心 · 智慧楼宇   | 旋转园区全景、下钻楼层和房间、查看四路模拟监控、喷灌和环路车流 | [lumina.html](https://yinweinidongle.github.io/screen-picture-demo/lumina.html)                   |
 
 ### 01 / 智慧风电
 
@@ -120,6 +122,22 @@ WS 700 驶入 02 站台时，车速曲线与剩余距离随列车同步变化。
 下面的实录展示 A 排的连续扫描。暂停并选中进度条后，可用方向键每次前进或后退 0.05 秒。点击 A-04 的异常记录，可以回看光圈首次扫到热斑中心的时刻。[巡检操作与数据说明](docs/screens/solar-patrol.md)
 
 [![跟随机位实录，机腹光圈沿半透明锥体下降，玻璃上逐渐形成热像](docs/media/solar-patrol-demo.webp)](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)
+
+### 17 / 猎鹰九号 · 发射与回收
+
+从发射架旁跟拍火箭穿过云层，在地球弧面前观察两级分离。选择「着陆点火」，切到「箭载」并用 0.25× 回放，可以沿着一级箭身看回收船靠近、支腿展开和烟羽沿甲板散开。108 秒的演示采用模拟轨迹，仪表显示同一时刻的一级状态。[镜头操作与数据说明](docs/screens/falcon-flight.md)
+
+[查看 13.75 秒实录](docs/media/falcon-flight-demo.gif) · [高清截图](assets/previews/falcon-flight.webp)
+
+[![猎鹰九号实录，从升空、级间分离到再入，切换箭载视角观察一级在海上回收船着陆](docs/media/falcon-flight-demo.gif)](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html)
+
+### 18 / 云序中心 · 智慧楼宇
+
+点击楼宇进入三维剖面。三座楼共 42 层，可以按房间查看人数与温度，单独开关灯带。选择「安防监控」查看水庭、南门、停车场与空中连廊，或在「生态绿化」中定位绿地并开启模拟喷灌。所有数据和监控画面都来自本地演示。[操作与渲染说明](docs/screens/lumina.md)
+
+[查看 14 秒实录](docs/media/lumina-demo.gif) · [高清截图](assets/previews/lumina.webp)
+
+[![云序中心实录，环绕三座塔楼，进入楼层剖面切换灯光，查看水庭监控、喷灌和环路车流](docs/media/lumina-demo.gif)](https://yinweinidongle.github.io/screen-picture-demo/lumina.html)
 
 ## 本地开发
 

@@ -190,5 +190,29 @@
     "preview": "assets/previews/solar-patrol.webp",
     "tags": ["无人机巡检", "体积光锥", "组件热像"],
     "renderer": "generic"
+  },
+  {
+    "id": "falcon-flight",
+    "title": "猎鹰九号 · 发射与回收",
+    "description": "跟拍猎鹰九号穿云、分离和再入，切到箭载机位俯瞰海上回收，沿时间轴回放一级飞行数据。",
+    "category": "3d",
+    "label": "FALCON 9",
+    "width": 1920,
+    "height": 1080,
+    "preview": "assets/previews/falcon-flight.webp",
+    "tags": ["航天飞行", "级间分离", "海上回收"],
+    "renderer": "generic"
+  },
+  {
+    "id": "lumina",
+    "title": "云序中心 · 智慧楼宇",
+    "description": "俯瞰城市园区，进入三座楼宇逐层查看空间布局，切换监控机位、灌溉和车流视图。",
+    "category": "3d",
+    "label": "LUMINA PARK",
+    "width": 1920,
+    "height": 1080,
+    "preview": "assets/previews/lumina.webp",
+    "tags": ["楼层透视", "安防监控", "园区交通"],
+    "renderer": "generic"
   }
 ]

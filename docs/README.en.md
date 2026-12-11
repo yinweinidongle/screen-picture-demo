@@ -2,9 +2,21 @@
 
 [Live gallery](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [中文](../README.md) · [Contributing](../CONTRIBUTING.md)
 
-Sixteen interactive scenes cover wind energy, a factory, population, inspection, agriculture, an automated workshop, a smart campus, a global relay network, a supercar wind tunnel, municipal operations, greenhouse vegetables, chili pepper cultivation, a night train arrival, an automotive assembly hall, a reservoir dam and a solar inspection flight. The gallery shows actual page captures and runs one live preview at a time.
+Eighteen interactive scenes cover wind energy, a factory, population, inspection, agriculture, an automated workshop, a smart campus, a global relay network, a supercar wind tunnel, municipal operations, greenhouse vegetables, chili pepper cultivation, a night train arrival, an automotive assembly hall, a reservoir dam, a solar inspection flight, a rocket launch and recovery, and a smart building complex. The gallery shows actual page captures and runs one live preview at a time.
 
-![Gallery of 16 dashboards, with Lanchuan Hydro Works and Heliofield Solar Inspection in the last row](media/home-preview.png)
+![Gallery of 18 dashboards with Lumina Park and Falcon Flight in the final row](media/home-preview.png)
+
+[Explore Lumina Park](https://yinweinidongle.github.io/screen-picture-demo/lumina.html) at dusk. Select one of three buildings to inspect a cutaway floor, choose a room and switch its lights. Four virtual cameras overlook the gate, fountain, car park and skybridge. The landscape and traffic views use the same scene. All readings and controls are simulated locally. [Controls and implementation notes in Chinese](screens/lumina.md)
+
+[Watch the 14-second recording](media/lumina-demo.gif) · [Full-resolution still](../assets/previews/lumina.webp)
+
+[![Lumina Park recording showing the campus orbit, a cutaway floor, room lights, a virtual camera, sprinklers and traffic](media/lumina-demo.gif)](https://yinweinidongle.github.io/screen-picture-demo/lumina.html)
+
+Follow Falcon 9 from the launch pad to first-stage recovery at sea. Select the landing burn (着陆点火) and switch to the onboard camera (箭载) at 0.25× to watch the deck approach as the legs unfold. Hover over the timeline to preview altitude and speed without seeking. The 108-second replay uses an illustrative trajectory and simulated readings. [Open Falcon Flight](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html) · [Camera and data notes in Chinese](screens/falcon-flight.md)
+
+[Watch the 13.75-second recording](media/falcon-flight-demo.gif) · [Full-resolution still](../assets/previews/falcon-flight.webp)
+
+[![Falcon Flight recording from liftoff through stage separation and reentry to an onboard view of the landing deck and first-stage touchdown](media/falcon-flight-demo.gif)](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html)
 
 Follow the inspection drone over six rows of photovoltaic modules. The beam reveals each simulated thermogram on contact. Select a hotspot in the log to replay the detection. [Open Heliofield](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)
 

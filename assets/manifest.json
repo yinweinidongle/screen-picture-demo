@@ -805,6 +805,92 @@
       "license": "Capture of project interface and local scene assets; see docs/licensing/solar-patrol-assets.txt",
       "status": "composite",
       "sha256": "3acf439d03239a9661bc1c76061fc55154150b9683648637f4267ed9fd5f9d47"
+    },
+    {
+      "path": "assets/art/falcon-dawn.webp",
+      "source": "OpenAI ImageGen, twilight at sea. See docs/licensing/falcon-flight-assets.txt.",
+      "license": "Generated asset; separate from code MIT",
+      "status": "generated",
+      "sha256": "b627dae5b87aaa3635a3505d1cc9aec8cab91abf71221793e6c52071633b25ea"
+    },
+    {
+      "path": "assets/art/falcon-orbit.webp",
+      "source": "OpenAI ImageGen, orbital horizon and cloud layer. See docs/licensing/falcon-flight-assets.txt.",
+      "license": "Generated asset; separate from code MIT",
+      "status": "generated",
+      "sha256": "b950a84f53d656925a2f919b64c2cb390e8626beaf614f54804c513e72eebef2"
+    },
+    {
+      "path": "assets/art/falcon-steam.webp",
+      "source": "OpenAI ImageGen, four-panel steam density atlas. See docs/licensing/falcon-flight-assets.txt.",
+      "license": "Generated asset; separate from code MIT",
+      "status": "generated",
+      "sha256": "307db9630cc8cc45e9866a1b1085079bc30affa5761ec9069269f06aea4266bb"
+    },
+    {
+      "path": "assets/fonts/chakra-petch-medium.ttf",
+      "source": "https://github.com/google/fonts/blob/main/ofl/chakrapetch/ChakraPetch-Medium.ttf",
+      "author": "The Chakra Petch Project Authors",
+      "license": "OFL-1.1",
+      "status": "verified",
+      "licenseEvidence": "https://github.com/google/fonts/blob/main/ofl/chakrapetch/OFL.txt",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "sha256": "d480f4f97405fac3600652e2e14fd0b14339031c0af4da11582994878f04d919"
+    },
+    {
+      "path": "assets/art/falcon-stills.webp",
+      "source": "Seven WebGL scene captures used as a storyboard on devices without WebGL 2.",
+      "author": "VIZ / LAB contributors",
+      "license": "Capture of project interface and local scene assets; see docs/licensing/falcon-flight-assets.txt",
+      "status": "composite",
+      "sha256": "394b91574510b2999a2a7da45a269163bb3a52fb5e5dbffc738d1a6d70bb3527"
+    },
+    {
+      "path": "assets/previews/falcon-flight.webp",
+      "source": "Browser capture of the Falcon 9 launch sequence with flight instruments.",
+      "author": "VIZ / LAB contributors",
+      "license": "Capture of project interface and local scene assets; see docs/licensing/falcon-flight-assets.txt",
+      "status": "composite",
+      "sha256": "e959e0f8d76a615a8a168c7c203954f6b8bd6100e116a6b2c3693b4fec7da870"
+    },
+    {
+      "path": "assets/art/falcon-sunrise.webp",
+      "source": "OpenAI ImageGen, sunrise panorama at the launch site. See docs/licensing/falcon-flight-assets.txt.",
+      "license": "Generated asset; separate from code MIT",
+      "status": "generated",
+      "sha256": "46f85fa2c4fffd109d65f1186d023ad155ff25383c72c85b7f953b2260987272"
+    },
+    {
+      "path": "assets/art/falcon-cloudsea.webp",
+      "source": "OpenAI ImageGen, high altitude sunlit cloud layer. See docs/licensing/falcon-flight-assets.txt.",
+      "license": "Generated asset; separate from code MIT",
+      "status": "generated",
+      "sha256": "8cd9f94998137e36956ee1728d8db34f133376c700d60ca41fe5378867c3fbb0"
+    },
+    {
+      "path": "assets/art/lumina-city.webp",
+      "source": "OpenAI ImageGen, blue-hour city skyline and facade reflections. See docs/licensing/lumina-city-prompt.txt.",
+      "license": "Generated asset; separate from code MIT",
+      "status": "generated",
+      "sha256": "78aa4bd5ff302aefa1b95ed5c8a9d2c30c640d4f60e05dad57ae81bfdd245a36"
+    },
+    {
+      "path": "assets/art/lumina-views.webp",
+      "source": "Five browser captures of the campus, floor, gate, landscape and traffic views for the static fallback.",
+      "author": "VIZ / LAB contributors",
+      "license": "Capture of project interface and local scene assets; see docs/licensing/lumina-assets.txt",
+      "status": "composite",
+      "sha256": "0f1e9f905c0e7c67d65cc08d53d89f44019d1866f9eefc072d155670cd9df768"
+    },
+    {
+      "path": "assets/previews/lumina.webp",
+      "source": "Browser capture of the Lumina Park dashboard with WebGL-rendered buildings and security monitor.",
+      "author": "VIZ / LAB contributors",
+      "license": "Capture of project interface and local scene assets; see docs/licensing/lumina-assets.txt",
+      "status": "composite",
+      "sha256": "250504b0932c090a561a9e9302b6716217a2b118abddd0117acd5fd23b4ee290"
     }
   ]
 }

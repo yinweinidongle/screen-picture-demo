@@ -1,0 +1,13 @@
+Lumina Park · Architectural visualization
+
+This fictional campus and its interiors, animated traffic, instruments and
+illustrative operating data are procedural project work. The security views
+are rendered from the same 3D scene. There are no connections to cameras,
+physical equipment or live telemetry.
+
+The distant background and the reflected skyline use assets/art/lumina-city.webp,
+generated for this project with the built-in OpenAI ImageGen tool.
+assets/art/hydro-trees.webp is the project-generated cutout atlas also used
+in Lanchuan. The gallery cover and static views are browser captures of the
+project. Generated art is listed separately from the code-only MIT license.
+The city prompt is preserved in docs/licensing/lumina-city-prompt.txt.

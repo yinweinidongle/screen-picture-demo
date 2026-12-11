@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07101b" />
+    <link rel="icon" href="data:," />
+    <title>猎鹰九号 · 发射与回收仿真</title>
+    <style>
+      @font-face {
+        font-family: Chakra;
+        font-display: swap;
+        src: url('/*__FALCON_FONT__*/') format('truetype');
+      }
+      /*__SCREEN_CSS__*/
+    </style>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="track" viewBox="0 0 24 24">
+          <path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5" />
+          <circle cx="12" cy="12" r="4" />
+        </symbol>
+        <symbol id="detail" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="6.8" />
+          <path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7" />
+        </symbol>
+        <symbol id="board" viewBox="0 0 24 24">
+          <path d="M9 15V7l3-4 3 4v8zM9 11l-3 3v3l3-2m6-4 3 3v3l-3-2M12 18v3M3 6V3h3m12 0h3v3" />
+        </symbol>
+        <symbol id="orbit" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="6.8" />
+          <path
+            d="M5.6 12.2C2.6 14.4.7 17.1 2 18.3c1.6 1.5 7.4.1 12.6-2.8S23.4 9 22 7.1c-.7-1-2.4-1-4.1-.5"
+          />
+        </symbol>
+        <symbol id="wide" viewBox="0 0 24 24">
+          <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" />
+        </symbol>
+        <symbol id="normal" viewBox="0 0 24 24">
+          <path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3zm13 1 5 5m0-5-5 5" />
+        </symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3zm13 0a5 5 0 0 1 0 6m2.8-9a9 9 0 0 1 0 12" />
+        </symbol>
+        <symbol id="eye" viewBox="0 0 24 24">
+          <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3.3" />
+        </symbol>
+        <symbol id="replay" viewBox="0 0 24 24">
+          <path d="M5 8a8.5 8.5 0 1 1-.5 7M4 3v6h6" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path
+            stroke="none"
+            fill="currentColor"
+            d="M6.3 4.7a1 1 0 0 1 1.52-.86l12.1 7.32a1 1 0 0 1 0 1.7l-12.1 7.3a1 1 0 0 1-1.52-.86Z"
+          />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path stroke="none" fill="currentColor" d="M5.6 4.5h4.7v15H5.6zm8.1 0h4.7v15h-4.7z" />
+        </symbol>
+        <symbol id="alt" viewBox="0 0 24 24">
+          <path d="m5 9 7-6 7 6m-14 6 7-6 7 6m-15 5h16" />
+        </symbol>
+        <symbol id="velocity" viewBox="0 0 24 24">
+          <path d="M3.6 18a9.7 9.7 0 1 1 16.8 0M5 12h1m2-5 1 1m3-3v1m6 6h1m-7 3 5-8" />
+          <circle cx="12" cy="15" r="1.5" />
+        </symbol>
+        <symbol id="distance" viewBox="0 0 24 24">
+          <path d="M3 5v14m18-14v14M4 12h16m-13-3-3 3 3 3m10-6 3 3-3 3" />
+        </symbol>
+        <symbol id="loc" viewBox="0 0 24 24">
+          <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </symbol>
+        <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="fin" viewBox="0 0 24 24">
+          <path d="m4 7 13-4 3 13-13 4zM6 11l12-4m-11 8 12-4M9 6l3 12m1-13 3 12" />
+        </symbol>
+        <symbol id="leg" viewBox="0 0 24 24">
+          <path d="M9 4h6v8H9zM6 20l3-11m9 11-3-11M4 20h4m8 0h4" />
+        </symbol>
+      </defs>
+    </svg>
+    <main
+      id="flight"
+      data-renderer="loading"
+      data-camera="track"
+      data-sunrise="/*__FALCON_SUNRISE__*/"
+      data-cloudsea="/*__FALCON_CLOUDSEA__*/"
+      data-dawn="/*__FALCON_DAWN__*/"
+      data-orbit="/*__FALCON_ORBIT__*/"
+      data-steam="/*__FALCON_STEAM__*/"
+      data-stills="/*__FALCON_STILLS__*/"
+    >
+      <div id="sky"></div>
+      <div class="exposure" aria-hidden="true"></div>
+      <header>
+        <div class="identity">
+          <svg class="insignia" viewBox="0 0 52 40" aria-hidden="true">
+            <path fill="#77deff" d="M1 33 47 2 35 18 17 25Z" />
+            <path fill="currentColor" d="M8 38 25 25l9-3-6 9Z" />
+            <path fill="#77deff" d="m24 38 8-6 7-10 9-3-7 10Z" />
+          </svg>
+          <span class="brand">FALCON <b>9</b></span>
+          <h1>猎鹰九号飞行仿真</h1>
+        </div>
+        <div class="met">
+          <time id="clock">T+00:00:00</time
+          ><span id="state"><i></i><span id="run-state">仿真运行中</span></span>
+        </div>
+        <div class="actions">
+          <nav aria-label="机位选择" id="cameras">
+            <button data-camera="track" aria-pressed="true" aria-label="追踪视角" title="追踪视角">
+              <svg><use href="#track" /></svg>追踪
+            </button>
+            <button
+              data-camera="detail"
+              aria-pressed="false"
+              aria-label="特写视角"
+              title="特写视角"
+            >
+              <svg><use href="#detail" /></svg>特写
+            </button>
+            <button
+              data-camera="onboard"
+              aria-pressed="false"
+              aria-label="箭载视角"
+              title="箭载视角，沿一级箭身向下看"
+            >
+              <svg><use href="#board" /></svg>箭载
+            </button>
+            <button
+              data-camera="orbit"
+              aria-pressed="false"
+              aria-label="自由环绕"
+              title="自由环绕，拖动旋转，滚轮缩放"
+            >
+              <svg><use href="#orbit" /></svg>环绕
+            </button>
+          </nav>
+          <button
+            id="audio"
+            class="icon"
+            aria-label="开启音效"
+            title="开启音效"
+            aria-pressed="false"
+          >
+            <svg><use href="#mute" /></svg>
+          </button>
+          <button id="full" class="icon" aria-label="全屏" title="全屏">
+            <svg><use href="#wide" /></svg>
+          </button>
+        </div>
+      </header>
+      <section class="telemetry panel" aria-label="飞行遥测">
+        <h2>飞行遥测 <span>TELEMETRY</span></h2>
+        <div class="readings">
+          <div class="metric">
+            <p>
+              <svg><use href="#alt" /></svg>飞行高度
+            </p>
+            <div><strong id="height">0.0</strong><span id="height-unit">m</span></div>
+            <canvas id="height-graph" aria-label="飞行高度变化"></canvas>
+          </div>
+          <div class="metric">
+            <p>
+              <svg><use href="#velocity" /></svg>飞行速度
+            </p>
+            <div><strong id="speed">0</strong><span>km/h</span></div>
+            <canvas id="speed-graph" aria-label="飞行速度变化"></canvas>
+          </div>
+          <div class="metric">
+            <p>
+              <svg><use href="#distance" /></svg>水平航程
+            </p>
+            <div><strong id="range">0.00</strong><span>km</span></div>
+            <canvas id="range-graph" aria-label="水平航程变化"></canvas>
+          </div>
+        </div>
+      </section>
+      <section class="systems panel" aria-label="一级状态">
+        <h2>一级状态 <span>STAGE 01</span></h2>
+        <div class="propulsion">
+          <svg id="octaweb" viewBox="-72 -72 144 144" role="img" aria-label="发动机点火分布">
+            <defs>
+              <radialGradient id="nozzle">
+                <stop stop-color="#020811" offset="0" />
+                <stop stop-color="#102536" offset=".62" />
+                <stop stop-color="#3d5464" offset=".84" />
+                <stop stop-color="#091422" offset="1" />
+              </radialGradient>
+              <radialGradient id="ignition">
+                <stop stop-color="#fff" offset="0" />
+                <stop stop-color="#fff2c4" offset=".36" />
+                <stop stop-color="#ffae54" offset=".58" />
+                <stop stop-color="#ff5b20" offset=".79" />
+                <stop stop-color="#ff541514" offset="1" />
+              </radialGradient>
+            </defs>
+            <circle
+              r="69"
+              fill="#05152368"
+              stroke="#b4e1ff"
+              stroke-opacity=".37"
+              stroke-width=".88"
+            />
+            <circle
+              id="thrust"
+              r="69"
+              fill="none"
+              stroke="#ffb477"
+              stroke-width="2"
+              pathLength="100"
+              stroke-dasharray="100"
+              stroke-dashoffset="100"
+              transform="rotate(-90)"
+            />
+            <circle
+              r="65"
+              fill="none"
+              stroke="#b4e1ff"
+              stroke-opacity=".24"
+              stroke-dasharray=".98 3.104"
+              stroke-width="4"
+            />
+            <circle r="59" fill="none" stroke="#abd9ee" stroke-opacity=".45" />
+            <circle
+              r="59"
+              fill="none"
+              stroke="#b6edff"
+              stroke-width="2.5"
+              stroke-dasharray="13 79.68"
+              transform="rotate(-6)"
+            />
+            <g id="motors"></g>
+          </svg>
+          <div class="engine">
+            <p>发动机运行</p>
+            <div><strong id="active">9</strong><span>/ 9</span></div>
+            <small>MERLIN 1D</small>
+          </div>
+        </div>
+        <div class="propellant">
+          <p>推进剂余量 <strong id="fuel">100%</strong></p>
+          <div class="gauge"><i></i></div>
+        </div>
+        <div class="deploy">
+          <p>
+            <svg><use href="#fin" /></svg>栅格舵
+          </p>
+          <span id="fins">收拢</span>
+        </div>
+        <div class="deploy">
+          <p>
+            <svg><use href="#leg" /></svg>着陆支腿
+          </p>
+          <span id="legs">收拢</span>
+        </div>
+      </section>
+      <div class="bottom">
+        <div class="current">
+          <div class="phase" aria-live="polite">
+            <i id="phase-id" aria-hidden="true">01</i><strong id="chapter">点火升空</strong
+            ><span id="english">LIFTOFF</span>
+          </div>
+          <div class="location">
+            <svg><use href="#loc" /></svg><span id="site">肯尼迪航天中心 · LC-39A</span>
+          </div>
+        </div>
+        <div class="transport">
+          <div class="buttons">
+            <button id="playback" class="round" aria-label="暂停" title="暂停（空格）">
+              <svg><use href="#pause" /></svg>
+            </button>
+            <button id="restart" class="icon" aria-label="从头播放" title="从头播放">
+              <svg><use href="#replay" /></svg>
+            </button>
+          </div>
+          <div class="timeline">
+            <div id="peek" aria-hidden="true" hidden>
+              <span id="peek-title"></span><time id="peek-clock"></time>
+              <span id="peek-data"></span>
+            </div>
+            <div class="track">
+              <div id="elapsed"></div>
+              <i id="knob"></i>
+            </div>
+            <input
+              type="range"
+              id="scrub"
+              aria-label="飞行进度"
+              min="0"
+              max="108"
+              step="0.05"
+              value="0"
+            />
+            <nav id="chapters" aria-label="飞行阶段"></nav>
+          </div>
+          <div class="options">
+            <label class="rate"
+              ><select id="speed-select" aria-label="回放倍速">
+                <option value=".25">0.25×</option>
+                <option value=".5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option></select
+              ><svg><use href="#chevron" /></svg
+            ></label>
+            <button id="clean" class="icon" aria-label="隐藏仪表" title="隐藏仪表（H）">
+              <svg><use href="#eye" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <button id="recover" title="显示仪表（H）" aria-label="显示仪表">
+        <svg><use href="#eye" /></svg>
+      </button>
+      <span id="fallback" hidden>静态分镜 · WebGL 不可用</span>
+    </main>
+    <script>
+      /*__RUNTIME__*/
+    </script>
+    <script>
+      /*__MODULE_BUNDLE__*/
+    </script>
+  </body>
+</html>

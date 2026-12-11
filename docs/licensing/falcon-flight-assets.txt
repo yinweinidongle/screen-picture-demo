@@ -1,0 +1,15 @@
+Falcon Flight · Visual simulation
+
+The launch site, two-stage vehicle, ship, articulation, effects and illustrative
+flight profile are original project code. OpenAI ImageGen produced the
+sunrise, twilight, high-altitude clouds, orbital backdrop and four-puff steam
+atlas in assets/art/falcon-{sunrise,dawn,cloudsea,orbit,steam}.webp. See
+docs/licensing/falcon-flight-prompts.txt for the two new panorama prompts.
+The dashboard preview and fallback views
+are captures of the project. Generated art is listed separately from the MIT code.
+The local Chakra Petch Medium typeface is distributed under SIL OFL 1.1.
+Falcon 9 and SpaceX are names of their respective owner. This independent
+visualization uses illustrative data and has no connection to flight operations.
+Reference for the visual sequence and appearance of the launch vehicle:
+https://www.spacex.com/vehicles/falcon-9/
+https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf
