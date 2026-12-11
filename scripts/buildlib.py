@@ -300,6 +300,19 @@ class Builder:
                 f"assets/art/astra/{entry['id']}-header.png", 94
             )
         extra_notices = []
+        if "/*__FALCON_FONT__*/" in content:
+            font = safe_path("assets/fonts/chakra-petch-medium.ttf")
+            replacements["/*__FALCON_FONT__*/"] = self.resource(
+                font.read_bytes(), font.stem, "ttf", "font/ttf"
+            )
+            extra_notices.extend(
+                [
+                    "docs/licensing/chakra-petch-OFL.txt",
+                    "docs/licensing/falcon-flight-assets.txt",
+                ]
+            )
+        if "/*__LUMINA_CITY__*/" in content:
+            extra_notices.append("docs/licensing/lumina-assets.txt")
         if "/*__SOLAR_SKY__*/" in content:
             extra_notices.append("docs/licensing/solar-patrol-assets.txt")
             sky = safe_path("assets/environments/solar-clouds.hdr")
@@ -411,6 +424,14 @@ class Builder:
                     asset.read_bytes(), asset.stem, asset.suffix[1:], mime
                 )
         for marker, filename, quality in [
+            ("LUMINA_CITY", "art/lumina-city.webp", None),
+            ("LUMINA_VIEWS", "art/lumina-views.webp", None),
+            ("FALCON_DAWN", "art/falcon-dawn.webp", None),
+            ("FALCON_SUNRISE", "art/falcon-sunrise.webp", None),
+            ("FALCON_CLOUDSEA", "art/falcon-cloudsea.webp", None),
+            ("FALCON_ORBIT", "art/falcon-orbit.webp", None),
+            ("FALCON_STEAM", "art/falcon-steam.webp", None),
+            ("FALCON_STILLS", "art/falcon-stills.webp", None),
             ("SOLAR_GRAVEL", "textures/solar-gravel-diff.webp", None),
             ("SOLAR_NORMAL", "textures/solar-gravel-normal.webp", None),
             ("EARTH_DAY", "textures/earth-day.jpg", 91),
@@ -587,6 +608,8 @@ class Builder:
                 "assembly-hall",
                 "hydro-works",
                 "solar-patrol",
+                "falcon-flight",
+                "lumina",
             }
         ]
         self.finish("home.html", content, notices)

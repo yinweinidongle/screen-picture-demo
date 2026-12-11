@@ -39,3 +39,11 @@ The owner-supplied assembly-hall project provides the workshop, robot kinematics
 The project team authored the fictional dam scene, Blender cable hoist and illustrative flume. The hoist GLB, its modelling script, the Mantaflow authoring script and its exported water volumes, surface atlases and spray tracks are distributed under MIT. Hightopo’s 2021 article informed the inspection and water-monitoring interactions. The tree atlas follows the project-generated artwork policy. [Asset sources](docs/licensing/hydro-works-assets.txt) · [Reference article](https://www.hightopo.com/blog/2307.html)
 
 Poly Haven’s Concrete Wall 003 and Rock Face 03 diffuse photographs are CC0. The in-page engineering references are photographs of Hells Canyon Dam by Sam Beebe (CC BY 2.0) and Flytzjl93 (CC BY-SA 4.0). The adaptation of Flytzjl93’s photograph retains CC BY-SA 4.0. [Photo credits, changes and license links](docs/licensing/hydro-works-assets.txt)
+
+## Lumina Park
+
+The fictional buildings, furniture, traffic and water effects are generated in Three.js. The distant city plate and reflected skyline use an image generated for this project. The plant sprites reuse the Lanchuan tree atlas. [Asset notes](docs/licensing/lumina-assets.txt) and the [city image prompt](docs/licensing/lumina-city-prompt.txt) cover these assets and the derived page captures.
+
+## Falcon Flight
+
+The rocket, launch structures and landing ship are procedural models authored for this project. The [scene credits](docs/licensing/falcon-flight-assets.txt) describe the generated sky, cloud and steam images, browser captures and visual references. Chakra Petch Medium is distributed under the [SIL Open Font License 1.1](docs/licensing/chakra-petch-OFL.txt). Falcon 9 and SpaceX names and marks belong to their respective owner. This independent visualization has no affiliation with SpaceX.
