@@ -1,0 +1,361 @@
+/* SPDX-License-Identifier: MIT */
+#heliostat {
+  --edge: 2rem;
+  --ink: #fffbef;
+  --dim: #e5dfd3;
+  --accent: #ffd179;
+  --panel: 27 25 23;
+  --gold: #94d7ff;
+  --tool-y: 9.87rem;
+  --tool-x: 2rem;
+}
+#heliostat .veil {
+  background:
+    linear-gradient(#25190277, transparent 27% 58%, #050919be),
+    linear-gradient(90deg, #10151d8c, transparent 29% 70%, #0b1a2069);
+}
+#heliostat header {
+  background: none;
+  border: 0;
+  backdrop-filter: none;
+  height: 6rem;
+  padding-inline: 2rem;
+}
+#heliostat .identity {
+  border-radius: 2.82rem;
+  gap: 0.6rem;
+  color: #161919;
+  background: #fff7e7ed;
+  padding: 0.56rem 1.41rem 0.56rem 0.86rem;
+}
+#heliostat .identity :is(h1, span) {
+  color: #402912;
+}
+#heliostat .identity h1 {
+  font-size: 1.44rem;
+  letter-spacing: 0.14em;
+}
+#heliostat .identity div span {
+  font: 0.62rem var(--number);
+  letter-spacing: 0.14em;
+  margin: 0;
+}
+#heliostat .identity .emblem {
+  height: 2.74rem;
+  width: 2.74rem;
+  color: #d67715;
+}
+#heliostat .heading {
+  display: grid;
+  margin-right: auto;
+  gap: 0.12rem;
+  font-size: 1.08rem;
+  letter-spacing: 0.12em;
+  font-weight: 640;
+  text-shadow: 0 1px 6px #402516;
+}
+#heliostat .heading small {
+  font: 0.72rem var(--number);
+  color: white;
+}
+#heliostat .tools {
+  border-radius: 3rem;
+  background: #17212ba6;
+  backdrop-filter: blur(12px);
+  padding: 0.36rem 0.42rem 0.36rem 1.29rem;
+  gap: 0.09rem;
+}
+#heliostat .stamp time {
+  font-size: 0.97rem;
+  color: var(--accent);
+}
+.production {
+  padding: 0.25rem 0;
+  text-shadow: 0 0.12rem 0.52rem #0a0c10;
+}
+.production .sun-mode {
+  display: flex;
+  align-items: center;
+  gap: 0.64rem;
+  margin-bottom: 1.56rem;
+  font-size: 0.87rem;
+}
+.sun-mode i {
+  width: 0.69rem;
+  height: 0.69rem;
+  background: var(--accent);
+  box-shadow: 0 0 1rem var(--accent);
+  border-radius: 50%;
+}
+#heliostat .production .readout .reading {
+  font-size: 4rem;
+  letter-spacing: -0.04em;
+}
+#heliostat .production .readout small {
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  margin-left: 0.33rem;
+}
+.production label {
+  font-size: 0.91rem;
+  color: var(--ink);
+}
+.production .kv {
+  margin-top: 0.77rem;
+  min-width: 13.4rem;
+  gap: 0.56rem;
+}
+.production .kv .reading {
+  font-size: 1.22rem;
+}
+#heliostat .day,
+#heliostat .thermal,
+#heliostat .rays {
+  background: linear-gradient(120deg, #171f28aa, #171d26cb);
+  border: 1px solid #f6e4ad49;
+  box-shadow: 0 0.42rem 1.5rem #130e0d29;
+  border-radius: 1.17rem;
+  backdrop-filter: blur(21px) saturate(1.14);
+  padding: 1.17rem 1.2rem;
+}
+.time-label,
+.hot-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.time-label .mono {
+  font-size: 1.64rem;
+}
+.time-label .key {
+  margin-left: auto;
+  border-radius: 2rem;
+  background: #fff2;
+  color: var(--ink);
+  padding-inline: 0.86rem;
+}
+.time-label .key[aria-pressed='true'] {
+  background: #ffd38d3d;
+}
+.irradiance {
+  position: relative;
+  margin: 0.65rem 0 0.1rem;
+}
+#heliostat #hour {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  background: none;
+  cursor: crosshair;
+}
+#heliostat #hour::-webkit-slider-thumb {
+  opacity: 0;
+}
+#heliostat #suntrack {
+  height: 4.26rem;
+}
+#heliostat .day .switches {
+  margin-top: 0.95rem;
+  gap: 0.26rem;
+}
+#heliostat .day .switches .key {
+  font-size: 0.82rem;
+  padding-inline: 0.27rem;
+  border-radius: 0.85rem;
+}
+.hot-title {
+  justify-content: space-between;
+}
+.hot-title .mono {
+  color: var(--accent);
+  font-size: 1.62rem;
+}
+.diagram {
+  position: relative;
+  margin: 0.93rem 0 1.15rem;
+}
+.diagram svg {
+  display: block;
+  width: 100%;
+}
+.diagram button {
+  position: absolute;
+  bottom: 15%;
+  padding: 0.53rem 1rem;
+  color: #fff;
+  transform: translateX(-50%);
+  font-size: 0.86rem;
+  text-shadow: 0 0.11rem 0.3rem #000;
+  left: 20%;
+  border-radius: 0.64rem;
+}
+.diagram button[aria-pressed='true'] {
+  background: #0f21279c;
+}
+.diagram button:last-child {
+  left: 76%;
+}
+[data-sun='false'] .to-hot,
+[data-generating='false'] .to-cold,
+[data-flow='false'] .diagram .ray-path {
+  opacity: 0.15;
+}
+.salt-detail {
+  font-size: 0.78rem;
+  border-top: 1px solid var(--hair);
+  margin-top: 0.83rem;
+  color: var(--dim);
+  padding-top: 0.82rem;
+}
+#heliostat .rays {
+  display: flex;
+  gap: 0.51rem;
+  padding: 0.6rem;
+}
+.rays .key {
+  flex: 1;
+}
+.rays .key[aria-pressed='true'] {
+  background: #eec67722;
+  border-radius: 1rem;
+}
+#heliostat nav {
+  border: 1px solid #fff4d733;
+  background: #0d1520c9;
+  border-radius: 1.3rem;
+}
+#heliostat nav .key[aria-pressed='true'] {
+  border-radius: 1rem;
+  background: #fcdb9e;
+  color: #472414;
+}
+#heliostat .view-tools {
+  border-radius: 2rem;
+  flex-direction: row;
+  padding: 0.22rem 0.4rem;
+  background: #131a25aa;
+}
+#heliostat .view-tools .key {
+  border-radius: 2rem;
+}
+#heliostat[data-compact='false'] .desk {
+  inset-block: 9.25rem 10.1rem;
+}
+#heliostat[data-compact='false'] .left {
+  width: 19.15rem;
+  justify-content: space-between;
+}
+#heliostat[data-compact='false'] .production {
+  padding-left: 0.35rem;
+  max-width: 14.3rem;
+}
+#heliostat[data-compact='false'] .right {
+  align-self: center;
+  width: 18.54rem;
+}
+#heliostat[data-compact='false'] .transport {
+  bottom: 1.58rem;
+}
+#heliostat[data-compact='false'] nav {
+  padding: 0.49rem;
+  gap: 0.45rem;
+  box-shadow: 0 0.41rem 1.04rem #0c0b0b40;
+}
+#heliostat[data-compact='false'] nav .view {
+  position: relative;
+  overflow: hidden;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0.66rem 0.8rem;
+  width: 9.34rem;
+  height: 5.64rem;
+  color: #fff;
+  isolation: isolate;
+  font-size: 0.91rem;
+  gap: 0.48rem;
+  text-shadow: 0 0.12rem 0.33rem #000;
+  border-radius: 0.96rem;
+  background: #403c39;
+}
+#heliostat[data-compact='false'] nav .view:before,
+#heliostat[data-compact='false'] nav .view:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--stills);
+  background-size: 133.75% 500%;
+  background-position: 0 calc(var(--index) * 25%);
+  background-repeat: no-repeat;
+}
+#heliostat[data-compact='false'] nav .view:after {
+  background: linear-gradient(transparent 20%, #070b12d4);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #fff3;
+  z-index: -1;
+}
+#heliostat[data-compact='false'] nav .view:is(:hover, [aria-pressed='true']):after {
+  box-shadow: inset 0 0 0 0.14rem var(--accent);
+  background: linear-gradient(transparent 21%, #251204c4);
+}
+#heliostat[data-compact='false'] nav .view[aria-pressed='true'] {
+  color: var(--accent);
+}
+#heliostat[data-compact='false'] nav .tour {
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 5.62rem;
+  width: 4.5rem;
+}
+#heliostat[data-compact='false'] nav .tour .symbol {
+  width: 1.82rem;
+  height: 1.82rem;
+}
+#heliostat[data-compact='true'] .heading {
+  display: none;
+}
+#heliostat[data-compact='true'] header {
+  padding-inline: 1.14rem;
+  height: 4.24rem;
+}
+#heliostat[data-compact='true'] .identity {
+  padding: 0.38rem 0.85rem 0.38rem 0.44rem;
+}
+#heliostat[data-compact='true'] .identity h1 {
+  font-size: 1.12rem;
+}
+#heliostat[data-compact='true'] .emblem {
+  width: 2.28rem;
+  height: 2.28rem;
+}
+#heliostat[data-compact='true'] .tools {
+  padding: 0.23rem 0.66rem;
+}
+#heliostat[data-compact='true'] .tools .stamp {
+  padding-left: 0.55rem;
+}
+.solar-mobile {
+  position: absolute;
+  left: 50%;
+  bottom: 6.8rem;
+  translate: -50%;
+  width: min(93vw, 32rem);
+  align-items: center;
+  gap: 0.9rem;
+  background: #17202cdc;
+  padding: 0.52rem 1rem;
+  border-radius: 2.42rem;
+}
+#heliostat .solar-mobile input[type='range'] {
+  flex: 1;
+  min-width: 4rem;
+  height: 2.4rem;
+}
+@container compact-stage (max-height:540px) {
+  #heliostat .solar-mobile.compact-only {
+    display: none;
+  }
+  #heliostat[data-compact='true'] header {
+    height: 3.96rem;
+  }
+}

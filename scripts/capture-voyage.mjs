@@ -58,8 +58,9 @@ const voyagePresets = {
 };
 const args = process.argv.slice(2);
 const prism = args[0] === '--prism';
-if (prism) args.shift();
-const series = prism ? 'prism' : 'voyage';
+const frontier = args[0] === '--frontier';
+if (prism || frontier) args.shift();
+const series = frontier ? 'frontier' : prism ? 'prism' : 'voyage';
 const presets = prism
   ? {
       pulse: {},
@@ -75,7 +76,22 @@ const presets = prism
       selvedge: {},
       orderflow: {},
     }
-  : voyagePresets;
+  : frontier
+    ? {
+        'ice-array': {},
+        moire: {},
+        transit: { 1: 'mid' },
+        connectome: {},
+        attosecond: {},
+        heliostat: {},
+        electrolyzer: {},
+        'carbon-vault': {},
+        refinery: {},
+        'ion-cell': {},
+        'research-engine': {},
+        'sky-city': {},
+      }
+    : voyagePresets;
 const galleryOnly = args.length === 1 && args[0] === '--gallery';
 const selected = galleryOnly ? [] : args.length ? [...new Set(args)] : Object.keys(presets);
 for (const id of selected) assert.ok(Object.hasOwn(presets, id), 'Unknown scene ' + id);
@@ -164,7 +180,7 @@ async function render(browser, id) {
       if (width === 1920) cover = await encode(page, [await page.screenshot()], 'single', 0.902);
       await page.addStyleTag({ content: '[data-hide=true] .exit{display:none}' });
       // Keep the asymmetric camera projection used by the visible dashboard.
-      if (prism)
+      if (prism || frontier)
         await page.addStyleTag({ content: 'main>:not(.world){visibility:hidden!important}' });
       else await action(page, 'hide');
       const count = await page.locator('nav .view').count();
@@ -241,6 +257,54 @@ async function phoneSheet(browser, ids, width, height, cols) {
     await output.close();
   }
 }
+// Chromium can silently repeat the first rows after a GPU surface boundary
+// on very tall pages. Read one viewport at a time, at CSS pixel scale.
+async function captureHome(page) {
+  const { width, height } = page.viewportSize();
+  const total = await page.evaluate(() => document.documentElement.scrollHeight);
+  if (total <= 16384) return page.screenshot({ fullPage: true, animations: 'disabled' });
+  const sheet = await page.evaluateHandle(
+    ({ width, total }) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = total;
+      return canvas.getContext('2d', { alpha: false, willReadFrequently: true });
+    },
+    { width, total },
+  );
+  try {
+    for (let top = 0; top < total; top += height) {
+      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), top);
+      await settle(page);
+      // The last scroll is clamped. Only append the rows still missing.
+      const start = top - (await page.evaluate(() => window.scrollY));
+      const rows = Math.min(total - top, height);
+      assert.ok(start >= 0 && start + rows <= height);
+      const png = await page.screenshot({
+        animations: 'disabled',
+        scale: 'css',
+        // Match a full-page screenshot. Paint the fixed grain layer once.
+        style: '.grain { position: absolute !important; }',
+      });
+      await sheet.evaluate(
+        async (ctx, { src, top, start, rows }) => {
+          const image = new Image();
+          image.src = 'data:image/png;base64,' + src;
+          await image.decode();
+          const w = ctx.canvas.width;
+          ctx.drawImage(image, 0, start, w, rows, 0, top, w, rows);
+        },
+        { src: png.toString('base64'), top, start, rows },
+      );
+    }
+    const data = await sheet.evaluate((ctx) => ctx.canvas.toDataURL('image/png'));
+    assert.ok(data.startsWith('data:image/png;base64,'));
+    return Buffer.from(data.split(',')[1], 'base64');
+  } finally {
+    await sheet.dispose();
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  }
+}
 // Run after the updated covers have been built into the offline Home page.
 async function gallery(browser) {
   const page = await browser.newPage({
@@ -308,11 +372,11 @@ async function gallery(browser) {
       await page.setViewportSize({ width, height });
       await settle(page);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
-      output.set(name, await page.screenshot({ fullPage: true, animations: 'disabled' }));
+      output.set(name, await captureHome(page));
     }
-    if (prism) {
-      output.set('prism/portrait.webp', await phoneSheet(browser, ids, 390, 844, 6));
-      output.set('prism/landscape.webp', await phoneSheet(browser, ids, 844, 390, 3));
+    if (prism || frontier) {
+      output.set(series + '/portrait.webp', await phoneSheet(browser, ids, 390, 844, 6));
+      output.set(series + '/landscape.webp', await phoneSheet(browser, ids, 844, 390, 3));
     }
     for (const [name, bytes] of output) {
       await writeFile(new URL('docs/media/' + name, root), bytes);

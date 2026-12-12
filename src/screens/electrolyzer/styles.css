@@ -1,0 +1,310 @@
+/* SPDX-License-Identifier: MIT */
+#electrolyzer {
+  --edge: 2.1rem;
+  --ink: #132f39;
+  --dim: #456269;
+  --accent: #007d6b;
+  --gold: #a94929;
+  --panel: 250 254 254;
+  --tool-x: 22.7rem;
+  --tool-y: 2.34rem;
+  background: #c7d9df;
+  color-scheme: light;
+}
+#electrolyzer .veil {
+  background: linear-gradient(90deg, #f8fffa67, transparent 40% 67%, #dcefee4d);
+}
+#electrolyzer header {
+  background: none;
+  backdrop-filter: none;
+  border: 0;
+  height: 5.6rem;
+}
+#electrolyzer .identity .emblem {
+  color: white;
+  background: var(--accent);
+  border-radius: 0.45rem;
+  padding: 0.45rem;
+}
+#electrolyzer .heading {
+  display: flex;
+  align-items: center;
+  gap: 0.82rem;
+  padding-left: 1.4rem;
+  border-left: 1px solid var(--hair);
+  margin-right: auto;
+  margin-left: 0.49rem;
+}
+#electrolyzer .heading b {
+  font: 700 1.71rem var(--number);
+  color: var(--accent);
+}
+#electrolyzer .heading span {
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  font-weight: 620;
+}
+#electrolyzer .tools .key {
+  color: #183b40;
+  border: 1px solid #b7d2d4;
+  background: #f5fcfdd1;
+  border-radius: 0.41rem;
+}
+#electrolyzer .stamp time {
+  display: none;
+}
+#electrolyzer .tools {
+  gap: 0.49rem;
+}
+#electrolyzer .view-tools {
+  flex-direction: row;
+  background: #f6fffdcc;
+  opacity: 1;
+  box-shadow: none;
+}
+#electrolyzer .desk section {
+  padding: 1.37rem;
+  border: 1px solid #ffffffc7;
+  border-radius: 0.78rem;
+  box-shadow: 0 0.84rem 2rem #25445310;
+  backdrop-filter: blur(17px);
+  background: linear-gradient(125deg, #ffffffed, #f6fcf9d4);
+}
+.electrode > small {
+  font: 0.78rem var(--number);
+  letter-spacing: 0.1rem;
+  color: var(--accent);
+}
+.electrode h2 {
+  font-size: 1.51rem;
+  margin: 0.41rem 0 0.27rem;
+}
+.electrode p {
+  font-size: 0.88rem;
+  color: var(--dim);
+}
+.parts {
+  display: flex;
+  gap: 0.29rem;
+  margin: 1.14rem 0;
+}
+.parts button {
+  flex: 1;
+  font: 0.74rem var(--number);
+  display: grid;
+  justify-items: center;
+  gap: 0.39rem;
+  padding: 0.25rem 0.02rem;
+  border-radius: 0.24rem;
+}
+.parts i {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--shade), white 40%), var(--shade));
+  width: var(--w);
+  height: 2.63rem;
+  border-radius: 2px;
+  transform: skewY(-19deg);
+}
+.parts button:is(:hover, [aria-pressed='true']) {
+  background: var(--line);
+  outline: 1px solid var(--accent);
+}
+.pop {
+  display: flex;
+  gap: 0.57rem;
+  margin-top: 0.78rem;
+}
+.pop .key {
+  border: 1px solid var(--hair);
+  flex: 1;
+  height: 2.48rem;
+}
+.pop .key:last-child {
+  background: var(--accent);
+  color: white;
+}
+.pop .key:last-child:hover {
+  background: #016655;
+  color: white;
+}
+.pe-label,
+.ratio {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.pe-label {
+  font-size: 1rem;
+  font-weight: 640;
+}
+.pe-label small {
+  font: 0.75rem var(--number);
+  letter-spacing: 0.06rem;
+}
+.spawn .field {
+  margin-top: 1.22rem;
+}
+.chem {
+  padding: 0.47rem 0;
+}
+.chem svg {
+  width: 100%;
+  height: 7rem;
+}
+[data-current='false'] .chem .streak {
+  display: none;
+}
+.mole {
+  display: flex;
+  align-items: baseline;
+  margin: 0.89rem 0 0.38rem;
+  gap: 0.55rem;
+}
+.mole span,
+.mole .mono:first-of-type {
+  color: #1f70c8;
+}
+.mole i {
+  margin-left: auto;
+  font-style: normal;
+}
+.mole i,
+.mole .mono:last-child span {
+  color: #c45121;
+}
+.mole .mono {
+  font-size: 1.4rem;
+}
+#electrolyzer #moles {
+  height: 2.98rem;
+}
+.ratio {
+  margin-top: 0.82rem;
+  font-size: 0.78rem;
+  color: var(--dim);
+}
+.ratio b {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.pe-tag {
+  position: absolute;
+  right: 2.3rem;
+  top: 6.74rem;
+  text-align: right;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.32rem 0.81rem;
+}
+.pe-tag strong {
+  grid-row: 1/3;
+  font: 3.05rem/1 var(--number);
+  color: #008c78;
+}
+.pe-tag sub {
+  font-size: 0.58em;
+}
+.pe-tag b {
+  font-size: 1.1rem;
+  letter-spacing: 0.07em;
+}
+.pe-tag small {
+  font-size: 0.78rem;
+}
+#electrolyzer nav {
+  background: #11363a;
+  border: none;
+  border-radius: 0.51rem;
+}
+#electrolyzer nav .key {
+  color: #d9eeeb;
+}
+#electrolyzer nav .key:is(:hover, [aria-pressed='true']) {
+  background: #a5ffdf;
+  color: #153832;
+  box-shadow: none;
+}
+#electrolyzer[data-compact='false'] .transport {
+  bottom: auto;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+#electrolyzer[data-compact='false'] nav {
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 0 0.84rem 0.84rem 0;
+  padding: 0.63rem 0.45rem;
+  background: #0c3539;
+  box-shadow: 0 1rem 1.64rem #13384418;
+}
+#electrolyzer[data-compact='false'] nav i {
+  height: 1px;
+  width: 78%;
+  margin: 0.53rem auto;
+}
+#electrolyzer[data-compact='false'] nav .key {
+  flex-direction: column;
+  font-size: 0.79rem;
+  min-width: 4rem;
+  height: 4.38rem;
+  padding-inline: 0.6rem;
+  gap: 0.47rem;
+}
+#electrolyzer[data-compact='false'] nav .key .symbol {
+  width: 1.52rem;
+  height: 1.52rem;
+}
+#electrolyzer[data-compact='false'] .desk {
+  inset: 11rem var(--edge) 2.02rem 6.81rem;
+  align-items: end;
+}
+#electrolyzer[data-compact='false'] .left {
+  width: 18.61rem;
+}
+#electrolyzer[data-compact='false'] .right {
+  width: 19.27rem;
+}
+#electrolyzer[data-compact='true'] .heading {
+  display: none;
+}
+#electrolyzer[data-compact='true'] header {
+  height: 4.44rem;
+  padding-inline: var(--edge);
+}
+#electrolyzer[data-compact='true'] .identity .emblem {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+#electrolyzer[data-compact='true'] .tools {
+  gap: 0.17rem;
+}
+.pe-mobile {
+  display: flex;
+  align-items: center;
+  gap: 0.41rem;
+  position: absolute;
+  bottom: 6.67rem;
+  left: 50%;
+  translate: -50%;
+  width: min(95vw, 32rem);
+  background: #f5fffdcc;
+  border-radius: 0.81rem;
+  padding: 0.85rem 0.45rem 0.6rem;
+}
+.pe-mobile .field {
+  flex: 1;
+}
+.pe-mobile .key {
+  gap: 0.26rem;
+  padding-inline: 0.5rem;
+}
+@container compact-stage (max-height:540px) {
+  #electrolyzer .pe-mobile.compact-only {
+    display: none;
+  }
+  #electrolyzer[data-compact='true'] header {
+    height: 3.9rem;
+  }
+}

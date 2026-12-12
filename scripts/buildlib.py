@@ -74,15 +74,30 @@ def load_registry(path=None):
     return entries
 
 
-def is_voyage(entry):
-    """The same template opt-in drives shared assets, the Home filter and export."""
+SERIES = {
+    "voyage": "全景巡航",
+    "prism": "棱镜实验室",
+    "frontier": "科学前沿",
+}
+
+
+def collection(entry):
+    """One template opt-in drives styles, the Home filter and offline export."""
     template = ROOT / "src/screens" / entry["id"] / "template.html"
-    return "/*__VOYAGE_CSS__*/" in template.read_text()
+    content = template.read_text()
+    return next((key for key in SERIES if f"/*__{key.upper()}_CSS__*/" in content), "")
+
+
+def is_voyage(entry):
+    return collection(entry) == "voyage"
 
 
 def is_prism(entry):
-    template = ROOT / "src/screens" / entry["id"] / "template.html"
-    return "/*__PRISM_CSS__*/" in template.read_text()
+    return collection(entry) == "prism"
+
+
+def is_frontier(entry):
+    return collection(entry) == "frontier"
 
 
 def digest(data):
@@ -311,13 +326,15 @@ class Builder:
                 f"assets/art/astra/{entry['id']}-header.png", 94
             )
         extra_notices = []
-        prism = "/*__PRISM_CSS__*/" in content
-        if "/*__VOYAGE_CSS__*/" in content or prism:
-            folder = ROOT / "src/shared/voyage"
-            style = (folder / "deck.css").read_text()
-            if prism:
-                style += "\n" + (ROOT / "src/shared/prism/controls.css").read_text()
-            replacements["/*__PRISM_CSS__*/" if prism else "/*__VOYAGE_CSS__*/"] = style
+        series = collection(entry)
+        if series:
+            folder = ROOT / "src/shared"
+            style = (folder / "voyage/deck.css").read_text()
+            if series in ("prism", "frontier"):
+                style += "\n" + (folder / "prism/controls.css").read_text()
+            if series == "frontier":
+                style += "\n" + (folder / "frontier/studio.css").read_text()
+            replacements[f"/*__{series.upper()}_CSS__*/"] = style
             font = safe_path("assets/fonts/chakra-petch-medium.ttf")
             replacements["/*__VOYAGE_FONT__*/"] = self.resource(
                 font.read_bytes(), font.stem, "ttf", "font/ttf"
@@ -328,11 +345,7 @@ class Builder:
             extra_notices.extend(
                 [
                     "docs/licensing/chakra-petch-OFL.txt",
-                    (
-                        "docs/licensing/prism-assets.txt"
-                        if prism
-                        else "docs/licensing/voyage-assets.txt"
-                    ),
+                    f"docs/licensing/{series}-assets.txt",
                 ]
             )
             if (
@@ -605,17 +618,15 @@ class Builder:
         content = (ROOT / "src/home/template.html").read_text()
         card = (ROOT / "src/home/card.html").read_text()
         cards = []
-        voyage_count = 0
-        prism_count = 0
+        counts = dict.fromkeys(SERIES, 0)
         for i, entry in enumerate(entries, 1):
-            voyage = is_voyage(entry)
-            voyage_count += int(voyage)
-            prism = is_prism(entry)
-            prism_count += int(prism)
+            series = collection(entry)
+            if series:
+                counts[series] += 1
             values = {
                 **entry,
                 "index": str(i).zfill(2),
-                "series": "voyage" if voyage else "prism" if prism else "",
+                "series": series,
                 "entry": entry["id"] + ".html",
                 "image": self.image(entry["preview"]),
             }
@@ -637,14 +648,11 @@ class Builder:
             for key in CATEGORIES
             if any(e["category"] == key for e in entries)
         )
-        if 0 < voyage_count < len(entries):
-            filters += (
-                '<button data-filter="voyage" aria-pressed="false">全景巡航</button>'
-            )
-        if 0 < prism_count < len(entries):
-            filters += (
-                '<button data-filter="prism" aria-pressed="false">棱镜实验室</button>'
-            )
+        for key, label in SERIES.items():
+            if 0 < counts[key] < len(entries):
+                filters += (
+                    f'<button data-filter="{key}" aria-pressed="false">{label}</button>'
+                )
         content = (
             content.replace("<!--__SCREEN_CARDS__-->", "\n".join(cards))
             .replace("<!--__FILTERS__-->", filters)
@@ -672,16 +680,12 @@ class Builder:
                 "lumina",
             }
         ]
-        if voyage_count:
+        if any(counts.values()):
+            notices.append("docs/licensing/chakra-petch-OFL.txt")
             notices.extend(
-                [
-                    "docs/licensing/chakra-petch-OFL.txt",
-                    "docs/licensing/voyage-assets.txt",
-                ]
+                f"docs/licensing/{key}-assets.txt"
+                for key, count in counts.items()
+                if count
             )
-        if prism_count:
-            if not voyage_count:
-                notices.append("docs/licensing/chakra-petch-OFL.txt")
-            notices.append("docs/licensing/prism-assets.txt")
         self.finish("home.html", content, notices)
         shutil.copyfile(self.out / "home.html", self.out / "index.html")

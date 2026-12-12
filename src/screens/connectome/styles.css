@@ -1,0 +1,333 @@
+/* SPDX-License-Identifier: MIT */
+#connectome {
+  --edge: 2.2rem;
+  --panel: 21 14 36;
+  --accent: #f6bb88;
+  --ink: #f7edff;
+  --dim: #bfaed3;
+  --width: 22rem;
+  --tool-y: 2.28rem;
+  --tool-x: 26rem;
+}
+#connectome .veil {
+  background: linear-gradient(0deg, #0c0518d6, transparent 25% 78%, #0b07167a);
+}
+#connectome header {
+  background: none;
+  backdrop-filter: none;
+  border: 0;
+  height: 6.17rem;
+}
+#connectome .identity h1 {
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+}
+#connectome .emblem {
+  color: #ec9cff;
+}
+#connectome .heading {
+  display: flex;
+  align-items: center;
+  font: 0.74rem var(--mono);
+  gap: 1rem;
+  letter-spacing: 0.15em;
+  color: #b49ad6;
+}
+#connectome .heading b {
+  font: 1.4rem var(--number);
+  color: #fff;
+}
+#connectome .heading i {
+  width: 6.9rem;
+  height: 0.6rem;
+  background: repeating-linear-gradient(120deg, #bda3ff70 0 1px, transparent 1px 6px);
+}
+#connectome .stamp {
+  background: #9275c615;
+  box-shadow: 0 0 0 1px var(--hair);
+  padding: 0.44rem 0.75rem;
+  border-radius: 2rem;
+}
+#connectome .tools time {
+  font-size: 0.95rem;
+}
+#connectome .tools .key {
+  background: #b5a4d41c;
+  margin-left: 0.21rem;
+}
+.brain p,
+.inspect > small {
+  letter-spacing: 0.12em;
+  font: 0.7rem var(--mono);
+  color: #c3a7ff;
+}
+.brain h2 {
+  font: 560 2.53rem var(--serif);
+  margin: 0.37rem 0 0.38rem;
+}
+.brain > span {
+  font-size: 0.85rem;
+  color: var(--dim);
+}
+.brain .expand {
+  display: flex;
+  align-items: center;
+  gap: 1.03rem;
+  margin-top: 1.03rem;
+}
+.expand i {
+  width: 1px;
+  height: 1.2rem;
+  background: var(--hair);
+}
+.expand .reading {
+  font-size: 1.71rem;
+  color: #f5c995;
+}
+.hop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.74rem 0 0.34rem;
+}
+.hop button {
+  border-radius: 1.52rem;
+  border: 1px solid var(--hair);
+  height: 2.41rem;
+  width: 2.41rem;
+  font: 1.1rem var(--number);
+}
+.hop button[aria-pressed='true'] {
+  background: #ffe5b9;
+  color: #2c1337;
+  box-shadow: 0 0 1.1rem #ec9c7e4f;
+}
+.connection-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.44rem;
+  border-top: 1px solid var(--hair);
+  margin-top: 0.6rem;
+  padding-top: 0.54rem;
+}
+#connectome .connection-actions .key {
+  font-size: 0.81rem;
+  padding-inline: 0.35rem;
+}
+#connectome .connection-actions .key[aria-pressed='true'] {
+  color: #ffc696;
+}
+.inspect h2 {
+  font-size: 1.21rem;
+  margin: 0.5rem 0 1rem;
+}
+.zones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.59rem;
+}
+.zones button {
+  border-radius: 1.3rem;
+  border: 1px solid var(--hair);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.56rem;
+  padding: 0.67rem 0.84rem;
+}
+.zones button i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 100%;
+}
+.zones button[aria-pressed='true'] {
+  border-color: #e4b2ff;
+  color: #f9eaff;
+  background: #976bcd4a;
+}
+.wiring {
+  border-block: 1px solid var(--hair);
+  padding-block: 1.28rem;
+}
+.w-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 1.03rem;
+}
+.w-title .mono {
+  color: var(--accent);
+}
+.link-map {
+  position: relative;
+  width: 100%;
+  margin: 0.32rem 0 0.6rem;
+  aspect-ratio: 296/206;
+}
+.link-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #5a486d;
+  stroke-width: 1.6;
+}
+.wire.mapped {
+  stroke: #eab184;
+  filter: drop-shadow(0 0 0.23rem #e89efd85);
+}
+.knot {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 0.32rem;
+  border-radius: 50%;
+}
+.knot i {
+  display: block;
+  width: 0.94rem;
+  height: 0.94rem;
+  background: #686382;
+  box-shadow: 0 0 0 0.22rem #22182e;
+  border-radius: 50%;
+}
+.link-map .knot.reached i {
+  background: var(--accent);
+}
+.link-map .knot:is([aria-pressed='true'], :hover) i {
+  background: #fff3e2;
+  box-shadow:
+    0 0 0 0.35rem #a979d5,
+    0 0 1.3rem #fff;
+}
+#connectome .hops .scope {
+  height: 6rem;
+  margin-top: 0.64rem;
+}
+#connectome .pin {
+  border-radius: 2rem;
+  border: 1px solid #ebd1ff57;
+  background: #170c2abf;
+}
+#connectome .pin i {
+  background: #ffd9ad;
+}
+#connectome .view-tools {
+  border-radius: 2rem;
+}
+#connectome nav {
+  background: #171223de;
+  border-radius: 1.7rem;
+  box-shadow: none;
+}
+#connectome nav .key[aria-pressed='true'] {
+  color: #ffd2ab;
+  border-radius: 1.5rem;
+}
+#connectome[data-compact='false'] .desk {
+  inset-block: 6.55rem 2.16rem;
+}
+#connectome[data-compact='false'] .right {
+  justify-content: space-between;
+  gap: 0.58rem;
+  background: linear-gradient(120deg, #2c1b448a, #161026c2);
+  border: 1px solid #e7ccfc35;
+  backdrop-filter: blur(17px);
+  border-radius: 1.7rem;
+  padding: 1.22rem 1.62rem;
+}
+#connectome[data-compact='false'] .left {
+  width: 17.2rem;
+  margin-top: 1.74rem;
+  align-self: start;
+  pointer-events: none;
+}
+#connectome[data-compact='false'] .reach {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 17.6rem;
+  padding: 1.18rem 1.06rem;
+  border-radius: 1.29rem;
+  pointer-events: auto;
+  background: #221735a8;
+  border: 1px solid #bb94ea47;
+  backdrop-filter: blur(14px);
+}
+#connectome[data-compact='false'] .brain {
+  text-shadow: 0 0 1rem #0a0519;
+}
+#connectome[data-compact='false'] .transport {
+  left: 46%;
+  bottom: 2.31rem;
+}
+#connectome[data-compact='false'] nav {
+  background: none;
+  padding: 0;
+  border: 0;
+  gap: 1rem;
+  backdrop-filter: none;
+}
+#connectome[data-compact='false'] nav .key {
+  flex-direction: column;
+  gap: 0.48rem;
+  min-width: 3.63rem;
+  padding: 0;
+  height: 5.44rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--dim);
+}
+#connectome[data-compact='false'] nav i {
+  opacity: 0.3;
+}
+#connectome[data-compact='false'] nav .key .symbol {
+  width: 3.55rem;
+  height: 3.55rem;
+  padding: 1.04rem;
+  border-radius: 50%;
+  background: #201629dc;
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+#connectome[data-compact='false'] nav .key:is(:hover, [aria-pressed='true']) .symbol {
+  color: #291733;
+  background: #fbd5aa;
+  box-shadow:
+    0 0 0 0.24rem #ebbb9919,
+    0 0 1.66rem #ffe8a424;
+}
+#connectome[data-compact='false'] nav .key[aria-pressed='true'] {
+  color: #ffe5bc;
+}
+#connectome[data-compact='true'] .heading {
+  display: none;
+}
+#connectome[data-compact='true'] header {
+  height: 4rem;
+}
+.brain-tools {
+  position: absolute;
+  bottom: 7.1rem;
+  left: 50%;
+  translate: -50%;
+  padding: 0.3rem 0.93rem 0.3rem 1.2rem;
+  align-items: center;
+  gap: 0.6rem;
+  background: #211329df;
+  border-radius: 3rem;
+  white-space: nowrap;
+  border: 1px solid var(--hair);
+  font-size: 1rem;
+}
+.brain-tools .key span {
+  display: none;
+}
+.brain-tools .mono {
+  color: var(--accent);
+}
+@container compact-stage (max-height:600px) {
+  #connectome .brain-tools.compact-only {
+    display: none;
+  }
+}

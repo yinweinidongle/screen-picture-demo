@@ -27,6 +27,9 @@
     "capture:voyage": "node scripts/capture-voyage.mjs",
     "capture:prism": "node scripts/capture-voyage.mjs --prism",
     "export:prism": "node scripts/tasks.mjs export-prism",
+    "record:frontier": "node scripts/record-frontier.mjs",
+    "capture:frontier": "node scripts/capture-voyage.mjs --frontier",
+    "export:frontier": "node scripts/tasks.mjs export-frontier",
     "format": "prettier --write src config scripts tests docs *.md .github package.json playwright.config.mjs .prettierrc.json && node scripts/tasks.mjs format-python",
     "format:check": "prettier --check src config scripts tests docs *.md .github package.json playwright.config.mjs .prettierrc.json && node scripts/tasks.mjs format-python --check",
     "new:screen": "node scripts/new-screen.mjs"

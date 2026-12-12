@@ -184,12 +184,19 @@ a:focus-visible {
   color: #cce6e5;
   border-color: #719ca32e;
 }
+[data-filtering] .screen-grid {
+  visibility: hidden;
+}
 .screen-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 30px;
 }
 .screen-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   border: 1px solid #839db124;
   border-radius: 13px;
   overflow: hidden;
@@ -233,6 +240,10 @@ a:focus-visible {
 }
 .screen-card:hover .preview-wrap img {
   transform: scale(1.025);
+}
+.preview-top,
+.preview-enter {
+  grid-area: 1 / 1 / 2 / 2;
 }
 .preview-top {
   position: absolute;
@@ -323,14 +334,17 @@ a:focus-visible {
   fill: none;
 }
 .card-body {
+  grid-row: 2;
   padding: 23px 25px 22px;
 }
 .card-heading {
   display: flex;
+  gap: 10px;
   align-items: center;
   justify-content: space-between;
 }
 .card-heading h3 {
+  text-wrap: balance;
   font-size: 21px;
   font-weight: 500;
   margin: 0;
@@ -340,6 +354,7 @@ a:focus-visible {
   color: #b0dfdf;
 }
 .card-open {
+  flex: none;
   border: 1px solid #72869933;
   color: #a4b6c7;
   border-radius: 50%;
@@ -433,6 +448,65 @@ a:focus-visible {
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+/* Move gallery actions into the existing tag row while the embedded
+   controls are active. No extra height and no targets above the iframe. */
+.screen-card.live .card-meta > * {
+  visibility: hidden;
+}
+.screen-card.live .preview-top,
+.screen-card.live .preview-enter {
+  grid-area: 2 / 1 / 3 / 2;
+  top: auto;
+  bottom: 17px;
+  height: 32px;
+}
+.screen-card.live .preview-top {
+  left: clamp(20px, 2vw, 28px);
+  right: calc(clamp(20px, 2vw, 28px) + 114px);
+  gap: 12px;
+}
+.screen-card.live .preview-index {
+  padding: 0;
+  background: transparent;
+  color: #84a1b3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.screen-card.live .live-toggle {
+  height: 100%;
+  flex-shrink: 0;
+  font-size: 11px;
+  letter-spacing: 0;
+  border-radius: 5px;
+  box-shadow: none;
+}
+.screen-card.live .preview-enter {
+  opacity: 1;
+  right: clamp(20px, 2vw, 28px);
+  transform: none;
+  width: 102px;
+  justify-content: center;
+  gap: 9px;
+  padding: 0;
+  font-size: 11px;
+  transition: background-color 0.2s;
+}
+.screen-card.live .preview-enter:hover {
+  background-color: #a0edda;
+}
+@media (max-width: 760px) {
+  .screen-card.live .preview-top {
+    right: calc(50% + 5px);
+  }
+  .screen-card.live .live-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+  .screen-card.live .preview-enter {
+    width: calc(50% - 25px);
   }
 }
 .gallery-note {
@@ -570,7 +644,8 @@ footer > a:last-child:hover {
     padding: 21px;
   }
   .card-heading h3 {
-    font-size: 20px;
+    font-size: clamp(16px, 5.1vw, 20px);
+    letter-spacing: 0.3px;
   }
   .card-body p {
     margin-bottom: 23px;
@@ -654,7 +729,10 @@ footer > a:last-child:hover {
 .filters button[data-filter='voyage']:not([aria-pressed='true']) {
   color: #8cdbce;
 }
-@media (min-width: 761px) and (max-width: 1070px) {
+.filters button[data-filter='frontier']:not([aria-pressed='true']) {
+  color: #f5c08e;
+}
+@media (min-width: 761px) and (max-width: 1130px) {
   .filters button {
     padding-inline: 9px;
   }
@@ -667,11 +745,20 @@ footer > a:last-child:hover {
     gap: 9px;
   }
 }
-@media (max-width: 496px) {
+@media (max-width: 537px) {
   .filters {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2px;
+  }
+  .filters:has(button:nth-child(7)) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .filters:has(button:nth-child(7)) button {
+    grid-column: span 3;
+  }
+  .filters:has(button:nth-child(7)) button:nth-child(n + 5) {
+    grid-column: span 4;
   }
   .filters:not(:has(button:nth-child(5))) {
     grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));

@@ -1,0 +1,7 @@
+VIZ / LAB — Frontier collection
+
+The twelve scenes, procedural geometry, textures, GLSL shader source, diagrams, icon paths and synthetic examples were written for this collection. Original work by VIZ / LAB contributors is distributed under the project's MIT license. The gallery covers, offline view sheets and documentation previews are captures of these scenes. The embedded Three.js code and Chakra Petch Medium font retain their separate MIT and SIL Open Font License notices.
+
+The collection contains no downloaded observatory imagery, brain scans, remote tiles, commercial city models, real traffic records or external inference services. The ice array is a stylized layout with synthetic event times. The graphene sheets and optical pulses are illustrations. The exoplanet spectrum is generated from a small set of illustrative functions. The fly diagram uses a fictional teaching graph. The energy and process panels use illustrative balances, transport effects and operating scenarios, with no live data or connection to real equipment. The heat sink ranking uses local weighted scores. The three interchange districts form a fictional city.
+
+Scientific background and simplifications are recorded in docs/screens/frontier.md. References describe the subjects. No figures, data extracts or text from those publications are distributed in the scenes.

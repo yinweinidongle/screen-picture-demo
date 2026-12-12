@@ -1,0 +1,299 @@
+/* SPDX-License-Identifier: MIT */
+#attosecond {
+  --edge: 1.9rem;
+  --ink: #e8ebf7;
+  --accent: #ff7449;
+  --gold: #70bcff;
+  --dim: #a2aecc;
+  --panel: 15 19 35;
+  --tool-x: 1.9rem;
+  --tool-y: 17.22rem;
+}
+#attosecond .veil {
+  background: linear-gradient(#080812b0, transparent 22%, transparent 59%, #070812c4);
+}
+#attosecond header {
+  border: none;
+  background: none;
+  backdrop-filter: none;
+}
+#attosecond .identity {
+  border-bottom: 1px solid #ff7449a6;
+  padding-right: 2.4rem;
+  height: 100%;
+  gap: 1.12rem;
+}
+#attosecond .emblem {
+  width: 3.69rem;
+  background: #ff774b;
+  color: #130f17;
+  border-radius: 0;
+  padding: 0.4rem;
+}
+#attosecond .identity div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+#attosecond .identity h1 {
+  font-size: 1.37rem;
+  letter-spacing: 0.05em;
+  font-weight: 680;
+}
+#attosecond .identity div span {
+  letter-spacing: 0.12em;
+  font: 0.84rem var(--mono);
+  color: #dcd7eb;
+}
+#attosecond .heading {
+  display: flex;
+  margin-right: auto;
+  gap: 1.41rem;
+  align-items: center;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+}
+#attosecond .heading i {
+  background: repeating-linear-gradient(-59deg, #9d9ccb44 0 1px, transparent 1px 4px);
+  width: 4rem;
+  height: 1rem;
+}
+#attosecond .heading b {
+  color: #98a5cd;
+  font: 0.9rem var(--mono);
+}
+#attosecond .tools .key {
+  border-radius: 2px;
+  border: 1px solid #829ad341;
+}
+#attosecond .stamp time {
+  font: 0.9rem var(--mono);
+}
+.laser-stamp {
+  position: absolute;
+  top: 7.28rem;
+  left: 1.9rem;
+  display: grid;
+  gap: 0.53rem;
+  font: 1.14rem var(--mono);
+}
+.laser-stamp b {
+  font:
+    560 1.7rem/1.35 system-ui,
+    sans-serif;
+  letter-spacing: 0.054em;
+}
+.laser-stamp span {
+  font-size: 0.83rem;
+  color: var(--dim);
+}
+.laser-stamp div {
+  color: var(--accent);
+}
+.laser-stamp small {
+  color: #a399b7;
+}
+#attosecond .desk section {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(#191d30e0, #101421c4);
+  border: 1px solid #9aa9ec47;
+  box-shadow: inset 0 0.18rem 0.53rem #afb5ff06;
+  padding: 1.14rem 1.2rem;
+  gap: 0.48rem;
+  backdrop-filter: blur(16px);
+}
+.rack-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.91rem;
+  font-weight: 600;
+}
+.rack-title:before {
+  content: '';
+  width: 0.62rem;
+  height: 0.62rem;
+  background: currentColor;
+  color: var(--gold);
+}
+:is(.optical, .delay) .rack-title:before {
+  color: var(--accent);
+}
+.rack-title > span {
+  color: var(--dim);
+  font: 0.7rem var(--mono);
+}
+.fmap .rack-title span {
+  margin-left: auto;
+}
+.rack-title .mono {
+  color: var(--gold);
+  font-size: 1.06rem;
+}
+.rack-title .key {
+  margin-left: auto;
+  background: var(--fog);
+  border-radius: 1px;
+  font-size: 0.79rem;
+  height: 1.86rem;
+}
+.rack-title .legends {
+  margin-left: auto;
+  gap: 0.82rem;
+}
+.read-time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.read-time .reading {
+  font: 3rem/1 var(--number);
+  color: var(--accent);
+  text-shadow: 0 0 1.64rem #ff703364;
+}
+.read-time .key {
+  width: 2.13rem;
+  min-width: 2.13rem;
+  height: 2.13rem;
+  box-shadow: inset 0 0 0 1px var(--hair);
+  border-radius: 50%;
+}
+.read-time .key span {
+  display: none;
+}
+#attosecond #map,
+#attosecond #waveform {
+  height: 6.5rem;
+}
+#attosecond .laser {
+  --accent: #7fc5ff;
+  --line: #4277cf36;
+}
+#attosecond .laser .key {
+  font-size: 0.8rem;
+  padding-inline: 0.2rem;
+  height: 2.24rem;
+  border-radius: 0;
+}
+#attosecond nav {
+  border-radius: 2px;
+  background: #111420e0;
+}
+#attosecond nav .key[aria-pressed='true'] {
+  border-radius: 1px;
+  background: #ff754e;
+  color: #141014;
+  box-shadow: none;
+}
+#attosecond[data-compact='false'] .transport {
+  left: auto;
+  right: 1.9rem;
+  top: 8.51rem;
+  bottom: auto;
+  transform: none;
+}
+#attosecond[data-compact='false'] nav {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.18rem;
+  padding: 0.4rem;
+  border: 1px solid #bfb4df42;
+}
+#attosecond[data-compact='false'] nav .key {
+  justify-content: start;
+  padding-inline: 0.7rem;
+  min-width: 0;
+  font: 0.85rem var(--mono);
+  gap: 0.7rem;
+  height: 3.11rem;
+}
+#attosecond[data-compact='false'] nav .key small {
+  order: -1;
+  font: 0.69rem var(--mono);
+  opacity: 0.76;
+}
+#attosecond[data-compact='false'] nav .tour {
+  color: var(--gold);
+}
+#attosecond[data-compact='false'] nav i {
+  width: auto;
+  height: 1px;
+  margin: 0.35rem;
+}
+#attosecond .view-tools {
+  flex-direction: row;
+  border-radius: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+#attosecond .view-tools .key {
+  border: 1px solid #9bb2dd3e;
+  border-radius: 0;
+  background: #141629bb;
+  min-width: 2.46rem;
+}
+#attosecond[data-compact='false'] .desk {
+  display: grid;
+  grid-template-columns: 1.09fr 1fr;
+  gap: 0.51rem;
+  inset: auto var(--edge) 1.61rem;
+  height: 13.2rem;
+}
+#attosecond[data-compact='false'] .desk aside {
+  display: grid;
+  gap: 0.51rem;
+  width: auto;
+  grid-template-columns: 1.26fr 1fr;
+}
+#attosecond[data-compact='false'] .desk .right {
+  grid-template-columns: 1.37fr 1fr;
+}
+#attosecond[data-compact='true'] .heading {
+  display: none;
+}
+#attosecond[data-compact='true'] .identity div {
+  display: block;
+}
+#attosecond[data-compact='true'] .identity h1 {
+  font-size: 1.09rem;
+}
+#attosecond[data-compact='true'] .identity div span {
+  font-size: 0.62rem;
+}
+#attosecond[data-compact='true'] .identity {
+  padding: 0;
+  gap: 0.72rem;
+}
+#attosecond[data-compact='true'] .identity .emblem {
+  width: 2.48rem;
+  height: 2.48rem;
+}
+.laser-mobile {
+  position: absolute;
+  align-items: center;
+  justify-content: space-between;
+  bottom: 6.57rem;
+  left: 50%;
+  translate: -50% 0;
+  width: min(93vw, 29rem);
+  background: #141526dc;
+  border: 1px solid #9dbbff37;
+  flex-wrap: wrap;
+  padding: 0.8rem 1rem;
+}
+.laser-mobile .reading {
+  color: var(--accent);
+  font-size: 1.66rem;
+}
+.laser-mobile .key {
+  background: #91c8ff20;
+}
+@container compact-stage (max-height:580px) {
+  #attosecond .laser-mobile.compact-only {
+    display: none;
+  }
+}

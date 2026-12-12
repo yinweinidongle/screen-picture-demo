@@ -57,3 +57,7 @@ Storm Atlas and Orbital Lab adapt the Earth Day Map, Earth Night Map and Earth C
 ## Prism collection
 
 Scenes 31 through 42 use procedural models, shaders, simulations, icon paths and UI code distributed under MIT. [Three.js](docs/licensing/three-webgpu-MIT.txt) uses MIT and [Chakra Petch Medium](docs/licensing/chakra-petch-OFL.txt) uses the SIL Open Font License. Caldera and Canopy reuse the CC0 Rock Face 03 photograph from Poly Haven. The five generated decorative resources have [separate generation notes and prompts](docs/licensing/prism-prompts.txt). They are excluded from the code license. The [scene notes](docs/licensing/prism-assets.txt) describe the data, model assumptions, photography and locally synthesized audio. Browser captures and recordings retain the terms of their underlying materials.
+
+## Frontier collection
+
+Scenes 43 through 54 use original, procedurally generated geometry, shaders, textures, icon paths and synthetic examples. The project MIT license covers this work. The bundled [Three.js](docs/licensing/three-webgpu-MIT.txt) code and [Chakra Petch Medium](docs/licensing/chakra-petch-OFL.txt) font retain their respective MIT and SIL Open Font License notices. The [asset notes](docs/licensing/frontier-assets.txt) also cover the browser captures, fallback strips and recorded demonstrations. The [subject references](docs/screens/frontier.en.md#reading-the-displays) provide context. No figures or datasets were copied from them.

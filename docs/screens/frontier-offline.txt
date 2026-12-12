@@ -1,0 +1,25 @@
+科学前沿  /  VIZ LAB
+
+解压到同一目录，打开 home.html，点击卡片的「实时预览」或「进入大屏」。
+每个 HTML 都能单独打开。点大屏左上角的标志返回本展厅，保留文件的相对位置即可。
+
+在「星痕」里拖动红外谱线，在「逐日」里把镜场切到入夜，或在「智研」里拖动散热权重，对比候选模型。
+「云阶」可以选择三座枢纽，点击「低空」跟随飞行舱。
+
+拖动旋转，滚轮或双指缩放，双击复位。数字键 1 至 5 选机位，空格暂停或播放，H 切换沉浸模式。
+手机上用上方两个按钮打开图表。开启系统「减少动态效果」时，初始状态为暂停。
+WebGL 2 不可用时显示五个静态机位，部分图表仍可交互，模型和动画无法实时更新。
+数据和物理过程均为本地演示。「智研」用本地规则评分，未接入外部智能体服务。
+
+Frontier  /  VIZ LAB
+
+Extract the folder and open home.html. Keep the HTML files together to use the gallery.
+Each scene also works on its own. The upper-left emblem returns to the gallery.
+
+Drag to orbit, use the wheel or pinch to zoom, and double-click to reset. Keys 1–5 select
+a view. Space pauses or resumes playback and H toggles the interface. On small screens,
+open the instrument drawers below the header. Reduced motion starts the simulation paused.
+Without WebGL 2, five stills replace the real-time camera. Charts can still respond to input.
+
+All data is illustrative. The design evaluator is a local weighted score with no AI backend.
+See credits/ and LICENSE for the code and font notices.

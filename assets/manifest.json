@@ -1310,6 +1310,198 @@
       "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
       "status": "composite",
       "sha256": "afd87a404cbb5956aad3b0a960a5ac75d22d36d313fec3bab22290d9db1f8e20"
+    },
+    {
+      "path": "assets/previews/ice-array.webp",
+      "source": "Gallery preview of the NEUTRINO OBSERVATORY WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "6e70ee1238b1240dc12a8acd4fc049a230f567389c31e91b25d72259ccc83826"
+    },
+    {
+      "path": "assets/art/ice-array-views.webp",
+      "source": "Landscape and portrait browser captures of the five ice-array views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "6ec9c70dacf05391cea8b8186d89917a46c7f37c7d272ce11fc5e8611602d0ef"
+    },
+    {
+      "path": "assets/previews/moire.webp",
+      "source": "Gallery preview of the TWISTED GRAPHENE WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "44b3b8cec9d3ae255a7be17efd8612b63e52b3cfce4d1da5f571270532892695"
+    },
+    {
+      "path": "assets/art/moire-views.webp",
+      "source": "Landscape and portrait browser captures of the five moire views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "8a4e732944ba08ebaafe5cfa0c735344a52c81e7161e748d3921f835f50424f1"
+    },
+    {
+      "path": "assets/previews/transit.webp",
+      "source": "Gallery preview of the TRANSIT SPECTROSCOPY WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "af4a65afd94b9efa59417b02aa4888ce84f2b6acd5e2ed503c532d161498af2a"
+    },
+    {
+      "path": "assets/art/transit-views.webp",
+      "source": "Landscape and portrait browser captures of the five transit views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "5b2dc3042a19c173aaecb52aca96c9fb1676c5e119e40af4a50921c7df645d25"
+    },
+    {
+      "path": "assets/previews/connectome.webp",
+      "source": "Gallery preview of the BRAIN CONNECTOME WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "4d45edcbc176d300eee6499bf90894261492ff516c5b7ffec790ab677098437a"
+    },
+    {
+      "path": "assets/art/connectome-views.webp",
+      "source": "Landscape and portrait browser captures of the five connectome views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "bb952a6cb5186ed8d94bd435a1efd75d98effec3ccd97a5b565ba3942419b87b"
+    },
+    {
+      "path": "assets/previews/attosecond.webp",
+      "source": "Gallery preview of the ATTOSECOND LAB WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "8eb79a03a1b1df6cbdcfcebc16cf9d8c98ad225e930b4bdb29c7c7c975390384"
+    },
+    {
+      "path": "assets/art/attosecond-views.webp",
+      "source": "Landscape and portrait browser captures of the five attosecond views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "d48a923e324a595631b8abdbe0be874aa1679a275b04f70b8776a5997e18fbd8"
+    },
+    {
+      "path": "assets/previews/heliostat.webp",
+      "source": "Gallery preview of the SOLAR THERMAL WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "cb08580cd93cafd6d8a7903e46488975d2dab157f3f76888687550291d80b8a9"
+    },
+    {
+      "path": "assets/art/heliostat-views.webp",
+      "source": "Landscape and portrait browser captures of the five heliostat views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "71ce3f82496cadf3570edf28b3d4e53d57b2c779e9ecdcd6c28d7a0405247802"
+    },
+    {
+      "path": "assets/previews/electrolyzer.webp",
+      "source": "Gallery preview of the PEM ELECTROLYSIS WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "a47a2c12744df00c521ff3f1bb084c79a331260306a7d7affff7a88967284598"
+    },
+    {
+      "path": "assets/art/electrolyzer-views.webp",
+      "source": "Landscape and portrait browser captures of the five electrolyzer views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "3165e853a75d5831fe164d144be9f40a4fa9fc2abd78c32aad42d4c9266f8f48"
+    },
+    {
+      "path": "assets/previews/carbon-vault.webp",
+      "source": "Gallery preview of the GEOLOGIC STORAGE WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "44f09424a6fdee715f4bc46e324d60f9c7a414c46ed3ec39645a405f0f966724"
+    },
+    {
+      "path": "assets/art/carbon-vault-views.webp",
+      "source": "Landscape and portrait browser captures of the five carbon-vault views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "33b1dc0679c8cbdccf366bd33111292af15086ef29bc4c264923b0d1baffb9ec"
+    },
+    {
+      "path": "assets/previews/refinery.webp",
+      "source": "Gallery preview of the CRUDE DISTILLATION WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "96762cf403d681fadbb190582fa309bd52f90adc7e7308edc850b4f1881fc39f"
+    },
+    {
+      "path": "assets/art/refinery-views.webp",
+      "source": "Landscape and portrait browser captures of the five refinery views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "194f6addb823f8c6798e89cc85bb09b9b5966bd998876350243162a5215522a7"
+    },
+    {
+      "path": "assets/previews/ion-cell.webp",
+      "source": "Gallery preview of the LITHIUM CELL WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "2f3a85f2b5f2a833444417f2cebdf95331f4f46040742df9f6d14776786ed8a3"
+    },
+    {
+      "path": "assets/art/ion-cell-views.webp",
+      "source": "Landscape and portrait browser captures of the five ion-cell views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "2faa7ae54da2effa0fb291cf56b5ad1870d2b31ed6c79a0fea1c954df04df64e"
+    },
+    {
+      "path": "assets/previews/research-engine.webp",
+      "source": "Gallery preview of the DESIGN INTELLIGENCE WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "46d5e760489571dbeb02340b8b778555ce8de9770f7bb2c345ddf41671054bf7"
+    },
+    {
+      "path": "assets/art/research-engine-views.webp",
+      "source": "Landscape and portrait browser captures of the five research-engine views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "2e04d8939784f2e205372eee558127263531cd70398d484f668f074d5bce8bb7"
+    },
+    {
+      "path": "assets/previews/sky-city.webp",
+      "source": "Gallery preview of the VERTICAL METROPOLIS WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "f6aa3fb50c66f4886449e294b164ad5e8b5603a481805d1b9bf45bdad623ccb3"
+    },
+    {
+      "path": "assets/art/sky-city-views.webp",
+      "source": "Landscape and portrait browser captures of the five sky-city views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
+      "status": "composite",
+      "sha256": "420e1027facfab61b04ae77a5044b4cd71e0afd94fb67fc1487abbc550e6eb6a"
     }
   ]
 }

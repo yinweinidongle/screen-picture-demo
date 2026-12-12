@@ -6,12 +6,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from buildlib import Builder, ROOT, is_prism, is_voyage, load_registry
+from buildlib import Builder, ROOT, SERIES, collection, load_registry
 
 
 def export(output, standalone=None, *, series="voyage"):
-    matches = {"voyage": is_voyage, "prism": is_prism}[series]
-    entries = [e for e in load_registry() if matches(e)]
+    entries = [e for e in load_registry() if collection(e) == series]
     if not entries:
         raise ValueError(f"No {series} screens were registered")
     output = Path(output)
@@ -34,7 +33,7 @@ def export(output, standalone=None, *, series="voyage"):
         ]
         if series == "prism":
             credits += ["prism-prompts.txt", "hydro-works-assets.txt"]
-        else:
+        elif series == "voyage":
             credits.append("falcon-flight-assets.txt")
         for name in credits:
             files["credits/" + name] = ROOT / "docs/licensing" / name
@@ -52,6 +51,6 @@ def export(output, standalone=None, *, series="voyage"):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--series", choices=["voyage", "prism"], default="voyage")
+    parser.add_argument("--series", choices=tuple(SERIES), default="voyage")
     series = parser.parse_args().series
     export(ROOT / f"dist/{series}-offline.zip", series=series)

@@ -59,3 +59,22 @@ The [scene notes](licensing/prism-assets.txt) cover the original models, local W
 Run `npm run capture:prism` after a build to capture all twelve covers and landscape/portrait pairs from the standalone pages. The optional ID works like `npm run capture:prism -- floe`. The capture hides overlays while retaining each camera's projection. Selvedge uses its atlas in its thumbnail navigation, so build and recapture `selvedge` once more after an atlas change. Rebuild before `npm run capture:prism -- --gallery` to refresh [the contact sheet](media/prism/overview.webp) and both Home screenshots.
 
 The GIFs in `docs/media/prism/` are edited recordings of these local pages. The demo covers, fallback strips and clips inherit the terms of the materials in the scene. The controls, SVG trails, diagrams and readings are generated at runtime.
+
+## Frontier
+
+The [Frontier guide](screens/frontier.en.md) covers scenes 43 through 54. [Source notes](licensing/frontier-assets.txt) describe the procedural geometry, textures, code and synthetic readings. All capture commands use the installed Chromium and self-contained local pages. They require a working WebGL 2 renderer. Run the following commands in order so the gallery, previews and manifest contain the same revision.
+
+```sh
+npm run build
+npm run capture:frontier
+npm run build -- --target heliostat
+npm run capture:frontier -- heliostat
+npm run build
+npm run capture:frontier -- --gallery
+npm run record:frontier -- heliostat
+npm run build
+```
+
+The second Sun Tower capture places the updated five-view strip in its camera buttons. The gallery command generates a [desktop contact sheet](media/frontier/overview.webp), [portrait sheet](media/frontier/portrait.webp), [landscape sheet](media/frontier/landscape.webp) and both Home screenshots. It checks the embedded covers against the source images before writing a sheet. For Home pages taller than 16,384 CSS pixels it captures successive viewports, then joins the rows in a software canvas. The media tests check that the page header never repeats at a texture boundary.
+
+To update one recording, replace `heliostat` with another screen ID. Omit the ID to process the collection sequentially. The [recorder](../scripts/record-frontier.mjs) advances the page clock, activates real UI controls and records the 1280 × 720 viewport. It uses selected cuts and time scaling. It encodes an infinite 736 × 414 WebP loop at 12 frames per second, decodes every frame to check the file and updates the [capture inventory](media/capture-manifest.json). Review the motion visually as well. The gallery loads stills on demand and never downloads these documentation clips at startup.
