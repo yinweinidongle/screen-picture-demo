@@ -74,6 +74,12 @@ def load_registry(path=None):
     return entries
 
 
+def is_voyage(entry):
+    """The same template opt-in drives shared assets, the Home filter and export."""
+    template = ROOT / "src/screens" / entry["id"] / "template.html"
+    return "/*__VOYAGE_CSS__*/" in template.read_text()
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -300,6 +306,22 @@ class Builder:
                 f"assets/art/astra/{entry['id']}-header.png", 94
             )
         extra_notices = []
+        if "/*__VOYAGE_CSS__*/" in content:
+            folder = ROOT / "src/shared/voyage"
+            replacements["/*__VOYAGE_CSS__*/"] = (folder / "deck.css").read_text()
+            font = safe_path("assets/fonts/chakra-petch-medium.ttf")
+            replacements["/*__VOYAGE_FONT__*/"] = self.resource(
+                font.read_bytes(), font.stem, "ttf", "font/ttf"
+            )
+            replacements["/*__VOYAGE_STILLS__*/"] = self.image(
+                f"assets/art/{entry['id']}-views.webp"
+            )
+            extra_notices.extend(
+                [
+                    "docs/licensing/chakra-petch-OFL.txt",
+                    "docs/licensing/voyage-assets.txt",
+                ]
+            )
         if "/*__FALCON_FONT__*/" in content:
             font = safe_path("assets/fonts/chakra-petch-medium.ttf")
             replacements["/*__FALCON_FONT__*/"] = self.resource(
@@ -554,16 +576,23 @@ class Builder:
                 lambda m: text + (";" if m.group(1) else ""),
                 content,
             ).replace(marker, text)
+        if self.mode == "standalone":
+            ready = (ROOT / "src/shared/offline-preview.js").read_text()
+            content = content.replace("</head>", f"<script>{ready}</script></head>", 1)
         self.finish(entry["id"] + ".html", content, extra_notices)
 
     def home(self, entries):
         content = (ROOT / "src/home/template.html").read_text()
         card = (ROOT / "src/home/card.html").read_text()
         cards = []
+        voyage_count = 0
         for i, entry in enumerate(entries, 1):
+            voyage = is_voyage(entry)
+            voyage_count += int(voyage)
             values = {
                 **entry,
                 "index": str(i).zfill(2),
+                "series": "voyage" if voyage else "",
                 "entry": entry["id"] + ".html",
                 "image": self.image(entry["preview"]),
             }
@@ -585,6 +614,10 @@ class Builder:
             for key in CATEGORIES
             if any(e["category"] == key for e in entries)
         )
+        if 0 < voyage_count < len(entries):
+            filters += (
+                '<button data-filter="voyage" aria-pressed="false">全景巡航</button>'
+            )
         content = (
             content.replace("<!--__SCREEN_CARDS__-->", "\n".join(cards))
             .replace("<!--__FILTERS__-->", filters)
@@ -612,5 +645,12 @@ class Builder:
                 "lumina",
             }
         ]
+        if voyage_count:
+            notices.extend(
+                [
+                    "docs/licensing/chakra-petch-OFL.txt",
+                    "docs/licensing/voyage-assets.txt",
+                ]
+            )
         self.finish("home.html", content, notices)
         shutil.copyfile(self.out / "home.html", self.out / "index.html")

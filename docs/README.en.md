@@ -2,9 +2,32 @@
 
 [Live gallery](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [中文](../README.md) · [Contributing](../CONTRIBUTING.md)
 
-Eighteen interactive scenes cover wind energy, a factory, population, inspection, agriculture, an automated workshop, a smart campus, a global relay network, a supercar wind tunnel, municipal operations, greenhouse vegetables, chili pepper cultivation, a night train arrival, an automotive assembly hall, a reservoir dam, a solar inspection flight, a rocket launch and recovery, and a smart building complex. The gallery shows actual page captures and runs one live preview at a time.
+Explore 30 interactive dashboards built with Three.js, shaders and D3. Follow a container from ship to yard, cross a hurricane eyewall or watch an automated wafer transfer. Home uses actual browser captures and runs one live scene at a time. All readings are simulated.
 
-![Gallery of 18 dashboards with Lumina Park and Falcon Flight in the final row](media/home-preview.png)
+## Voyage · Twelve interactive scenes
+
+[Open the collection](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage) · [Controls, data and source files](screens/voyage.en.md) · [Full gallery capture](media/home-preview.png) · [Mobile capture](media/home-mobile-preview.png)
+
+[![Voyage gallery with all twelve WebGL scenes](media/voyage/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage)
+
+Each dashboard offers five cameras. Drag to orbit or select 巡航 for a tour. The GIFs show short, edited browser recordings.
+
+| Scene                                                                                      | What to try                                                                                 | Preview                                                                                 |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| [19 · Tideport](https://yinweinidongle.github.io/screen-picture-demo/tideport.html)        | Watch a container change hands between a quay crane, a driverless carrier and a yard crane. | [GIF](media/voyage/tideport-demo.gif) · [Still](../assets/previews/tideport.webp)       |
+| [20 · Flux Compute](https://yinweinidongle.github.io/screen-picture-demo/flux-core.html)   | Open a server tray, separate its chip layers and tune liquid cooling.                       | [GIF](media/voyage/flux-core-demo.gif) · [Still](../assets/previews/flux-core.webp)     |
+| [21 · Bathyscaphe](https://yinweinidongle.github.io/screen-picture-demo/blue-abyss.html)   | Descend to a vent field, adjust the lights and record a sonar sample.                       | [GIF](media/voyage/blue-abyss-demo.gif) · [Still](../assets/previews/blue-abyss.webp)   |
+| [22 · Skyport](https://yinweinidongle.github.io/screen-picture-demo/skyport.html)          | Compare two flights, switch to a wing camera and select a gate after dark.                  | [GIF](media/voyage/skyport-demo.gif) · [Still](../assets/previews/skyport.webp)         |
+| [23 · Strata Mine](https://yinweinidongle.github.io/screen-picture-demo/strata.html)       | Cut through the mountain, follow an ore train and inspect a stress sample.                  | [GIF](media/voyage/strata-demo.gif) · [Still](../assets/previews/strata.webp)           |
+| [24 · Storm Atlas](https://yinweinidongle.github.io/screen-picture-demo/cyclone.html)      | Move from globe to eyewall and sample a 72-hour weather sequence.                           | [GIF](media/voyage/cyclone-demo.gif) · [Still](../assets/previews/cyclone.webp)         |
+| [25 · Wafer Fab](https://yinweinidongle.github.io/screen-picture-demo/wafer-fab.html)      | Follow a robot transfer and inspect individual dies on a wafer.                             | [GIF](media/voyage/wafer-fab-demo.gif) · [Still](../assets/previews/wafer-fab.webp)     |
+| [26 · Orbital Lab](https://yinweinidongle.github.io/screen-picture-demo/orbital-lab.html)  | Adjust the solar arrays, replay docking and explore the laboratory.                         | [GIF](media/voyage/orbital-lab-demo.gif) · [Still](../assets/previews/orbital-lab.webp) |
+| [27 · Subterra](https://yinweinidongle.github.io/screen-picture-demo/subterra.html)        | Lift a city block to inspect buried pipes and rainwater storage.                            | [GIF](media/voyage/subterra-demo.gif) · [Still](../assets/previews/subterra.webp)       |
+| [28 · Offshore Wind](https://yinweinidongle.github.io/screen-picture-demo/wind-shelf.html) | Turn the wind, inspect wakes and trace submarine cables.                                    | [GIF](media/voyage/wind-shelf-demo.gif) · [Still](../assets/previews/wind-shelf.webp)   |
+| [29 · Cargo Grid](https://yinweinidongle.github.io/screen-picture-demo/cargo-grid.html)    | Track a single order from its shelf through scanning and sorting.                           | [GIF](media/voyage/cargo-grid-demo.gif) · [Still](../assets/previews/cargo-grid.webp)   |
+| [30 · Ring Arena](https://yinweinidongle.github.io/screen-picture-demo/stadium.html)       | Move the roof, cue lighting and replay the crowd leaving the stadium.                       | [GIF](media/voyage/stadium-demo.gif) · [Still](../assets/previews/stadium.webp)         |
+
+## More dashboards
 
 [Explore Lumina Park](https://yinweinidongle.github.io/screen-picture-demo/lumina.html) at dusk. Select one of three buildings to inspect a cutaway floor, choose a room and switch its lights. Four virtual cameras overlook the gate, fountain, car park and skybridge. The landscape and traffic views use the same scene. All readings and controls are simulated locally. [Controls and implementation notes in Chinese](screens/lumina.md)
 
@@ -62,4 +85,4 @@ Open `http://127.0.0.1:5173/home.html`. Source changes rebuild automatically; re
 
 Sources are in `src/screens/<id>/`; gallery metadata lives in `config/screens.json`. Run `npm run new:screen -- solar` for a registered starter. See [architecture](architecture.md), [the contribution guide](../CONTRIBUTING.md), and [the roadmap](../ROADMAP.md). Small improvements to charts, shaders, models, accessibility, tests and documentation are welcome.
 
-Original code, procedural geometry and the factory grid use the MIT license. Maps and terrain come from public-domain Natural Earth data. Solar System Scope provides Orbital Relay's day, night and cloud textures under CC BY 4.0. Generated decoration, third-party software and composite previews have separate provenance. Controls and statistics are simulated. [Code license](../LICENSE) · [Third-party notices](../THIRD_PARTY_NOTICES.md)
+Original code, procedural geometry and the factory grid use the MIT license. Maps and terrain come from public-domain Natural Earth data. Solar System Scope provides the day, night and cloud textures for Orbital Relay, Storm Atlas and Orbital Lab under CC BY 4.0. Generated decoration, third-party software and composite previews have separate provenance. Controls and statistics are simulated. [Code license](../LICENSE) · [Third-party notices](../THIRD_PARTY_NOTICES.md)

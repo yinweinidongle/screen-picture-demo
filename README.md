@@ -4,9 +4,18 @@
 
 **[打开 Home 展厅](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [English](docs/README.en.md) · [参与贡献](CONTRIBUTING.md) · [路线图](ROADMAP.md)
 
-十八个可交互大屏，用 Three.js、TSL、GLSL 和 D3 展示智慧楼宇、火箭发射与回收、光伏无人机巡检、水利枢纽、汽车总装、夜间列车进站、辣椒与番茄植株、市政感知树、超跑风洞、精密机组、立体厂区、地球与运营地图。Home 卡片提供实际截图和实时场景预览，每次只运行一个场景。
+这里有 30 个可交互大屏。可以跟随货箱穿过无人码头，在地球上空观察台风，再进入晶圆厂看一次机械臂交接。展厅卡片展示实机截图，点击「实时预览」即可在原位启动一个场景。所有数据均为本地模拟。
 
-[![18 个大屏的展厅总览，末行为猎鹰九号与云序中心](docs/media/home-preview.png)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
+[全景巡航 · 12 个新场景](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage) · [操作指南与演示 GIF](docs/screens/voyage.md)
+
+[![全景巡航的十二个三维场景](docs/media/voyage/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage)
+
+<details>
+<summary>查看完整展厅</summary>
+
+[![30 个大屏的展厅总览](docs/media/home-preview.png)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
+
+</details>
 
 <details>
 <summary>手机首页预览</summary>
@@ -14,28 +23,40 @@
 <img src="docs/media/home-mobile-preview.png" alt="手机端单列卡片" width="320">
 </details>
 
-## 体验十八个大屏
+## 体验三十个大屏
 
-| 场景                  | 核心交互                                                       | 在线体验                                                                                          |
-| --------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| 智慧风电              | 透明机舱、部件点选、启停、环绕、线框、爆炸拆解与发电流光       | [wind.html](https://yinweinidongle.github.io/screen-picture-demo/wind.html)                       |
-| 智慧工厂              | 真实三维厂区、建筑点选、日夜扫光、极细发光网格与菲涅耳光       | [factory.html](https://yinweinidongle.github.io/screen-picture-demo/factory.html)                 |
-| 全国人口              | 拖动地球、人口迁徙、分布模式、省级数据与图表交互               | [population.html](https://yinweinidongle.github.io/screen-picture-demo/population.html)           |
-| AI 智能巡检           | 地图厚度与辉光、省份悬停、车辆详情、轨迹回放与事件筛选         | [inspection.html](https://yinweinidongle.github.io/screen-picture-demo/inspection.html)           |
-| 禾境 · 智慧农业       | 温室与农田、模拟灌溉、作物监测、区域指标与农事确认             | [agriculture.html](https://yinweinidongle.github.io/screen-picture-demo/agriculture.html)         |
-| NEXUS · 智慧工业      | 机械臂车间、班次计划、设备效率、工单与维护提醒                 | [industry.html](https://yinweinidongle.github.io/screen-picture-demo/industry.html)               |
-| 星屿 · 智慧园区       | 楼宇空间、绿色能源、安防态势、事件确认与对象详情               | [park.html](https://yinweinidongle.github.io/screen-picture-demo/park.html)                       |
-| 全球链路监测          | 地球昼夜切换、跨洲飞线拖尾、地面站聚焦与吞吐趋势               | [earth-link.html](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html)           |
-| 超跑风洞实验室        | 分层车漆与动漫涂装、风洞绕流、时空隧道、雷达与渐变规划路线     | [aero-lab.html](https://yinweinidongle.github.io/screen-picture-demo/aero-lab.html)               |
-| 榕城 · 智慧市政       | 三维感知树、六城区联动、逐时工单流量与现场处置记录             | [civic-pulse.html](https://yinweinidongle.github.io/screen-picture-demo/civic-pulse.html)         |
-| 衡水 · 蔬菜产业       | 番茄果序显影、生育阶段、水肥与出入库监测                       | [verdant-lab.html](https://yinweinidongle.github.io/screen-picture-demo/verdant-lab.html)         |
-| 衡水 · 辣椒产业       | 旋转线框辣椒、切换地块、调节水肥开关和查看气象读数             | [chili-monitor.html](https://yinweinidongle.github.io/screen-picture-demo/chili-monitor.html)     |
-| 望舒站 · 夜行         | 四段运镜、速度与制动图、站台位置、扫描相位与自由观察           | [wangshu-station.html](https://yinweinidongle.github.io/screen-picture-demo/wangshu-station.html) |
-| 智能制造 · 总装车间   | 七机位巡航、六轴机械臂、滑橇位移和漆膜覆盖                     | [assembly-hall.html](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)     |
-| 澜川 · 智能水利枢纽   | 水库巡检、分孔闸门调度、水雨情趋势与坝体监测                   | [hydro-works.html](https://yinweinidongle.github.io/screen-picture-demo/hydro-works.html)         |
-| 曦巡 · 光伏无人机巡检 | 跟随无人机观察扫描光锥、逐板热像与热斑回放                     | [solar-patrol.html](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)       |
-| 猎鹰九号 · 发射与回收 | 追踪升空与分离、箭载视角看海上回收、按阶段回放一级飞行数据     | [falcon-flight.html](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html)     |
-| 云序中心 · 智慧楼宇   | 旋转园区全景、下钻楼层和房间、查看四路模拟监控、喷灌和环路车流 | [lumina.html](https://yinweinidongle.github.io/screen-picture-demo/lumina.html)                   |
+| 场景                      | 核心交互                                                       | 在线体验                                                                                          |
+| ------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 智慧风电                  | 透明机舱、部件点选、启停、环绕、线框、爆炸拆解与发电流光       | [wind.html](https://yinweinidongle.github.io/screen-picture-demo/wind.html)                       |
+| 智慧工厂                  | 真实三维厂区、建筑点选、日夜扫光、极细发光网格与菲涅耳光       | [factory.html](https://yinweinidongle.github.io/screen-picture-demo/factory.html)                 |
+| 全国人口                  | 拖动地球、人口迁徙、分布模式、省级数据与图表交互               | [population.html](https://yinweinidongle.github.io/screen-picture-demo/population.html)           |
+| AI 智能巡检               | 地图厚度与辉光、省份悬停、车辆详情、轨迹回放与事件筛选         | [inspection.html](https://yinweinidongle.github.io/screen-picture-demo/inspection.html)           |
+| 禾境 · 智慧农业           | 温室与农田、模拟灌溉、作物监测、区域指标与农事确认             | [agriculture.html](https://yinweinidongle.github.io/screen-picture-demo/agriculture.html)         |
+| NEXUS · 智慧工业          | 机械臂车间、班次计划、设备效率、工单与维护提醒                 | [industry.html](https://yinweinidongle.github.io/screen-picture-demo/industry.html)               |
+| 星屿 · 智慧园区           | 楼宇空间、绿色能源、安防态势、事件确认与对象详情               | [park.html](https://yinweinidongle.github.io/screen-picture-demo/park.html)                       |
+| 全球链路监测              | 地球昼夜切换、跨洲飞线拖尾、地面站聚焦与吞吐趋势               | [earth-link.html](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html)           |
+| 超跑风洞实验室            | 分层车漆与动漫涂装、风洞绕流、时空隧道、雷达与渐变规划路线     | [aero-lab.html](https://yinweinidongle.github.io/screen-picture-demo/aero-lab.html)               |
+| 榕城 · 智慧市政           | 三维感知树、六城区联动、逐时工单流量与现场处置记录             | [civic-pulse.html](https://yinweinidongle.github.io/screen-picture-demo/civic-pulse.html)         |
+| 衡水 · 蔬菜产业           | 番茄果序显影、生育阶段、水肥与出入库监测                       | [verdant-lab.html](https://yinweinidongle.github.io/screen-picture-demo/verdant-lab.html)         |
+| 衡水 · 辣椒产业           | 旋转线框辣椒、切换地块、调节水肥开关和查看气象读数             | [chili-monitor.html](https://yinweinidongle.github.io/screen-picture-demo/chili-monitor.html)     |
+| 望舒站 · 夜行             | 四段运镜、速度与制动图、站台位置、扫描相位与自由观察           | [wangshu-station.html](https://yinweinidongle.github.io/screen-picture-demo/wangshu-station.html) |
+| 智能制造 · 总装车间       | 七机位巡航、六轴机械臂、滑橇位移和漆膜覆盖                     | [assembly-hall.html](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)     |
+| 澜川 · 智能水利枢纽       | 水库巡检、分孔闸门调度、水雨情趋势与坝体监测                   | [hydro-works.html](https://yinweinidongle.github.io/screen-picture-demo/hydro-works.html)         |
+| 曦巡 · 光伏无人机巡检     | 跟随无人机观察扫描光锥、逐板热像与热斑回放                     | [solar-patrol.html](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)       |
+| 猎鹰九号 · 发射与回收     | 追踪升空与分离、箭载视角看海上回收、按阶段回放一级飞行数据     | [falcon-flight.html](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html)     |
+| 云序中心 · 智慧楼宇       | 旋转园区全景、下钻楼层和房间、查看四路模拟监控、喷灌和环路车流 | [lumina.html](https://yinweinidongle.github.io/screen-picture-demo/lumina.html)                   |
+| 潮汐港 · 无人码头调度中心 | 沿岸桥、无人车和场桥追踪海运货箱，巡看昼夜泊位与堆场占用       | [tideport.html](https://yinweinidongle.github.io/screen-picture-demo/tideport.html)               |
+| 澈算 · AI 智算中心        | 穿行液冷机房，从服务器下钻到芯片，调节算力负载和冷却流量       | [flux-core.html](https://yinweinidongle.github.io/screen-picture-demo/flux-core.html)             |
+| 深澜 · 深海科考           | 从海面潜向热液喷口，切换探照灯、声呐与潜器观察视角             | [blue-abyss.html](https://yinweinidongle.github.io/screen-picture-demo/blue-abyss.html)           |
+| 凌空 · 国际机场           | 沿跑道跟拍客机起降，切换塔台与机坪机位，查看航站楼和地面服务   | [skyport.html](https://yinweinidongle.github.io/screen-picture-demo/skyport.html)                 |
+| 岩脉 · 智慧矿山           | 剖开山体和矿层，跟随矿车穿过巷道，查看通风和围岩应力           | [strata.html](https://yinweinidongle.github.io/screen-picture-demo/strata.html)                   |
+| 风眼 · 全球气象观测       | 从地球进入台风眼，回看云墙与螺旋雨带随时间的演变               | [cyclone.html](https://yinweinidongle.github.io/screen-picture-demo/cyclone.html)                 |
+| 微光 · 晶圆制造           | 跟踪晶圆从机械臂交接到曝光与检测，放大观察单个晶粒             | [wafer-fab.html](https://yinweinidongle.github.io/screen-picture-demo/wafer-fab.html)             |
+| 星穹 · 轨道空间站         | 环绕轨道实验舱，观察太阳翼、飞船交会和舱内科学载荷             | [orbital-lab.html](https://yinweinidongle.github.io/screen-picture-demo/orbital-lab.html)         |
+| 城脉 · 地下管网           | 逐层透视街区下方的管网，沿水流定位支路和地下设施               | [subterra.html](https://yinweinidongle.github.io/screen-picture-demo/subterra.html)               |
+| 岚海 · 海上风电场         | 跟随海上风场观察风机阵列、海缆和升压站，调节来流方向           | [wind-shelf.html](https://yinweinidongle.github.io/screen-picture-demo/wind-shelf.html)           |
+| 纵横 · 立体物流中心       | 跟随订单穿行立体货架，观察穿梭车、堆垛机和分拣线交接           | [cargo-grid.html](https://yinweinidongle.github.io/screen-picture-demo/cargo-grid.html)           |
+| 曜环 · 智慧体育场         | 控制场馆屋盖与灯光，查看座席热区、看台分区和散场人流           | [stadium.html](https://yinweinidongle.github.io/screen-picture-demo/stadium.html)                 |
 
 ### 01 / 智慧风电
 
@@ -139,6 +160,27 @@ WS 700 驶入 02 站台时，车速曲线与剩余距离随列车同步变化。
 
 [![云序中心实录，环绕三座塔楼，进入楼层剖面切换灯光，查看水庭监控、喷灌和环路车流](docs/media/lumina-demo.gif)](https://yinweinidongle.github.io/screen-picture-demo/lumina.html)
 
+### 19—30 / 全景巡航
+
+[进入十二个场景](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage) · [操作指南与模拟源码](docs/screens/voyage.md)
+
+想看机械交接，可以从无人码头或立体物流开始。想体验尺度变化，可以从全球气象进入风眼，或沿服务器下钻至芯片封装。每屏有五个机位，支持自动巡航、自由环绕、暂停和沉浸模式。下方动图均录自浏览器，点击 GIF 查看。
+
+| 场景                                                                                                 | 体验重点                       | 演示素材                                                                                   |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------ |
+| [19 · 潮汐港 · 无人码头调度中心](https://yinweinidongle.github.io/screen-picture-demo/tideport.html) | 岸桥联动 · 海面反射 · 单箱追踪 | [GIF](docs/media/voyage/tideport-demo.gif) · [高清图](assets/previews/tideport.webp)       |
+| [20 · 澈算 · AI 智算中心](https://yinweinidongle.github.io/screen-picture-demo/flux-core.html)       | 液冷循环 · 分层拆解 · 温度场   | [GIF](docs/media/voyage/flux-core-demo.gif) · [高清图](assets/previews/flux-core.webp)     |
+| [21 · 深澜 · 深海科考](https://yinweinidongle.github.io/screen-picture-demo/blue-abyss.html)         | 深潜回放 · 水下散射 · 声呐扫描 | [GIF](docs/media/voyage/blue-abyss-demo.gif) · [高清图](assets/previews/blue-abyss.webp)   |
+| [22 · 凌空 · 国际机场](https://yinweinidongle.github.io/screen-picture-demo/skyport.html)            | 航班调度 · 地面服务 · 机场灯光 | [GIF](docs/media/voyage/skyport-demo.gif) · [高清图](assets/previews/skyport.webp)         |
+| [23 · 岩脉 · 智慧矿山](https://yinweinidongle.github.io/screen-picture-demo/strata.html)             | 地质剖切 · 井下运输 · 应力分布 | [GIF](docs/media/voyage/strata-demo.gif) · [高清图](assets/previews/strata.webp)           |
+| [24 · 风眼 · 全球气象观测](https://yinweinidongle.github.io/screen-picture-demo/cyclone.html)        | 体积云 · 三维风场 · 气象回放   | [GIF](docs/media/voyage/cyclone-demo.gif) · [高清图](assets/previews/cyclone.webp)         |
+| [25 · 微光 · 晶圆制造](https://yinweinidongle.github.io/screen-picture-demo/wafer-fab.html)          | 晶圆加工 · 自动搬运 · 晶粒检测 | [GIF](docs/media/voyage/wafer-fab-demo.gif) · [高清图](assets/previews/wafer-fab.webp)     |
+| [26 · 星穹 · 轨道空间站](https://yinweinidongle.github.io/screen-picture-demo/orbital-lab.html)      | 在轨巡航 · 飞船对接 · 舱内漫游 | [GIF](docs/media/voyage/orbital-lab-demo.gif) · [高清图](assets/previews/orbital-lab.webp) |
+| [27 · 城脉 · 地下管网](https://yinweinidongle.github.io/screen-picture-demo/subterra.html)           | 城市剖面 · 管网流向 · 分区调度 | [GIF](docs/media/voyage/subterra-demo.gif) · [高清图](assets/previews/subterra.webp)       |
+| [28 · 岚海 · 海上风电场](https://yinweinidongle.github.io/screen-picture-demo/wind-shelf.html)       | 海上风场 · 阵列尾流 · 海缆集电 | [GIF](docs/media/voyage/wind-shelf-demo.gif) · [高清图](assets/previews/wind-shelf.webp)   |
+| [29 · 纵横 · 立体物流中心](https://yinweinidongle.github.io/screen-picture-demo/cargo-grid.html)     | 自动仓储 · 穿梭车 · 订单追踪   | [GIF](docs/media/voyage/cargo-grid-demo.gif) · [高清图](assets/previews/cargo-grid.webp)   |
+| [30 · 曜环 · 智慧体育场](https://yinweinidongle.github.io/screen-picture-demo/stadium.html)          | 屋顶联动 · 座席分析 · 人流模拟 | [GIF](docs/media/voyage/stadium-demo.gif) · [高清图](assets/previews/stadium.webp)         |
+
 ## 本地开发
 
 需要 **Node.js 22+** 和 **Python 3.10+**。CI 使用 Node.js 24、Python 3.13；依赖版本保存在 `package-lock.json` 和 `requirements.txt`。
@@ -155,6 +197,7 @@ npm run dev
 
 ```bash
 npm run build        # dist/ 网站 + dist/standalone/ 离线单文件 + 源码 ZIP
+npm run export:voyage # 十二个新场景和独立首页打包为 dist/voyage-offline.zip
 npm start            # 只预览已生成的 dist/，本机 5173 端口
 npm run check        # JS 语法和大屏注册配置
 npm test             # 构建契约与预览服务测试
@@ -172,6 +215,7 @@ config/screens.json       大屏注册表：Home 卡片、入口、标签、尺�
 src/home/                 展厅模板、卡片模板、样式和预览管理
 src/screens/<id>/         各大屏 template.html / styles.css / app.js / model.js
 src/shared/runtime.js     舞台适配与清理回调
+src/shared/voyage/        全景巡航的手势、相机、批量建模、着色器和图表
 assets/                   本地依赖、地图、纹理、模型和预览；附来源清单
 scripts/                  确定性构建、预览服务和新增大屏生成器
 tests/                    构建、HTTP 服务与浏览器交互检查
@@ -189,4 +233,4 @@ PR 自动运行构建、格式、单元测试和 Chromium 交互检查；合并 
 
 原创代码、程序化几何和工厂网格采用 **[MIT](LICENSE)**。地图和地形来自 Natural Earth 公共领域数据。Solar System Scope 的地球贴图和 Arion Digital 的 Aventador 模型采用 CC BY 4.0。风洞影棚 HDRI 采用 CC0，生成的美术素材及第三方软件各自保留许可。[素材声明](THIRD_PARTY_NOTICES.md) · [来源清单](assets/manifest.json) · [重建方法](docs/assets.md)
 
-所有统计和设备控制均为演示。参考图重建案例中，不可见结构与尺寸为示意。总装车间使用原项目的车身和底盘 GLB 及工位运动程序。大屏按固定设计比例适配窗口，横屏桌面效果最佳；Home 支持手机单列浏览。
+所有统计和设备控制均为演示。参考图重建案例中，不可见结构与尺寸为示意。总装车间使用原项目的车身和底盘 GLB 及工位运动程序。全景巡航支持桌面与手机，窄屏时数据面板改为侧栏。早期大屏按固定设计比例适配窗口，建议横屏浏览。

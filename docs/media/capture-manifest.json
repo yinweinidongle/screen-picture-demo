@@ -1,10 +1,10 @@
 {
-  "capturedOn": "2026-12-11",
-  "assetInventorySha256": "1a979e98368fcc94976f43f869920469964e84e9769edaf7f8aecb5941d37281",
-  "notes": "Chromium WebGL recordings captured on 2026-12-11 at 1280 × 720 and sampled at 12 fps. Falcon Flight uses seven cuts at 2× and 4×, from liftoff to touchdown, including the onboard camera. Its looping GIF has 165 frames at 736 × 414 over 13.75 seconds. Lumina Park covers the overview, a cutaway, room lighting, fountain camera, irrigation and traffic. Its 168 samples encode as 163 frames at 832 × 468 over 14 seconds after duplicate frames were combined. The desktop and mobile Home captures from 2026-12-11 show all 18 entries. The final row shows Falcon Flight and Lumina Park. The Lumina cover is a 1920 x 1080 browser capture of the 3D campus and its live virtual security feed. The desktop and mobile Home captures from 2026-12-08 show all 16 entries. Heliofield is beside Lanchuan in the final desktop row and below it on mobile. The 15-screen Home gallery, Lanchuan 3D overview and hoist close-up were captured from the browser on 2026-12-06. On 2026-12-01 the 14-screen Home gallery was captured at desktop and mobile widths, and the assembly hall preview was captured from the WebGL overview at 7.2 seconds. The 15.50-second assembly demonstration contains 186 browser frames at 960 × 540. It shows the overview, a welding pulse, paint passing over the shell, door fitment and the chassis lift. The paint, door and lift segments run at 3.2×, 2.5× and 2.7× respectively. The 13-screen Home gallery and Wangshu Station preview were captured on 2026-11-28. The Wangshu preview shows the image-generated rail-light fascia, aligned instrument columns and four camera navigation buttons at 15.55 seconds. Verdant Observatory and the eleven-screen Home gallery were recorded on 2026-11-27. The vegetable-production recording shows the 70-leaflet specimen in vein imaging and daylight modes and the three warehouse types updating on a greenhouse change. Civic Pulse was recorded on 2026-11-26. The 11-second civic GIF shows the generated metal fascia and panel artwork with source-aligned glows, a district and service selection, a camera orbit and an individual work order. Home and the current AERO / LAB captures show the CC BY 4.0 Lamborghini Aventador by Arion Digital. The 19.58-second GIF was recorded from the interactive page on 2026-11-25 and includes an animated paint reveal, silver crosswind ribbons, an interactive orbit through the multicolour tunnel, successive pairs of detached radar dashes disappearing against traffic and guardrails and traffic-dependent routes in three scenarios. The earlier AERO WebP recording features Khronos Car Concept. Orbital Relay was captured on 2026-11-24 with a fixed camera. Its day and night captures share one view and signal phase. The Astra previews date to 2026-10-21. Earlier recordings retain their original capture dates. The 6-second spillway recording shows 120 browser frames of ordinary release and flood tailwater at 20 fps on 2026-12-06.",
+  "capturedOn": "2026-12-12",
+  "assetInventorySha256": "9045b59e9c64569cea1645848883d1b8abc6b24d182190624506e30025842b58",
+  "notes": "On 2026-12-12 the desktop and mobile Home captures show 30 entries. The Voyage mosaic arranges the 12 WebGL gallery covers captured at 1920 × 1080. The 12 GIFs in voyage/ are 1280 × 720 Chromium recordings from the offline pages, encoded at 736 × 414 and 12 samples per second. Cuts, sped-up playback and some held frames demonstrate different controls. Each five-row fallback strip combines independent 960 × 540 and 324 × 540 views without interface panels. Chromium WebGL recordings captured on 2026-12-11 at 1280 × 720 and sampled at 12 fps. Falcon Flight uses seven cuts at 2× and 4×, from liftoff to touchdown, including the onboard camera. Its looping GIF has 165 frames at 736 × 414 over 13.75 seconds. Lumina Park covers the overview, a cutaway, room lighting, fountain camera, irrigation and traffic. Its 168 samples encode as 163 frames at 832 × 468 over 14 seconds after duplicate frames were combined. The desktop and mobile Home captures from 2026-12-11 show all 18 entries. The final row shows Falcon Flight and Lumina Park. The Lumina cover is a 1920 x 1080 browser capture of the 3D campus and its live virtual security feed. The desktop and mobile Home captures from 2026-12-08 show all 16 entries. Heliofield is beside Lanchuan in the final desktop row and below it on mobile. The 15-screen Home gallery, Lanchuan 3D overview and hoist close-up were captured from the browser on 2026-12-06. On 2026-12-01 the 14-screen Home gallery was captured at desktop and mobile widths, and the assembly hall preview was captured from the WebGL overview at 7.2 seconds. The 15.50-second assembly demonstration contains 186 browser frames at 960 × 540. It shows the overview, a welding pulse, paint passing over the shell, door fitment and the chassis lift. The paint, door and lift segments run at 3.2×, 2.5× and 2.7× respectively. The 13-screen Home gallery and Wangshu Station preview were captured on 2026-11-28. The Wangshu preview shows the image-generated rail-light fascia, aligned instrument columns and four camera navigation buttons at 15.55 seconds. Verdant Observatory and the eleven-screen Home gallery were recorded on 2026-11-27. The vegetable-production recording shows the 70-leaflet specimen in vein imaging and daylight modes and the three warehouse types updating on a greenhouse change. Civic Pulse was recorded on 2026-11-26. The 11-second civic GIF shows the generated metal fascia and panel artwork with source-aligned glows, a district and service selection, a camera orbit and an individual work order. Home and the current AERO / LAB captures show the CC BY 4.0 Lamborghini Aventador by Arion Digital. The 19.58-second GIF was recorded from the interactive page on 2026-11-25 and includes an animated paint reveal, silver crosswind ribbons, an interactive orbit through the multicolour tunnel, successive pairs of detached radar dashes disappearing against traffic and guardrails and traffic-dependent routes in three scenarios. The earlier AERO WebP recording features Khronos Car Concept. Orbital Relay was captured on 2026-11-24 with a fixed camera. Its day and night captures share one view and signal phase. The Astra previews date to 2026-10-21. Earlier recordings retain their original capture dates. The 6-second spillway recording shows 120 browser frames of ordinary release and flood tailwater at 20 fps on 2026-12-06.",
   "files": {
-    "home-preview.png": "d08b6c0d6f0f79fcbdcefc37115ae9389c63a3b3690f7ba2c8f3204ba9fc470e",
-    "home-mobile-preview.png": "886890cb5b7017153d3f1187bf5aea8976c938692ffeeecdc52b84bb8533a8d3",
+    "home-preview.png": "47b2fa078678c76319dc8e0f5979d5ffbf0947a9b44f0d33dec912bac10ec69b",
+    "home-mobile-preview.png": "79958fe81f796b3de4703d38ff0d7815ea108041a1a5d00fc26fb2ecdb476ff4",
     "factory-demo.gif": "e6082d03653ee2fbf0a4bf678c1d35b3f2e39e49a216fcbec0da983267319c2a",
     "population-demo.gif": "9f8769a8d5dc1f14f6d1a05e49e7d98abd91f26002d5ecdc637c17e7caf1efa5",
     "inspection-demo.gif": "fc4b57b20db66b6c2d956fa15f9c44821b6ea28c048319737c3730ecfdef3762",
@@ -22,7 +22,20 @@
     "hydro-spillway.webp": "89e56bf0199064232696fc3ac1ae414ceab39bff1fd8426bad1019044084a122",
     "solar-patrol-demo.webp": "2ca39b9aa38010c199c66f1c2eac0921a7ca31c01a483293d29b54ed7bf2b34b",
     "falcon-flight-demo.gif": "322cf1eb0dc61d99bf3edff95d19194f13b804de6b577d65bde1ae0bbc95ba0b",
-    "lumina-demo.gif": "c5976add267104f186145818873eb96e368b1c77a1ae286e7bd693788a691e13"
+    "lumina-demo.gif": "c5976add267104f186145818873eb96e368b1c77a1ae286e7bd693788a691e13",
+    "voyage/overview.webp": "56f001ba356035124bea5ee0377e5c28860157b200c8ed5b69f2db6693cc9d90",
+    "voyage/tideport-demo.gif": "079a1acda2e80f69cddc2082c137f419af01c7e9225d91821b2a31c43f2df407",
+    "voyage/flux-core-demo.gif": "a39c33cabc47e111fc42bcac96f8791bbb66fc6117d41879bd8f6ca54af9efa6",
+    "voyage/blue-abyss-demo.gif": "91576e72a0dfa2976e56f91d4961fc999c190bd537ee52c4712f6476a4c00ef7",
+    "voyage/skyport-demo.gif": "a1949937b295b951765ac73abb83fdd71cc7a1bf5ef7b6586fd14419d800d505",
+    "voyage/strata-demo.gif": "6e5a82eef448ec06f08f272cdbf1c826efe367fad95801b39b7e01e5139c67c7",
+    "voyage/cyclone-demo.gif": "8d6b0f4cc5bde1e005ba3605bec65beadf3966ec59bad70e78b77b505bb283de",
+    "voyage/wafer-fab-demo.gif": "29fe297dbde9cd988d8491200bc4bcc75902592355dbed725410f749d276eeba",
+    "voyage/orbital-lab-demo.gif": "02b13c73fa53165c490b2a91dbed3b3a5fb5bd17f3592a50a8385826ab95c276",
+    "voyage/subterra-demo.gif": "a32c485a64c635aa0323c775b20cd2776cfd3ddfd232efa2fc0f6e4fa7759c33",
+    "voyage/wind-shelf-demo.gif": "221010a6a5c990b43988058371211f19362e88fcf42a1215e2be45f2fe2d17d6",
+    "voyage/cargo-grid-demo.gif": "4a6ae87f34217af601c78ace78734ae716acd818951e13797f7e3e513c330834",
+    "voyage/stadium-demo.gif": "6d74d34b754770c03b41b5ced21970f12d1968db3e4eb08f196b9ec2b7afcb95"
   },
   "previewFiles": {
     "assets/previews/agriculture.webp": "e2aceee2dea1bc7c96b81522272bbc10fa118900f4dbef07f0ea17ff89109c6d",
@@ -37,6 +50,18 @@
     "assets/previews/hydro-works.webp": "ad15e260b1547ff574e369533c40373cefbcec04ed9876e171c1dad1f9a68636",
     "assets/previews/solar-patrol.webp": "3acf439d03239a9661bc1c76061fc55154150b9683648637f4267ed9fd5f9d47",
     "assets/previews/falcon-flight.webp": "e959e0f8d76a615a8a168c7c203954f6b8bd6100e116a6b2c3693b4fec7da870",
-    "assets/previews/lumina.webp": "250504b0932c090a561a9e9302b6716217a2b118abddd0117acd5fd23b4ee290"
+    "assets/previews/lumina.webp": "250504b0932c090a561a9e9302b6716217a2b118abddd0117acd5fd23b4ee290",
+    "assets/previews/tideport.webp": "a71724874873cf36f54b01b9e3adb21e254ac8b6536f42603b10bac3df88ceb8",
+    "assets/previews/flux-core.webp": "b4e869df0ef1cca630e335e7bb2a2a192fbc19ea9045ba87ddd7a93d7a713203",
+    "assets/previews/blue-abyss.webp": "50c4aca349445bf0f53f3543fc370cac49529c25c602d2752138aa7953005f56",
+    "assets/previews/skyport.webp": "f0df44d47660698ae6a0b879a2d4db15e68ee065cfec74c8cbd72bda80cb3205",
+    "assets/previews/strata.webp": "8e45bace164af1c906756a95c6fd7743428b9ca8e8a12bb0865a8be29a2983dd",
+    "assets/previews/cyclone.webp": "cfb86f19ba6873866514ab6280ca7dd238b2a6dd0beb7cc677438b7a46a5a7d8",
+    "assets/previews/wafer-fab.webp": "3bdb0aa79912ea55d9047aab704f78fd616945af918569a41a1f2e218eda117b",
+    "assets/previews/orbital-lab.webp": "d81c4bf840c59c98bdef0ea5498d9a9373fa4c4a44723d073ca9b2d5a3d283c8",
+    "assets/previews/subterra.webp": "207d4eb98738319a21871cf664f25904d43c4f1163d59680f381958d6e7ba6ab",
+    "assets/previews/wind-shelf.webp": "5dfea115d4f427efc49dc391c488fb02b4a1e1dca3f2ace1f24f1a8ad3bdb0a5",
+    "assets/previews/cargo-grid.webp": "05a6f387c96733d12d166fe3805938c6587a20ef46952b8fc9be368b578fdf2a",
+    "assets/previews/stadium.webp": "39256895259c72fb21a714f230cde21afa487f312061b0d81f8d38d8cf8b9a4a"
   }
 }

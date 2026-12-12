@@ -1,0 +1,424 @@
+:root {
+  --accent: #a1dcff;
+  --gold: #ffd17f;
+  --panel: 8 24 44;
+  --dim: #bdd1de;
+  --edge: 1.62rem;
+  --width: 19.5rem;
+  --radius: 0.84rem;
+}
+header {
+  background: linear-gradient(180deg, #10253bf0, #12253988);
+  border-color: #fcfcff2d;
+}
+.emblem {
+  background: var(--gold);
+  color: #142535;
+  width: 2.73rem;
+  height: 2.73rem;
+  border-radius: 50%;
+}
+.emblem svg {
+  width: 65%;
+  height: 65%;
+  transform: rotate(31deg);
+  stroke-width: 1.8;
+}
+.emblem:hover {
+  background: #fff;
+  color: #21304b;
+}
+.identity h1 {
+  letter-spacing: 0.08em;
+  font-weight: 570;
+}
+.airfield-id {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  color: #f8fafc;
+  font-size: 0.94rem;
+  letter-spacing: 0.06em;
+}
+.airfield-id b {
+  font: 1.17rem var(--number);
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+.airfield-id i {
+  height: 1rem;
+  border-left: 1px solid #fff6;
+}
+.airfield-id small {
+  font: 0.78rem var(--number);
+  border-radius: 0.35rem;
+  background: #00172a50;
+  padding: 0.31rem 0.63rem;
+  color: #d8e4ea;
+}
+.desk {
+  inset-block: 6.57rem 1.93rem;
+}
+.module,
+.availability {
+  border: 1px solid #e6f5ff24;
+  backdrop-filter: blur(18px);
+  background: linear-gradient(130deg, #102942dc, #041327cc);
+}
+.module h2 {
+  padding-bottom: 0.8rem;
+}
+.module h2 i {
+  display: none;
+}
+.module h2 small {
+  color: var(--accent);
+}
+.boarding {
+  background: linear-gradient(115deg, #fffdf7f2, #e0eeffde);
+  color: #132b42;
+  padding: 1.04rem 1.25rem;
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 0.66rem 1.67rem #0002;
+  flex: 0 0 auto;
+}
+.pass,
+.pass span,
+.distance,
+.ticket-foot,
+.phase,
+.gear,
+.weather,
+.availability > div,
+.timeline,
+.scope {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pass b {
+  font: bold 1.05rem var(--number);
+  letter-spacing: 0.075em;
+}
+.pass span {
+  padding: 0.21rem 0.49rem 0.21rem 0.69rem;
+  gap: 0.44rem;
+  background: #142d42;
+  color: #f3f9fa;
+  font-size: 0.8rem;
+  border-radius: 1rem;
+}
+.pass svg {
+  width: 0.98rem;
+  height: 0.96rem;
+  color: var(--gold);
+  transform: rotate(50deg);
+}
+.distance {
+  margin-block: 1rem;
+}
+.distance > div {
+  font: 600 2.3rem/1.05 var(--number);
+  letter-spacing: 0.045em;
+}
+.distance label {
+  display: block;
+  color: #586979;
+  letter-spacing: 0.09em;
+  font: 0.83rem system-ui;
+  padding-top: 0.34rem;
+}
+.distance > div:last-child {
+  text-align: right;
+}
+.distance:before,
+.distance:after {
+  display: block;
+  content: '';
+  flex: 1;
+  height: 0;
+  border-top: 1px dashed #2488b78a;
+  margin: 0 0.53rem 1.39rem;
+}
+.distance:before {
+  order: 1;
+}
+.distance > div:last-child {
+  order: 4;
+}
+.distance svg {
+  order: 2;
+  width: 1.65rem;
+  height: 1.65rem;
+  transform: rotate(90deg);
+  margin-bottom: 1.39rem;
+  color: #116e97;
+  fill: #126a8f;
+}
+.distance:after {
+  order: 3;
+}
+.ticket-foot {
+  border-top: 1px dashed #37607155;
+  padding-top: 0.69rem;
+  color: #657280;
+  font-size: 0.78rem;
+}
+.ticket-foot b {
+  font: 0.98rem var(--number);
+  color: #182c45;
+}
+.flights {
+  flex: 1.01;
+}
+.traffic {
+  flex: 1.04;
+}
+.schedule {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.schedule button {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 0.83fr 1rem;
+  align-items: center;
+  gap: 0.32rem;
+  text-align: left;
+  border-radius: 0.44rem;
+  font-size: 0.87rem;
+  background: #f7f9ff09;
+  padding: 0.55rem 0.68rem;
+  flex: 1;
+}
+.schedule span:first-child {
+  font: 1.05rem var(--number);
+}
+.schedule small {
+  font:
+    0.74rem var(--number),
+    system-ui;
+  display: block;
+  margin-top: 0.23rem;
+}
+.schedule i {
+  font-size: 0.75rem;
+  background: #a9ccea1c;
+  border-radius: 0.33rem;
+  font-style: normal;
+  padding: 0.18rem;
+  text-align: center;
+}
+.schedule svg {
+  width: 1rem;
+  height: 1rem;
+}
+.schedule [aria-pressed='true'] {
+  background: #ffce731f;
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px #ffce736e;
+}
+.flights p {
+  font-size: 0.75rem;
+  color: #bdcfda;
+  margin-top: 0.71rem;
+}
+.telemetry {
+  flex: 1.23;
+}
+.phase {
+  margin: 0 0 1.15rem;
+}
+.phase .reading {
+  font-size: 2.68rem;
+}
+.phase > span:last-child {
+  font-size: 0.79rem;
+  color: var(--gold);
+  border: 1px solid #ffdf884d;
+  border-radius: 1rem;
+  padding: 0.28rem 0.62rem;
+}
+.track-graph {
+  flex: 1;
+  position: relative;
+  display: flex;
+  margin-block: 0.1rem 0.8rem;
+  min-height: 4.7rem;
+}
+.track-graph i {
+  position: absolute;
+  inset-block: 0.84rem 1.24rem;
+  border-left: 1px dashed var(--gold);
+  pointer-events: none;
+}
+.gear {
+  font-size: 0.8rem;
+  color: #cddde9;
+  padding-top: 0.69rem;
+  border-top: 1px solid #e6f6ff24;
+}
+.gear b {
+  font-weight: 400;
+  color: #aeeccc;
+}
+.weather-panel {
+  flex: 1;
+}
+.weather {
+  flex: 1;
+  justify-content: space-around;
+  gap: 0.72rem;
+}
+.weather label {
+  display: block;
+  margin-bottom: 0.37rem;
+}
+.weather .reading {
+  color: var(--gold);
+  font-size: 1.87rem;
+}
+.rose {
+  width: 8rem;
+  max-height: 8.75rem;
+  color: #accde0;
+}
+.weather-panel .metrics {
+  margin-top: 0.68rem;
+}
+.weather-panel .metrics .reading {
+  font-size: 1.14rem;
+}
+.availability {
+  border-radius: var(--radius);
+  padding: 1rem 1.17rem;
+}
+.availability > div {
+  gap: 0.61rem;
+  font-size: 0.87rem;
+}
+.availability .symbol {
+  width: 1.17rem;
+  height: 1.17rem;
+  color: var(--gold);
+}
+.availability b {
+  margin-left: auto;
+  font: 1rem var(--number);
+}
+.availability .bays {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.34rem;
+  margin-top: 0.74rem;
+}
+.bays button {
+  font: 0.94rem var(--number);
+  background: #78c1fb21;
+  border-radius: 0.17rem;
+  border: 1px solid #67b8fa38;
+  padding: 0.21rem;
+}
+.bays button[aria-pressed='true'] {
+  color: #112344;
+  background: var(--gold);
+}
+.timeline {
+  gap: 0.78rem;
+  border: 1px solid #d9f2ff42;
+  border-radius: 2rem;
+  padding: 0.25rem 0.32rem;
+  background: #0e2136c4;
+  backdrop-filter: blur(16px);
+  font-size: 0.82rem;
+}
+.timeline .key {
+  height: 2.04rem;
+  min-width: 2.04rem;
+  border-radius: 50%;
+  background: #d3e9fc1c;
+  color: var(--gold);
+}
+.timeline input {
+  width: 16rem;
+  --accent: var(--gold);
+}
+.timeline span {
+  font: 0.92rem var(--number);
+  min-width: 5.34rem;
+}
+.timeline [data-act='rate'] {
+  width: 2.88rem;
+  border-radius: 1.5rem;
+  font: 0.91rem var(--number);
+}
+.timeline [data-act='rate'] span {
+  min-width: auto;
+}
+.scope {
+  display: none;
+  justify-content: center;
+  color: #f9f9ff;
+  background: var(--surface);
+  border-radius: 1.7rem;
+  padding: 0.42rem 1rem;
+  gap: 0.73rem;
+}
+[data-view='3'] .scope {
+  display: flex;
+}
+nav {
+  border-radius: 3rem;
+  gap: 0.16rem;
+  padding: 0.38rem 0.54rem;
+}
+nav .key {
+  border-radius: 2.4rem;
+}
+nav .key[aria-pressed='true'] {
+  color: #0b1b31;
+  background: var(--gold);
+}
+@media (max-width: 1020px), (max-height: 600px), (max-aspect-ratio: 13/10) {
+  :root {
+    --edge: 1rem;
+    --width: min(91vw, 24rem);
+  }
+  .desk {
+    inset: 0;
+  }
+  .track-graph {
+    flex: 0 0 7rem;
+  }
+  .schedule button {
+    padding: 0.87rem;
+  }
+  .module {
+    min-height: auto;
+  }
+  .module > * {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 680px) {
+  .timeline input {
+    width: 26vw;
+  }
+  .timeline {
+    gap: 0.52rem;
+  }
+  nav {
+    border-radius: 1.36rem;
+    padding: 0.27rem;
+  }
+  nav .key {
+    border-radius: 1rem;
+  }
+}
+@media (max-height: 510px) {
+  .timeline {
+    padding: 0.04rem 0.28rem;
+  }
+}

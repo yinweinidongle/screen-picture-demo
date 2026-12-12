@@ -1,0 +1,331 @@
+:root {
+  --accent: #ffab53;
+  --gold: #7aebef;
+  --panel: 18 21 24;
+  --ink: #fff8ea;
+  --dim: #bdc0c2;
+  --width: 18.74rem;
+  --radius: 0.06rem;
+}
+header {
+  background: linear-gradient(90deg, #1a1c1d, #181b1de3, #1a1d20);
+  border: 0;
+  box-shadow: inset 0 -0.14rem 0 #f8a24a40;
+}
+.emblem {
+  color: var(--accent);
+}
+.identity h1 {
+  font-size: 1.44rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+.identity div > span {
+  font-size: 0.63rem;
+  letter-spacing: 0.22em;
+}
+.stamp-id {
+  letter-spacing: 0.145rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.86rem;
+  color: var(--dim);
+}
+.stamp-id i {
+  height: 1rem;
+  width: 2.65rem;
+  transform: skew(-31deg);
+  background: repeating-linear-gradient(90deg, #eea250 0 0.38rem, transparent 0.4rem 0.68rem);
+  margin-right: 0.93rem;
+}
+.stamp-id b {
+  font: 1.49rem var(--number);
+  color: var(--accent);
+  margin-left: 0.51rem;
+}
+.veil {
+  background:
+    linear-gradient(90deg, #0d1115aa, transparent 33%, transparent 67%, #0d1115cc),
+    linear-gradient(0deg, #121416bf, transparent 20%);
+}
+aside {
+  gap: 1.22rem;
+}
+aside section {
+  background: linear-gradient(145deg, #242729ec, #16181ace);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.63rem;
+  flex: 1;
+  backdrop-filter: blur(16px);
+  padding: 1.07rem 1.23rem;
+  border-block: 1px solid #fff3;
+}
+.fan,
+.cross {
+  flex: 0.89;
+}
+h2 {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.07em;
+}
+h2 i {
+  font: 1.05rem var(--number);
+  color: var(--accent);
+}
+h2 b {
+  height: 0.33rem;
+  flex: 1;
+  background: repeating-linear-gradient(-45deg, #b9c3ce55 0 1px, transparent 1px 4px);
+  margin-left: 0.37rem;
+}
+.cut-number,
+.ruler,
+.column,
+.lithology span,
+.line-list button,
+.freight,
+.fan-wheel,
+.points button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cut-number .reading {
+  font-size: 2.24rem;
+  color: var(--accent);
+}
+.cut-number button {
+  font-size: 0.78rem;
+  color: var(--dim);
+}
+.cut-number svg {
+  width: 1rem;
+  height: 1rem;
+  margin-left: 0.32rem;
+}
+.ruler {
+  font-size: 0.72rem;
+  color: #afb7c2;
+  margin-top: -0.61rem;
+}
+.column {
+  gap: 1.32rem;
+  flex: 1;
+  min-height: 8rem;
+  max-height: 11.63rem;
+}
+.layers {
+  display: flex;
+  flex-direction: column;
+  width: 6.08rem;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+  background: #373f44;
+}
+.layers i {
+  flex: var(--w);
+  background-color: var(--rock);
+  background-image: repeating-linear-gradient(175deg, transparent 0 0.23rem, #0003 0.24rem 0.32rem);
+  transform: skewY(8deg) scale(1.1);
+  box-shadow: 0 0 0 1px #111a;
+}
+.lithology {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #dbd8d1;
+  height: 100%;
+}
+.lithology span {
+  justify-content: start;
+  gap: 0.66rem;
+}
+.lithology em {
+  width: 0.66rem;
+  height: 0.66rem;
+}
+.line-list {
+  display: grid;
+  gap: 0.32rem;
+}
+.line-list button,
+.points button {
+  font: 0.9rem var(--number);
+  background: #f5ffff06;
+  padding: 0.51rem 0.45rem;
+  gap: 0.62rem;
+  color: #dee1e1;
+}
+.line-list button[aria-pressed='true'],
+.points button[aria-pressed='true'],
+.wide[aria-pressed='true'] {
+  background: #f49a381c;
+  color: var(--accent);
+  box-shadow: inset 0.16rem 0 var(--accent);
+}
+.line-list i {
+  width: 0.28rem;
+  height: 0.28rem;
+  background: currentColor;
+}
+.line-list span {
+  margin-left: auto;
+  font: 0.75rem system-ui;
+}
+.line-list svg {
+  width: 1rem;
+  height: 0.97rem;
+}
+.freight b {
+  font-weight: 500;
+  font-size: 0.81rem;
+  color: var(--accent);
+}
+.freight .reading {
+  font-size: 1.07rem;
+}
+.route {
+  margin: 0.2rem 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  height: 0.8rem;
+  background: linear-gradient(#7a7d80 0 0) center/100% 2px no-repeat;
+}
+.route i {
+  height: 0.5rem;
+  width: 0.14rem;
+  background: #8d8f92;
+}
+.route b {
+  position: absolute;
+  width: 0.91rem;
+  height: 0.83rem;
+  background: var(--accent);
+  box-shadow: 0 0 0.68rem #ffbd6b88;
+  transform: translateX(-50%);
+}
+.fan-wheel {
+  justify-content: space-evenly;
+  gap: 1.64rem;
+}
+.fan-wheel .reading,
+.fan-wheel small {
+  display: block;
+}
+.fan-wheel .reading {
+  font-size: 1.83rem;
+  margin: 0.14rem 0;
+  color: var(--gold);
+}
+.fan-wheel .reading small {
+  display: inline;
+  margin-left: 0.33rem;
+}
+.fan-art {
+  width: 6.38rem;
+  border-radius: 50%;
+  border: 1px solid #9eafb585;
+  color: #8ac5ca;
+  box-shadow: inset 0 0 1.1rem #060a0d;
+}
+.fan-art svg {
+  display: block;
+  width: 100%;
+  transition: transform 0.14s linear;
+}
+#fan {
+  --accent: var(--gold);
+}
+.wide {
+  border-radius: 0;
+  border: 1px solid #dbdee133;
+  font-size: 0.82rem;
+  letter-spacing: 0.09em;
+  height: 2.03rem;
+}
+.points {
+  display: grid;
+  gap: 0.36rem;
+}
+.points button {
+  padding: 0.49rem 0.54rem;
+}
+.points button > span:first-of-type {
+  height: 0.37rem;
+  flex: 1;
+  background: #101920;
+}
+.points button i,
+.spectrum {
+  background: linear-gradient(90deg, #214c98, #25b9c4, #f0db57, #fe451e);
+  height: 100%;
+  display: block;
+}
+.points .reading {
+  font-size: 1rem;
+  min-width: 3rem;
+  justify-content: flex-end;
+}
+.spectrum {
+  height: 0.37rem;
+}
+.section-title:has(span:not(:empty)) {
+  font-size: 0.89rem;
+  letter-spacing: 0.085rem;
+  padding: 0.52rem 0.96rem;
+  background: #1d1b19cb;
+  border-left: 2px solid var(--accent);
+  white-space: nowrap;
+}
+nav,
+.key,
+.view-tools {
+  border-radius: 0.08rem;
+}
+nav {
+  background: #1a1c1edb;
+  gap: 0.23rem;
+  border: 1px solid #d9d0ba54;
+}
+nav .key {
+  border-radius: 0;
+}
+nav .key[aria-pressed='true'] {
+  color: #232422;
+  background: var(--accent);
+}
+@media (max-width: 1020px), (max-height: 600px), (max-aspect-ratio: 13/10) {
+  :root {
+    --edge: 0.98rem;
+    --width: min(91vw, 23.9rem);
+  }
+  aside section {
+    flex: none !important;
+    gap: 1.17rem;
+    padding: 1.29rem;
+  }
+  .column {
+    flex: 0 0 12rem;
+  }
+  .line-list button,
+  .points button {
+    padding: 0.77rem;
+  }
+  .wide {
+    height: 2.9rem;
+  }
+  .desk {
+    inset: 0;
+  }
+}

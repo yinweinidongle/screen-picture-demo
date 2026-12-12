@@ -23,6 +23,8 @@
     "check": "node scripts/check.mjs",
     "test": "node scripts/tasks.mjs test && node --test tests/*.test.mjs",
     "test:browser": "playwright test",
+    "export:voyage": "node scripts/tasks.mjs export-voyage",
+    "capture:voyage": "node scripts/capture-voyage.mjs",
     "format": "prettier --write src config scripts tests docs *.md .github package.json playwright.config.mjs .prettierrc.json && node scripts/tasks.mjs format-python",
     "format:check": "prettier --check src config scripts tests docs *.md .github package.json playwright.config.mjs .prettierrc.json && node scripts/tasks.mjs format-python --check",
     "new:screen": "node scripts/new-screen.mjs"

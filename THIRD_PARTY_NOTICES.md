@@ -47,3 +47,9 @@ The fictional buildings, furniture, traffic and water effects are generated in T
 ## Falcon Flight
 
 The rocket, launch structures and landing ship are procedural models authored for this project. The [scene credits](docs/licensing/falcon-flight-assets.txt) describe the generated sky, cloud and steam images, browser captures and visual references. Chakra Petch Medium is distributed under the [SIL Open Font License 1.1](docs/licensing/chakra-petch-OFL.txt). Falcon 9 and SpaceX names and marks belong to their respective owner. This independent visualization has no affiliation with SpaceX.
+
+## Voyage collection
+
+The twelve scenes from Tideport through Ring Arena use original procedural geometry, GLSL and illustrative simulations under MIT. [Three.js](docs/licensing/three-webgpu-MIT.txt) is distributed under MIT and [Chakra Petch Medium](docs/licensing/chakra-petch-OFL.txt) under SIL OFL 1.1. The sky panoramas are existing project-generated art and retain the separate terms above.
+
+Storm Atlas and Orbital Lab adapt the Earth Day Map, Earth Night Map and Earth Clouds by [Solar System Scope](https://www.solarsystemscope.com/textures/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). WebP conversion, atmospheric lighting, motion and simulated overlays appear in both the scenes and their captures. Bathyscaphe, Strata Mine and Offshore Wind use CC0 material from Poly Haven. The [scene-by-scene credits](docs/licensing/voyage-assets.txt) cover screenshots, fallback strips and recorded previews as well as the interactive pages.
