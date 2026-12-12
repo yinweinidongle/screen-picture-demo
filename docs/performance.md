@@ -39,3 +39,26 @@ The five numbered columns count draw calls per rendered frame. The last column g
 [Motion batching](../src/shared/voyage/fabric.js) combines compatible meshes attached to different moving parents. It keeps the original pivot transforms and updates instance matrices in place. Comparing the earlier development build to these captures, Offshore Wind's array view dropped from 551 to 171 calls at 426,680 triangles. Subterra's street view dropped from 282 to 145 at 335,602 triangles. Tideport's yard view fell from 585 to 284, including new wheel detail in the final build.
 
 Larger batches can submit more triangles when only part of an assembly is in view. Offshore Wind's opening view rose from 409,736 to 473,080 triangles as calls dropped from 312 to 105. Compare GPU frame times on the target hardware before increasing batch sizes further. These counters alone cannot establish a frame rate.
+
+## Prism
+
+The [Prism collection](screens/prism.en.md) uses the same counters as Voyage. These measurements come from the standalone pages at 1280 × 720 with a scale factor of 1 and reduced motion enabled. Chromium used WebGL 2 through ANGLE Metal on an Apple M5. Each sample includes rendering passes for the selected scene and excludes the HTML controls, SVG paths and 2D charts.
+
+| Scene         |   1 |   2 |   3 |   4 |   5 | Peak triangles |
+| ------------- | --: | --: | --: | --: | --: | -------------: |
+| `pulse`       |  13 |  14 |  14 |  13 |   7 |        245,386 |
+| `caldera`     |   8 |   8 |   8 |   8 |   9 |        181,670 |
+| `singularity` |   5 |   5 |   5 |   5 |  20 |         30,884 |
+| `floe`        |  49 |  28 |  49 |  49 |  51 |        444,012 |
+| `resonance`   |  33 |  27 |  27 |  40 |  28 |         80,676 |
+| `optica`      |  86 |  86 |  20 |  59 |  74 |        110,510 |
+| `descent`     | 195 | 140 |  98 | 145 | 145 |        666,914 |
+| `span`        |  67 |  65 |  67 |  67 |  61 |        503,252 |
+| `relic`       |  42 |  37 |  36 |  30 |  42 |         78,286 |
+| `canopy`      |  87 |  12 |  69 |  21 |  43 |        719,664 |
+| `selvedge`    |   9 |   9 |   9 |   7 |   9 |         61,162 |
+| `orderflow`   |  39 |  39 |  25 |  39 |   6 |        107,134 |
+
+To reproduce these readings, open `dist/standalone/<id>.html?hold=1` after a build, wait for `main[data-renderer="webgl"]` and the local font, then press keys 1 through 5. Allow two animation frames after each change, with the default panels open. Record `main.dataset.draws` and `main.dataset.triangles` and take the maximum of the five triangle counts.
+
+Scene costs vary with the camera. For example, the forest overview submits many small leaves, the cloth solver performs constraint iterations on the CPU and the black hole evaluates light paths in a fragment shader. Draw counts alone cannot predict frame times. The stage can reduce the internal render resolution as frame times increase. The fixed camera images on devices without WebGL are excluded from these measurements.

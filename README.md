@@ -4,16 +4,20 @@
 
 **[打开 Home 展厅](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [English](docs/README.en.md) · [参与贡献](CONTRIBUTING.md) · [路线图](ROADMAP.md)
 
-这里有 30 个可交互大屏。可以跟随货箱穿过无人码头，在地球上空观察台风，再进入晶圆厂看一次机械臂交接。展厅卡片展示实机截图，点击「实时预览」即可在原位启动一个场景。所有数据均为本地模拟。
+这里有 42 个可交互大屏。拖动心动周期圆环，穿过冰架下的水域，或在音乐厅选个座位听一段练习曲。每张展厅卡片都能原位启动「实时预览」。所有读数均为本地模拟。
 
-[全景巡航 · 12 个新场景](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage) · [操作指南与演示 GIF](docs/screens/voyage.md)
+[棱镜实验室 · 12 个新场景](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism) · [操作指南与演示 GIF](docs/screens/prism.md) · [手机竖屏](docs/media/prism/portrait.webp) · [手机横屏](docs/media/prism/landscape.webp)
+
+[![棱镜实验室的十二个三维场景](docs/media/prism/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism)
+
+[全景巡航 · 12 个场景](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage) · [操作指南与演示 GIF](docs/screens/voyage.md)
 
 [![全景巡航的十二个三维场景](docs/media/voyage/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage)
 
 <details>
 <summary>查看完整展厅</summary>
 
-[![30 个大屏的展厅总览](docs/media/home-preview.png)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
+[![42 个大屏的展厅总览](docs/media/home-preview.png)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
 
 </details>
 
@@ -23,7 +27,7 @@
 <img src="docs/media/home-mobile-preview.png" alt="手机端单列卡片" width="320">
 </details>
 
-## 体验三十个大屏
+## 体验四十二个大屏
 
 | 场景                      | 核心交互                                                       | 在线体验                                                                                          |
 | ------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -57,6 +61,18 @@
 | 岚海 · 海上风电场         | 跟随海上风场观察风机阵列、海缆和升压站，调节来流方向           | [wind-shelf.html](https://yinweinidongle.github.io/screen-picture-demo/wind-shelf.html)           |
 | 纵横 · 立体物流中心       | 跟随订单穿行立体货架，观察穿梭车、堆垛机和分拣线交接           | [cargo-grid.html](https://yinweinidongle.github.io/screen-picture-demo/cargo-grid.html)           |
 | 曜环 · 智慧体育场         | 控制场馆屋盖与灯光，查看座席热区、看台分区和散场人流           | [stadium.html](https://yinweinidongle.github.io/screen-picture-demo/stadium.html)                 |
+| 心源 · 数字心脏           | 放慢一次心跳，剖开心室追踪循环路径，随红细胞穿行微观血流。     | [pulse.html](https://yinweinidongle.github.io/screen-picture-demo/pulse.html)                     |
+| 熔境 · 火山观测站         | 沿熔岩河上溯火山口，切换热像与山体剖面，回看一次喷发。         | [caldera.html](https://yinweinidongle.github.io/screen-picture-demo/caldera.html)                 |
+| 奇点 · 黑洞引力实验室     | 转动观察轨道，看吸积盘怎样绕过暗影，追踪被弯折的光线。         | [singularity.html](https://yinweinidongle.github.io/screen-picture-demo/singularity.html)         |
+| 极境 · 冰川科考           | 从极光下的冰架潜入水下，重放冰缘崩解，测量冰厚变化。           | [floe.html](https://yinweinidongle.github.io/screen-picture-demo/floe.html)                       |
+| 回响 · 音乐厅声学实验室   | 选择座席，试听自己的音乐，比较不同吸声材料下的回声与频谱。     | [resonance.html](https://yinweinidongle.github.io/screen-picture-demo/resonance.html)             |
+| 折光 · 光学镜头实验室     | 分解镜筒和光圈叶片，追踪透镜折射，观察焦点和散景的改变。       | [optica.html](https://yinweinidongle.github.io/screen-picture-demo/optica.html)                   |
+| 凌峰 · 高山滑雪竞技       | 贴着雪面冲过旗门，切换第一视角，逐段比较两次滑行的线路和用时。 | [descent.html](https://yinweinidongle.github.io/screen-picture-demo/descent.html)                 |
+| 弦桥 · 跨海大桥           | 沿桥面穿越海峡，调节风和车流，查看主缆受力和桥跨振型。         | [span.html](https://yinweinidongle.github.io/screen-picture-demo/span.html)                       |
+| 遗珍 · 数字文物修复       | 在展柜灯下旋转器物，分离与拼合残片，近看釉面开片和修复痕迹。   | [relic.html](https://yinweinidongle.github.io/screen-picture-demo/relic.html)                     |
+| 森息 · 森林生态           | 从林冠降到溪水边，调节季节、时刻和风力，观察林下光照与生境。   | [canopy.html](https://yinweinidongle.github.io/screen-picture-demo/canopy.html)                   |
+| 经纬 · 数字织物实验室     | 捏起一角面料，改变风力与悬挂条件，从光泽褶皱放大到经纬组织。   | [selvedge.html](https://yinweinidongle.github.io/screen-picture-demo/selvedge.html)               |
+| 潮涌 · 订单簿数据艺术     | 在跳动的深度曲面间慢放逐笔成交，追踪限价委托与买卖队列。       | [orderflow.html](https://yinweinidongle.github.io/screen-picture-demo/orderflow.html)             |
 
 ### 01 / 智慧风电
 
@@ -181,6 +197,27 @@ WS 700 驶入 02 站台时，车速曲线与剩余距离随列车同步变化。
 | [29 · 纵横 · 立体物流中心](https://yinweinidongle.github.io/screen-picture-demo/cargo-grid.html)     | 自动仓储 · 穿梭车 · 订单追踪   | [GIF](docs/media/voyage/cargo-grid-demo.gif) · [高清图](assets/previews/cargo-grid.webp)   |
 | [30 · 曜环 · 智慧体育场](https://yinweinidongle.github.io/screen-picture-demo/stadium.html)          | 屋顶联动 · 座席分析 · 人流模拟 | [GIF](docs/media/voyage/stadium-demo.gif) · [高清图](assets/previews/stadium.webp)         |
 
+### 31—42 / 棱镜实验室
+
+[进入十二个场景](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism) · [操作指南与模拟源码](docs/screens/prism.md) · [下载离线合集](https://yinweinidongle.github.io/screen-picture-demo/prism-offline.zip)
+
+每个场景有五个机位。可从桥形示意图选择测点视角，沿林间小径切换观察位置，或用织物小样进入微距。手机上点两侧按钮展开详细图表。音乐厅需要主动点播放，导入的音频仅在当前浏览器中使用。
+
+| 场景                                                                                                | 交互                           | 实机演示                                                                                  |
+| --------------------------------------------------------------------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------- |
+| [31 · 心源 · 数字心脏](https://yinweinidongle.github.io/screen-picture-demo/pulse.html)             | 心腔剖面 · 搏动节律 · 微观血流 | [GIF](docs/media/prism/pulse-demo.gif) · [高清图](assets/previews/pulse.webp)             |
+| [32 · 熔境 · 火山观测站](https://yinweinidongle.github.io/screen-picture-demo/caldera.html)         | 熔岩流 · 火山剖面 · 地震波     | [GIF](docs/media/prism/caldera-demo.gif) · [高清图](assets/previews/caldera.webp)         |
+| [33 · 奇点 · 黑洞引力实验室](https://yinweinidongle.github.io/screen-picture-demo/singularity.html) | 引力透镜 · 吸积盘 · 光路实验   | [GIF](docs/media/prism/singularity-demo.gif) · [高清图](assets/previews/singularity.webp) |
+| [34 · 极境 · 冰川科考](https://yinweinidongle.github.io/screen-picture-demo/floe.html)              | 极光光幕 · 冰层剖面 · 崩解回放 | [GIF](docs/media/prism/floe-demo.gif) · [高清图](assets/previews/floe.webp)               |
+| [35 · 回响 · 音乐厅声学实验室](https://yinweinidongle.github.io/screen-picture-demo/resonance.html) | 空间声场 · 音乐导入 · 反射路径 | [GIF](docs/media/prism/resonance-demo.gif) · [高清图](assets/previews/resonance.webp)     |
+| [36 · 折光 · 光学镜头实验室](https://yinweinidongle.github.io/screen-picture-demo/optica.html)      | 镜组拆解 · 光路追踪 · 成像实验 | [GIF](docs/media/prism/optica-demo.gif) · [高清图](assets/previews/optica.webp)           |
+| [37 · 凌峰 · 高山滑雪竞技](https://yinweinidongle.github.io/screen-picture-demo/descent.html)       | 雪粉轨迹 · 双线对比 · 分段计时 | [GIF](docs/media/prism/descent-demo.gif) · [高清图](assets/previews/descent.webp)         |
+| [38 · 弦桥 · 跨海大桥](https://yinweinidongle.github.io/screen-picture-demo/span.html)              | 车流荷载 · 桥梁振型 · 应力着色 | [GIF](docs/media/prism/span-demo.gif) · [高清图](assets/previews/span.webp)               |
+| [39 · 遗珍 · 数字文物修复](https://yinweinidongle.github.io/screen-picture-demo/relic.html)         | 碎片拼合 · 微距釉色 · 修复对照 | [GIF](docs/media/prism/relic-demo.gif) · [高清图](assets/previews/relic.webp)             |
+| [40 · 森息 · 森林生态](https://yinweinidongle.github.io/screen-picture-demo/canopy.html)            | 林下光束 · 四季物候 · 溪流微观 | [GIF](docs/media/prism/canopy-demo.gif) · [高清图](assets/previews/canopy.webp)           |
+| [41 · 经纬 · 数字织物实验室](https://yinweinidongle.github.io/screen-picture-demo/selvedge.html)    | 布料力学 · 经纬组织 · 丝绸光泽 | [GIF](docs/media/prism/selvedge-demo.gif) · [高清图](assets/previews/selvedge.webp)       |
+| [42 · 潮涌 · 订单簿数据艺术](https://yinweinidongle.github.io/screen-picture-demo/orderflow.html)   | 深度地形 · 逐笔回放 · 订单撮合 | [GIF](docs/media/prism/orderflow-demo.gif) · [高清图](assets/previews/orderflow.webp)     |
+
 ## 本地开发
 
 需要 **Node.js 22+** 和 **Python 3.10+**。CI 使用 Node.js 24、Python 3.13；依赖版本保存在 `package-lock.json` 和 `requirements.txt`。
@@ -197,7 +234,8 @@ npm run dev
 
 ```bash
 npm run build        # dist/ 网站 + dist/standalone/ 离线单文件 + 源码 ZIP
-npm run export:voyage # 十二个新场景和独立首页打包为 dist/voyage-offline.zip
+npm run export:voyage # 全景巡航与独立首页打包为 dist/voyage-offline.zip
+npm run export:prism  # 棱镜实验室与独立首页打包为 dist/prism-offline.zip
 npm start            # 只预览已生成的 dist/，本机 5173 端口
 npm run check        # JS 语法和大屏注册配置
 npm test             # 构建契约与预览服务测试
@@ -215,7 +253,8 @@ config/screens.json       大屏注册表：Home 卡片、入口、标签、尺�
 src/home/                 展厅模板、卡片模板、样式和预览管理
 src/screens/<id>/         各大屏 template.html / styles.css / app.js / model.js
 src/shared/runtime.js     舞台适配与清理回调
-src/shared/voyage/        全景巡航的手势、相机、批量建模、着色器和图表
+src/shared/voyage/        三维场景共用的手势、相机、批量建模、着色器和图表
+src/shared/prism/         棱镜实验室共用的曲面、交互控件、移动界面与 SVG 流光
 assets/                   本地依赖、地图、纹理、模型和预览；附来源清单
 scripts/                  确定性构建、预览服务和新增大屏生成器
 tests/                    构建、HTTP 服务与浏览器交互检查
@@ -233,4 +272,4 @@ PR 自动运行构建、格式、单元测试和 Chromium 交互检查；合并 
 
 原创代码、程序化几何和工厂网格采用 **[MIT](LICENSE)**。地图和地形来自 Natural Earth 公共领域数据。Solar System Scope 的地球贴图和 Arion Digital 的 Aventador 模型采用 CC BY 4.0。风洞影棚 HDRI 采用 CC0，生成的美术素材及第三方软件各自保留许可。[素材声明](THIRD_PARTY_NOTICES.md) · [来源清单](assets/manifest.json) · [重建方法](docs/assets.md)
 
-所有统计和设备控制均为演示。参考图重建案例中，不可见结构与尺寸为示意。总装车间使用原项目的车身和底盘 GLB 及工位运动程序。全景巡航支持桌面与手机，窄屏时数据面板改为侧栏。早期大屏按固定设计比例适配窗口，建议横屏浏览。
+所有统计和设备控制均为演示。参考图重建案例中，不可见结构与尺寸为示意。总装车间使用原项目的车身和底盘 GLB 及工位运动程序。全景巡航和棱镜实验室支持桌面与手机，窄屏时数据面板改为侧栏。早期大屏按固定设计比例适配窗口，建议横屏浏览。

@@ -1,0 +1,29 @@
+VIZ / LAB — Prism collection
+
+The procedural three-dimensional models, shaders, icon paths, diagrams and dashboard logic in the collection are original work by VIZ / LAB contributors, distributed under the project MIT license. Browser recordings include the associated visual resources. Three.js and Chakra Petch Medium retain their MIT and SIL Open Font License notices.
+
+Pulse is an educational illustration with synthetic timing, cavity geometry and ECG curves. The basic circulation and contraction sequence follows the US National Heart, Lung, and Blood Institute's “How the Heart Works” (https://www.nhlbi.nih.gov/health/heart/blood-flow and https://www.nhlbi.nih.gov/health/heart/heart-beats). No patient data or medical illustrations are included.
+
+Caldera reuses the local CC0 Rock Face 03 (assets/art/hydro-rock.webp, Dario Barresi and Rico Cilliers), documented in hydro-works-assets.txt, https://polyhaven.com/a/rock_face_03. Topography, ash density, eruption and traces are synthetic.
+
+Singularity uses a simplified inverse-radius ray integration, with a stylized emission model and original procedural starfield. NASA Science’s Anatomy of a Black Hole (https://science.nasa.gov/universe/black-holes/anatomy/) is a conceptual reference for the appearance of the disk, shadow, photon rings and Doppler beaming. No NASA artwork is included.
+
+Floe uses generated meshes, a procedural auroral sky, simulated calving and an illustrative, non-geographic measurement transect. No survey data or captured ice imagery.
+
+Resonance uses an original 12-second synthesized plucked motif, a rectangular image-source approximation, illustrative absorption coefficients and a four-delay reverb. A selected local audio file is played in the browser and never included in exports. No recordings or scores are bundled.
+
+References for the simplified classroom models include the Sabine equation (https://w1.mtsu.edu/faculty/wroberts/teaching/reverb_3.php) and Snell’s law (https://hyperphysics.phy-astr.gsu.edu/hbase/geoopt/refr.html). Optica's six lens groups, test frame, scale and engravings are original and are not a commercial lens prescription.
+
+Descent is an original fictitious alpine course with two synthetic runs, a procedurally rigged skier and moving cameras. No athlete likeness or broadcast footage is used.
+
+Span is a fictitious bridge. Geometry, illustrative relative loading, amplified displacement modes and traffic are presentation models only. The horizon and sunset are procedural. No bridge operation or real measurements are represented.
+
+Relic is an imaginary celadon vessel, freely modeled for study. Hand-coded ornamental bands, a periodic Voronoi fracture simulation and a procedural craquelure shader are used. It is not a scan of a museum object or documentation of a real conservation procedure.
+
+Canopy reuses the local CC0 Rock Face 03 listed above. The creek, forest topology, sun shafts, understory, weather and survey readings are procedural. The branch texture file and other generated UI artwork are listed separately.
+
+Selvedge uses a procedural particle cloth solver, a generated weave shader and four illustrative material presets. The fabric is generated locally. The model is an interactive approximation, not a validated stress test.
+
+Orderflow replays a deterministic fictitious market, with price and time priority on integer quantities. The price points, orders, fills, timestamps and instrument label are synthetic. No real quotes, broker links, account data or trading facilities are present.
+
+Five generated visual resources are separate from the code license. assets/art/prism/resonance.webp, span.webp, relic.webp and selvedge.webp decorate the console, header or panels. canopy.webp is a branch cutout. Their generation instructions are recorded in docs/licensing/prism-prompts.txt. The artwork is decorative and contains no telemetry, navigation text or charts.

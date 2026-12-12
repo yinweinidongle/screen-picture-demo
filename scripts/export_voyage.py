@@ -1,16 +1,19 @@
-"""Build only the Voyage gallery, with self-contained screens and local credits."""
+"""Export a single gallery with self-contained screens and local credits."""
+
+import argparse
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from buildlib import Builder, ROOT, is_voyage, load_registry
+from buildlib import Builder, ROOT, is_prism, is_voyage, load_registry
 
 
-def export(output, standalone=None):
-    entries = [e for e in load_registry() if is_voyage(e)]
+def export(output, standalone=None, *, series="voyage"):
+    matches = {"voyage": is_voyage, "prism": is_prism}[series]
+    entries = [e for e in load_registry() if matches(e)]
     if not entries:
-        raise ValueError("No Voyage screens were registered")
+        raise ValueError(f"No {series} screens were registered")
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as folder:
@@ -24,15 +27,19 @@ def export(output, standalone=None):
         for entry in entries:
             name = entry["id"] + ".html"
             files[name] = (standalone or src) / name
-        for name in [
-            "voyage-assets.txt",
+        credits = [
+            f"{series}-assets.txt",
             "chakra-petch-OFL.txt",
             "three-webgpu-MIT.txt",
-            "falcon-flight-assets.txt",
-        ]:
+        ]
+        if series == "prism":
+            credits += ["prism-prompts.txt", "hydro-works-assets.txt"]
+        else:
+            credits.append("falcon-flight-assets.txt")
+        for name in credits:
             files["credits/" + name] = ROOT / "docs/licensing" / name
-        files["README.txt"] = ROOT / "docs/screens/voyage-offline.txt"
-        archive = src / "voyage.zip"
+        files["README.txt"] = ROOT / f"docs/screens/{series}-offline.txt"
+        archive = src / f"{series}.zip"
         with ZipFile(archive, "w") as stream:
             for name, path in files.items():
                 info = ZipInfo(name, (2026, 1, 1, 0, 0, 0))
@@ -44,4 +51,7 @@ def export(output, standalone=None):
 
 
 if __name__ == "__main__":
-    export(ROOT / "dist/voyage-offline.zip")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--series", choices=["voyage", "prism"], default="voyage")
+    series = parser.parse_args().series
+    export(ROOT / f"dist/{series}-offline.zip", series=series)

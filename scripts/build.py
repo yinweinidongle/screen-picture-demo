@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse, json, shutil
 from buildlib import ROOT, Builder, load_registry, digest
 from archive import archive
-from export_voyage import export as export_voyage
+from export_voyage import export as export_gallery
 
 
 def build(target="all", mode="all", out=None):
@@ -59,7 +59,10 @@ def build(target="all", mode="all", out=None):
             shutil.copy2(ROOT / name, output / name)
     (output / ".nojekyll").touch()
     if target == "all" and mode in ("standalone", "all"):
-        export_voyage(output / "voyage-offline.zip", output / "standalone")
+        for series in ("voyage", "prism"):
+            export_gallery(
+                output / f"{series}-offline.zip", output / "standalone", series=series
+            )
     if target == "all" and mode == "all":
         archive(output / "screen-picture-source.zip")
     manifest = {

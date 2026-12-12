@@ -17,7 +17,7 @@ function shell(c) {
  <div class="stamp"><i></i><span>演示</span><time></time></div>
  ${c.tools || ''}${button('play', 'pause', '暂停模拟')}${button('hide', 'hide', '沉浸模式')}${button('full', 'expand', '进入全屏')}
  </div></header>
- <div class="markers"></div>
+ <div class="markers"></div>${c.overlay ? '<div class="scenic">' + c.overlay + '</div>' : ''}
  <div class="desk">
    <aside class="left" id="panel-L" aria-label="${leftName}">${c.left || ''}${close}</aside>
    <aside class="right" id="panel-R" aria-label="${rightName}">${c.right || ''}${close}</aside>
@@ -188,6 +188,7 @@ export function boot(c) {
     offset = input.clone(),
     pointers = new Map();
   let hand = null,
+    capture = null,
     pinch = 0,
     click = true;
   function invalidate() {
@@ -310,6 +311,17 @@ export function boot(c) {
     const [a, b] = pointers.values();
     return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
   }
+  function rayAt(e) {
+    const box = canvas.getBoundingClientRect();
+    ray.setFromCamera(
+      {
+        x: (2 * (e.clientX - box.x)) / box.width - 1,
+        y: 1 - (2 * (e.clientY - box.y)) / box.height,
+      },
+      cam,
+    );
+    return ray;
+  }
   listen(world, 'pointerdown', (e) => {
     if (e.button !== 0 || !stage) return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -317,10 +329,27 @@ export function boot(c) {
     hand = { x: e.clientX, y: e.clientY };
     click = pointers.size === 1;
     pinch = span();
+    if (capture) {
+      capture.end?.();
+      capture = null;
+    }
+    if (click && stage.drag) {
+      capture = stage.drag(rayAt(e), s, e);
+      if (capture) {
+        s.tour = false;
+        click = false;
+        refresh();
+      }
+    }
   });
   listen(world, 'pointermove', (e) => {
     if (!hand || !pointers.has(e.pointerId)) return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (capture) {
+      capture.move(rayAt(e), e);
+      refresh();
+      return;
+    }
     const dx = e.clientX - hand.x,
       dy = e.clientY - hand.y;
     if (click && Math.abs(dx) + Math.abs(dy) < 4) return;
@@ -341,16 +370,13 @@ export function boot(c) {
   function release(e) {
     if (!pointers.has(e.pointerId)) return;
     pointers.delete(e.pointerId);
+    if (capture) {
+      capture.end?.();
+      capture = null;
+      refresh();
+    }
     if (click && hand && stage?.pick && e.type === 'pointerup') {
-      const box = canvas.getBoundingClientRect();
-      ray.setFromCamera(
-        {
-          x: (2 * (e.clientX - box.x)) / box.width - 1,
-          y: 1 - (2 * (e.clientY - box.y)) / box.height,
-        },
-        cam,
-      );
-      const cmd = stage.pick(ray, s);
+      const cmd = stage.pick(rayAt(e), s);
       if (cmd) act(cmd);
     }
     hand = pointers.size ? [...pointers.values()][0] : null;
@@ -392,8 +418,16 @@ export function boot(c) {
   const markers = new Map(),
     pt = new T.Vector3(),
     placed = [];
+  let reserved;
   function labels(items) {
     placed.length = 0;
+    // World pins sit above their anchor. Cache the controls' bounds so that
+    // rotating the camera does not force DOM measurements on every frame.
+    if (s.compact && items.length && c.reservedForControls && !reserved) {
+      reserved = Array.from(root.querySelectorAll(c.reservedForControls), (el) =>
+        el.getBoundingClientRect(),
+      ).filter((r) => r.width && r.height);
+    }
     for (const [k, el] of markers) if (!items.some((item) => item.id === k)) el.hidden = true;
     const width = world.clientWidth,
       height = world.clientHeight;
@@ -417,6 +451,9 @@ export function boot(c) {
         x > width - edge ||
         y < height * 0.128 ||
         y > height * 0.77 ||
+        reserved?.some(
+          (r) => x + 78 > r.left && x - 78 < r.right && y - 14 > r.top && y - 61 < r.bottom,
+        ) ||
         placed.some(([a, b]) => Math.abs(x - a) < 126 && Math.abs(y - b) < 44)
       ) {
         el.hidden = true;
@@ -475,14 +512,16 @@ export function boot(c) {
     if (display) {
       fitBuffer(w, h);
     }
+    reserved = null;
     s.compact = narrow.matches;
+    if (c.layout) root.dataset.compact = String(s.compact);
     if (!s.compact) s.drawer = '';
     if (stage) stage.resizeUI?.(ui);
     refresh();
   }
   let activeDrawer;
   const background = root.querySelectorAll(
-    '.world,header,.markers,.float-tools,.focus-note,.transport,.view-tools',
+    '.world,header,.markers,.float-tools,.focus-note,.transport,.view-tools,.scenic',
   );
   function updateDrawer() {
     if (s.drawer === activeDrawer) return;
@@ -508,6 +547,8 @@ export function boot(c) {
       actions.get('drawer:' + before)[0].focus({ preventScroll: true });
   }
   function dashboard(m) {
+    if (root.dataset.view !== String(s.view) || root.dataset.hide !== String(s.immersive))
+      reserved = null;
     const attributes = {
       view: s.view,
       paused: s.paused,
@@ -543,6 +584,7 @@ export function boot(c) {
       if (s.tour && (tourAge += dt) > (c.tourTime ?? 7.5)) go((s.view + 1) % c.views.length, true);
     }
     const m = c.sample(s);
+    c.animate?.(s, m, ui, dt);
     if (clockDirty || real - prevPanel > 0.12 || first) {
       clockDirty = false;
       prevPanel = real;
@@ -577,8 +619,17 @@ export function boot(c) {
         }
         if (k >= 1) travelling = false;
       }
+      stage.constrain?.(pose, s, m);
       current = pose;
       cameraState(cam, pose, stage.clip?.(s, m, pose));
+      // Shift the principal point for an off-centre observatory or instrument
+      // console. Picking and world-space labels use the same projection.
+      if (c.layout) {
+        const [x, y] = c.layout(s, cam.aspect, world.clientWidth, world.clientHeight);
+        cam.projectionMatrix.elements[8] -= 2 * x;
+        cam.projectionMatrix.elements[9] -= 2 * y;
+        cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+      }
       display.info.reset();
       const moving = stage.frame(s, m, dt, pose);
       lensFx.render(scene, cam, weight);
@@ -647,6 +698,7 @@ export function boot(c) {
     destroyed = true;
     cancelAnimationFrame(frame);
     controller.abort();
+    c.dispose?.();
     stop3d();
   });
   listen(window, 'resize', size);

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 const root = new URL('../', import.meta.url);
-const presets = {
+const voyagePresets = {
   tideport: {
     1: 'night',
     2: 'night+progress=16',
@@ -57,6 +57,25 @@ const presets = {
   stadium: {},
 };
 const args = process.argv.slice(2);
+const prism = args[0] === '--prism';
+if (prism) args.shift();
+const series = prism ? 'prism' : 'voyage';
+const presets = prism
+  ? {
+      pulse: {},
+      caldera: {},
+      singularity: {},
+      floe: { 2: 'phase=11.7', 3: 'day:1' },
+      resonance: {},
+      optica: {},
+      descent: { 1: 'timepoint=14.2', 2: 'timepoint=17.8', 3: 'ghost', 4: 'timepoint=23.1' },
+      span: { 2: 'night', 3: 'night' },
+      relic: {},
+      canopy: {},
+      selvedge: {},
+      orderflow: {},
+    }
+  : voyagePresets;
 const galleryOnly = args.length === 1 && args[0] === '--gallery';
 const selected = galleryOnly ? [] : args.length ? [...new Set(args)] : Object.keys(presets);
 for (const id of selected) assert.ok(Object.hasOwn(presets, id), 'Unknown scene ' + id);
@@ -144,7 +163,10 @@ async function render(browser, id) {
       assert.equal(await main.getAttribute('data-failed'), null);
       if (width === 1920) cover = await encode(page, [await page.screenshot()], 'single', 0.902);
       await page.addStyleTag({ content: '[data-hide=true] .exit{display:none}' });
-      await action(page, 'hide');
+      // Keep the asymmetric camera projection used by the visible dashboard.
+      if (prism)
+        await page.addStyleTag({ content: 'main>:not(.world){visibility:hidden!important}' });
+      else await action(page, 'hide');
       const count = await page.locator('nav .view').count();
       assert.equal(count, 5);
       for (let v = 0; v < count; v++) {
@@ -157,6 +179,66 @@ async function render(browser, id) {
     } finally {
       await page.close();
     }
+  }
+}
+// Include the live controls on phone captures in both orientations.
+async function phoneSheet(browser, ids, width, height, cols) {
+  const gap = 12;
+  const output = await browser.newPage({ offline: true });
+  const page = await browser.newPage({
+    viewport: { width, height },
+    hasTouch: true,
+    deviceScaleFactor: 1,
+    offline: true,
+    reducedMotion: 'reduce',
+  });
+  const issues = [];
+  page.on('pageerror', (e) => issues.push(e.message));
+  page.on('console', (m) => {
+    if (m.type() === 'error') issues.push(m.text().slice(0, 320));
+  });
+  try {
+    const canvas = await output.evaluateHandle(
+      ({ width, height, gap, cols, rows }) => {
+        const el = document.createElement('canvas');
+        el.width = (width + gap) * cols + gap;
+        el.height = (height + gap) * rows + gap;
+        const ctx = el.getContext('2d');
+        ctx.fillStyle = '#060e16';
+        ctx.fillRect(0, 0, el.width, el.height);
+        return el;
+      },
+      { width, height, gap, cols, rows: Math.ceil(ids.length / cols) },
+    );
+    for (const [i, id] of ids.entries()) {
+      await page.goto(new URL('dist/standalone/' + id + '.html', root).href);
+      await page.waitForSelector('main[data-renderer]', { timeout: 45000 });
+      await page.evaluate(() => document.fonts.ready);
+      await settle(page);
+      assert.equal(await page.locator('main').getAttribute('data-renderer'), 'webgl', id);
+      assert.equal(await page.locator('nav .view:visible').count(), 5);
+      assert.deepEqual(issues, []);
+      const frame = await page.screenshot();
+      await canvas.evaluate(
+        async (el, { src, x, y }) => {
+          const img = new Image();
+          img.src = 'data:image/png;base64,' + src;
+          await img.decode();
+          el.getContext('2d').drawImage(img, x, y);
+        },
+        {
+          src: frame.toString('base64'),
+          x: gap + (i % cols) * (width + gap),
+          y: gap + Math.floor(i / cols) * (height + gap),
+        },
+      );
+    }
+    const sheet = await canvas.evaluate((el) => el.toDataURL('image/webp', 0.937));
+    assert.ok(sheet.startsWith('data:image/webp;base64,'));
+    return Buffer.from(sheet.split(',')[1], 'base64');
+  } finally {
+    await page.close();
+    await output.close();
   }
 }
 // Run after the updated covers have been built into the offline Home page.
@@ -179,7 +261,7 @@ async function gallery(browser) {
         }),
       );
     });
-    const cards = page.locator('.screen-card[data-series="voyage"]');
+    const cards = page.locator('.screen-card[data-series="' + series + '"]');
     const ids = await cards.evaluateAll((nodes) => nodes.map((n) => n.dataset.page.slice(0, -5)));
     assert.deepEqual(ids, Object.keys(presets), 'Rebuild Home and check the order of the presets');
     const embedded = await cards
@@ -218,7 +300,7 @@ async function gallery(browser) {
       return canvas.toDataURL('image/webp', 0.941);
     });
     assert.ok(sheet.startsWith('data:image/webp;base64,'));
-    output.set('voyage/overview.webp', Buffer.from(sheet.split(',')[1], 'base64'));
+    output.set(series + '/overview.webp', Buffer.from(sheet.split(',')[1], 'base64'));
     for (const [width, height, name] of [
       [1280, 840, 'home-preview.png'],
       [390, 844, 'home-mobile-preview.png'],
@@ -227,6 +309,10 @@ async function gallery(browser) {
       await settle(page);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       output.set(name, await page.screenshot({ fullPage: true, animations: 'disabled' }));
+    }
+    if (prism) {
+      output.set('prism/portrait.webp', await phoneSheet(browser, ids, 390, 844, 6));
+      output.set('prism/landscape.webp', await phoneSheet(browser, ids, 844, 390, 3));
     }
     for (const [name, bytes] of output) {
       await writeFile(new URL('docs/media/' + name, root), bytes);
