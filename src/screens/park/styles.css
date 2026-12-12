@@ -199,6 +199,8 @@
   .ob-security-top strong {
     font-size: 40px;
   }
+}
+@media (min-width: 1401px) {
   .ob-right .ob-panel:last-child .ob-task {
     padding: 5px 0;
   }

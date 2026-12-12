@@ -1738,6 +1738,20 @@ button:active:not(:disabled) {
     font-size: 10px;
   }
 }
+/* Keep three instrument rows inside the fixed-height desktop layout even
+   when the platform's CJK font has taller default line boxes. */
+@media (min-width: 1401px) and (max-height: 1140px) {
+  .ob-side .ob-panel {
+    padding-block: 16px;
+  }
+  .ob-side .ob-panel-heading {
+    margin-bottom: 10px;
+  }
+  .ob-side .ob-bars {
+    gap: 7px;
+    line-height: 1.25;
+  }
+}
 @media (max-width: 1400px) {
   .ob-app {
     height: auto;
