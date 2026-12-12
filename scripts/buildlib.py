@@ -80,6 +80,11 @@ def is_voyage(entry):
     return "/*__VOYAGE_CSS__*/" in template.read_text()
 
 
+def is_prism(entry):
+    template = ROOT / "src/screens" / entry["id"] / "template.html"
+    return "/*__PRISM_CSS__*/" in template.read_text()
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -306,9 +311,13 @@ class Builder:
                 f"assets/art/astra/{entry['id']}-header.png", 94
             )
         extra_notices = []
-        if "/*__VOYAGE_CSS__*/" in content:
+        prism = "/*__PRISM_CSS__*/" in content
+        if "/*__VOYAGE_CSS__*/" in content or prism:
             folder = ROOT / "src/shared/voyage"
-            replacements["/*__VOYAGE_CSS__*/"] = (folder / "deck.css").read_text()
+            style = (folder / "deck.css").read_text()
+            if prism:
+                style += "\n" + (ROOT / "src/shared/prism/controls.css").read_text()
+            replacements["/*__PRISM_CSS__*/" if prism else "/*__VOYAGE_CSS__*/"] = style
             font = safe_path("assets/fonts/chakra-petch-medium.ttf")
             replacements["/*__VOYAGE_FONT__*/"] = self.resource(
                 font.read_bytes(), font.stem, "ttf", "font/ttf"
@@ -319,9 +328,20 @@ class Builder:
             extra_notices.extend(
                 [
                     "docs/licensing/chakra-petch-OFL.txt",
-                    "docs/licensing/voyage-assets.txt",
+                    (
+                        "docs/licensing/prism-assets.txt"
+                        if prism
+                        else "docs/licensing/voyage-assets.txt"
+                    ),
                 ]
             )
+            if (
+                "/*__PRISM_ART__*/" in content
+                or "/*__PRISM_ART__*/" in (source / "styles.css").read_text()
+            ):
+                replacements["/*__PRISM_ART__*/"] = self.image(
+                    f"assets/art/prism/{entry['id']}.webp"
+                )
         if "/*__FALCON_FONT__*/" in content:
             font = safe_path("assets/fonts/chakra-petch-medium.ttf")
             replacements["/*__FALCON_FONT__*/"] = self.resource(
@@ -586,13 +606,16 @@ class Builder:
         card = (ROOT / "src/home/card.html").read_text()
         cards = []
         voyage_count = 0
+        prism_count = 0
         for i, entry in enumerate(entries, 1):
             voyage = is_voyage(entry)
             voyage_count += int(voyage)
+            prism = is_prism(entry)
+            prism_count += int(prism)
             values = {
                 **entry,
                 "index": str(i).zfill(2),
-                "series": "voyage" if voyage else "",
+                "series": "voyage" if voyage else "prism" if prism else "",
                 "entry": entry["id"] + ".html",
                 "image": self.image(entry["preview"]),
             }
@@ -617,6 +640,10 @@ class Builder:
         if 0 < voyage_count < len(entries):
             filters += (
                 '<button data-filter="voyage" aria-pressed="false">全景巡航</button>'
+            )
+        if 0 < prism_count < len(entries):
+            filters += (
+                '<button data-filter="prism" aria-pressed="false">棱镜实验室</button>'
             )
         content = (
             content.replace("<!--__SCREEN_CARDS__-->", "\n".join(cards))
@@ -652,5 +679,9 @@ class Builder:
                     "docs/licensing/voyage-assets.txt",
                 ]
             )
+        if prism_count:
+            if not voyage_count:
+                notices.append("docs/licensing/chakra-petch-OFL.txt")
+            notices.append("docs/licensing/prism-assets.txt")
         self.finish("home.html", content, notices)
         shutil.copyfile(self.out / "home.html", self.out / "index.html")

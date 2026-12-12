@@ -25,6 +25,8 @@
     "test:browser": "playwright test",
     "export:voyage": "node scripts/tasks.mjs export-voyage",
     "capture:voyage": "node scripts/capture-voyage.mjs",
+    "capture:prism": "node scripts/capture-voyage.mjs --prism",
+    "export:prism": "node scripts/tasks.mjs export-prism",
     "format": "prettier --write src config scripts tests docs *.md .github package.json playwright.config.mjs .prettierrc.json && node scripts/tasks.mjs format-python",
     "format:check": "prettier --check src config scripts tests docs *.md .github package.json playwright.config.mjs .prettierrc.json && node scripts/tasks.mjs format-python --check",
     "new:screen": "node scripts/new-screen.mjs"

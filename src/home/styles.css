@@ -646,20 +646,37 @@ footer > a:last-child:hover {
     scroll-behavior: auto !important;
   }
 }
-/* Keep the category bar usable after the fifth, cross-category collection is added. */
+/* Keep series choices in reach next to the subject filters. */
+.filters button[data-filter='prism']:not([aria-pressed='true']) {
+  color: #c4b4ec;
+}
 .filters button[data-filter='voyage']:not([aria-pressed='true']) {
   color: #8cdbce;
 }
-@media (min-width: 761px) and (max-width: 930px) {
+@media (min-width: 761px) and (max-width: 1070px) {
   .filters button {
     padding-inline: 9px;
   }
 }
-@media (max-width: 420px) {
+@media (min-width: 761px) and (max-width: 850px) {
+  .filters button {
+    padding-inline: 5px;
+  }
+  .collection-heading > div:first-child {
+    gap: 9px;
+  }
+}
+@media (max-width: 496px) {
   .filters {
-    gap: 1px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .filters:not(:has(button:nth-child(5))) {
+    grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
   }
   .filters button {
-    padding-inline: 2px;
+    padding: 0.67rem 1px;
+    font-size: 11px;
   }
 }

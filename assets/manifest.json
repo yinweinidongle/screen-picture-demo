@@ -1083,6 +1083,233 @@
       "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
       "status": "composite",
       "sha256": "8c2dbb3cf75d5febeb861d336471956bdf480b0342c5ef12ef739f7dcac3e134"
+    },
+    {
+      "path": "assets/art/prism/resonance.webp",
+      "source": "OpenAI ImageGen. Prompt and preparation in docs/licensing/prism-prompts.txt",
+      "license": "Generated artwork, separate from code MIT",
+      "status": "generated",
+      "sha256": "9c694a544de63377514a470a49407448c9ff4454d1e62027fd9ce3805fc5ad0c"
+    },
+    {
+      "path": "assets/art/prism/span.webp",
+      "source": "OpenAI ImageGen. Prompt and preparation in docs/licensing/prism-prompts.txt",
+      "license": "Generated artwork, separate from code MIT",
+      "status": "generated",
+      "sha256": "39cb7ce8ee5c177089d8331df2bbb02d3086ddc137d60d40b02cddb966b14257"
+    },
+    {
+      "path": "assets/art/prism/relic.webp",
+      "source": "OpenAI ImageGen. Prompt and preparation in docs/licensing/prism-prompts.txt",
+      "license": "Generated artwork, separate from code MIT",
+      "status": "generated",
+      "sha256": "ce8a4ce2d82e44e3550d766c35f3a4db355f1332bfb914386b24b91061b95b87"
+    },
+    {
+      "path": "assets/art/prism/canopy.webp",
+      "source": "OpenAI ImageGen. Prompt and preparation in docs/licensing/prism-prompts.txt",
+      "license": "Generated artwork, separate from code MIT",
+      "status": "generated",
+      "sha256": "7ab014bfa67c2f9b1d12383b59cd0300609b11737b18f1c2e30241fbb438758b"
+    },
+    {
+      "path": "assets/art/prism/selvedge.webp",
+      "source": "OpenAI ImageGen. Prompt and preparation in docs/licensing/prism-prompts.txt",
+      "license": "Generated artwork, separate from code MIT",
+      "status": "generated",
+      "sha256": "068d38b6c6f34afbaca28964749a137ac2b4465af31c822d7847adeebfab3cef"
+    },
+    {
+      "path": "assets/previews/pulse.webp",
+      "source": "Gallery preview of the CARDIAC CYCLE WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "9c8a9c641c15add265148283ff961b82c1995f689236eb5bf8fb999cd3850644"
+    },
+    {
+      "path": "assets/art/pulse-views.webp",
+      "source": "Landscape and portrait browser captures of the five pulse views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "86ec40f50eff62364b5632fcd6b1b308babacc96dbbe05ecf7f2c970a7f66dfa"
+    },
+    {
+      "path": "assets/previews/caldera.webp",
+      "source": "Gallery preview of the CALDERA WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "13c90fb7fa609afc81f9531f2ffc56639e05258c9daf600901741f1e7a4227b5"
+    },
+    {
+      "path": "assets/art/caldera-views.webp",
+      "source": "Landscape and portrait browser captures of the five caldera views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "74b3a703a4d81990d5b448ad16e639093a4a8960385f92c66db9fdf11a173f40"
+    },
+    {
+      "path": "assets/previews/singularity.webp",
+      "source": "Gallery preview of the SINGULARITY WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "b578c5b0cc23e997c49fc369eaef1a38099bc13f51c167a80d929eb3652b9a14"
+    },
+    {
+      "path": "assets/art/singularity-views.webp",
+      "source": "Landscape and portrait browser captures of the five singularity views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "16e482cbb857cf5d20b6b71b6f46cfd26b7584eaf9742df3317b4ca690e31379"
+    },
+    {
+      "path": "assets/previews/floe.webp",
+      "source": "Gallery preview of the POLAR SURVEY WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "5a02c4eb53f30bcc5c4a66946f5338d170c4117f2229aa7cab288e8d54311119"
+    },
+    {
+      "path": "assets/art/floe-views.webp",
+      "source": "Landscape and portrait browser captures of the five floe views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "995654ac51c8c0fbdaa6a24dff15ca3466b6c56bbc14a26dfad79907e600d04f"
+    },
+    {
+      "path": "assets/previews/resonance.webp",
+      "source": "Gallery preview of the RESONANCE WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "e623511fa8c9e56df1d79a91df83980d7ea9043dfaece5ac0051e21384ad5489"
+    },
+    {
+      "path": "assets/art/resonance-views.webp",
+      "source": "Landscape and portrait browser captures of the five resonance views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "f22233cf64a021a7b53abef3a9d40917c7160585eef07b346d4a15317c46d325"
+    },
+    {
+      "path": "assets/previews/optica.webp",
+      "source": "Gallery preview of the OPTICAL BENCH WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "cc51331e7a7181d578ab93724caf936814e87ee96645301845b58e602357a679"
+    },
+    {
+      "path": "assets/art/optica-views.webp",
+      "source": "Landscape and portrait browser captures of the five optica views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "03ca0e837dbc8fb24d1b863031a05e130aa891ec3ad6b7d08c4fb954026fa6a5"
+    },
+    {
+      "path": "assets/previews/descent.webp",
+      "source": "Gallery preview of the ALPINE RACE WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "c9115b6eb47e609d07d58c199b7ba21ba969fe154718cbe185b0a6900155b6ce"
+    },
+    {
+      "path": "assets/art/descent-views.webp",
+      "source": "Landscape and portrait browser captures of the five descent views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "f02ced937deda26eae4f3cca3f587b5948b458be82406c185998a3a727cded7b"
+    },
+    {
+      "path": "assets/previews/span.webp",
+      "source": "Gallery preview of the SEA CROSSING WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "e1e3e0021b9935e37fbfc35b4cb1e350999163cff95a90f98571c0d3504e429e"
+    },
+    {
+      "path": "assets/art/span-views.webp",
+      "source": "Landscape and portrait browser captures of the five span views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "610d0e82cf7906809106df8349981866cc648e5f8bc212c24e37b9f0de1e78d0"
+    },
+    {
+      "path": "assets/previews/relic.webp",
+      "source": "Gallery preview of the CONSERVATION WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "e2b05a24eab15b730872f44707db2ddac265d9ef687620ba1463f0fefbdc3f1c"
+    },
+    {
+      "path": "assets/art/relic-views.webp",
+      "source": "Landscape and portrait browser captures of the five relic views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "d56c0e60d511bd147f0dc9f82f80db95e3bc42bec3df9dcb2ca7d08dbea9ad09"
+    },
+    {
+      "path": "assets/previews/canopy.webp",
+      "source": "Gallery preview of the FOREST FIELD NOTES WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "6982b958e7dad8e52ad743df59039f8b144fa598ebaf0f69ecd73d6694ab7871"
+    },
+    {
+      "path": "assets/art/canopy-views.webp",
+      "source": "Landscape and portrait browser captures of the five canopy views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "54116db478084e97284838a3ab33dd20f6bb6eddafbf64de19f1784d00ff4912"
+    },
+    {
+      "path": "assets/previews/selvedge.webp",
+      "source": "Gallery preview of the TEXTILE ATELIER WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "5161e03132cc93bc839de3203b8e728c3cf2826945b446dd98dad84176825840"
+    },
+    {
+      "path": "assets/art/selvedge-views.webp",
+      "source": "Landscape and portrait browser captures of the five selvedge views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "7b4e6cb4255bf0d2790020d9e9bc816174df6642d8cbebc332e7324e672007ee"
+    },
+    {
+      "path": "assets/previews/orderflow.webp",
+      "source": "Gallery preview of the ORDER FLOW WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "5cb472b6b0bd212e9fb996c7c0ea7dc1c21f925d295ab43886cf976a93453e86"
+    },
+    {
+      "path": "assets/art/orderflow-views.webp",
+      "source": "Landscape and portrait browser captures of the five orderflow views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/prism-assets.txt",
+      "status": "composite",
+      "sha256": "afd87a404cbb5956aad3b0a960a5ac75d22d36d313fec3bab22290d9db1f8e20"
     }
   ]
 }

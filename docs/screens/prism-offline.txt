@@ -1,0 +1,29 @@
+棱镜实验室  /  VIZ LAB
+
+解压后双击 home.html。每张卡片可预览，点击「进入大屏」打开交互页面。点击大屏左上角的标志返回展厅。
+保留这些 HTML 文件的相对位置。单个场景也可独立打开，无需联网。
+
+试试把「心源」的节律圆盘拖到收缩期，沿「森息」右侧的林间小径走到萤火，
+或在「经纬」中捏住布面拖拽。「回响」需手动开启声音。选取的音频只在当前浏览器内播放。
+所有读数为演示数据，请勿用于医疗、工程或金融决策。
+
+数字 1 至 5 切换视角，H 切换沉浸模式，R 复位镜头，空格暂停或播放。手机两侧的按钮展开图表。
+若系统开启了减少动态效果，场景默认暂停。选择播放后即可运行动画。
+完整三维交互需要 WebGL 2。显示「静态预览」时，可切换五个固定机位，图表仍可操作。
+
+Prism  /  VIZ LAB
+
+Extract all files together and open home.html. Select a card or open its HTML directly.
+Select the upper-left logo to return to the gallery. An internet connection is optional.
+
+Try dragging the cycle dial in Pulse, following the path to the fireflies in Canopy,
+or pinching a fold in Selvedge. Sound is opt-in in Resonance. Local audio stays on your device.
+Readings are simulated and unsuitable for medical, engineering or financial decisions.
+
+Press 1–5 for views, H for immersive mode, R to reset the camera and Space to pause or play.
+On phones the side buttons open the controls. Reduced motion starts paused.
+Full 3D interaction requires WebGL 2. Without it, use five still views and the charts.
+
+Original code is under MIT. See LICENSE and credits/ for the terms of the included resources.
+
+https://github.com/yinweinidongle/screen-picture-demo

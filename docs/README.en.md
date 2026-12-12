@@ -2,7 +2,32 @@
 
 [Live gallery](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [中文](../README.md) · [Contributing](../CONTRIBUTING.md)
 
-Explore 30 interactive dashboards built with Three.js, shaders and D3. Follow a container from ship to yard, cross a hurricane eyewall or watch an automated wafer transfer. Home uses actual browser captures and runs one live scene at a time. All readings are simulated.
+Explore 42 interactive dashboards built with Three.js, shaders and D3. Follow a container from ship to yard, cross a hurricane eyewall or watch an automated wafer transfer. Home uses actual browser captures and runs one live scene at a time. All readings are simulated.
+
+## Prism · Twelve interactive experiments
+
+[Open Prism](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism) · [Guide, source files and controls](screens/prism.en.md) · [Portrait](media/prism/portrait.webp) · [Landscape](media/prism/landscape.webp) · [Download the offline gallery](https://yinweinidongle.github.io/screen-picture-demo/prism-offline.zip)
+
+[![Prism gallery with all twelve WebGL scenes](media/prism/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism)
+
+Each scene has five views and a navigation layout suited to its subject. The bridge diagram, museum tabs, concert tickets and fabric thumbnails double as camera controls. On a phone, use the two panel buttons for the full set of charts. All data is simulated. Audio in Resonance starts on request and stays on the device.
+
+| Scene                                                                                     | What to try                                                                                                                          | Demo                                    |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- |
+| [31 · Pulse](https://yinweinidongle.github.io/screen-picture-demo/pulse.html)             | Drag around the cycle dial to ejection. Compare ventricular volume in section view, then follow the blood stream into the vessel.    | [GIF](media/prism/pulse-demo.gif)       |
+| [32 · Caldera](https://yinweinidongle.github.io/screen-picture-demo/caldera.html)         | Select an eruption phase or scrub the seismograph. Compare the crater, thermal view and section as you change the wind.              | [GIF](media/prism/caldera-demo.gif)     |
+| [33 · Singularity](https://yinweinidongle.github.io/screen-picture-demo/singularity.html) | Orbit the disk, then adjust the impact parameter in the ray experiment to find the transition between escape and capture.            | [GIF](media/prism/singularity-demo.gif) |
+| [34 · Floe](https://yinweinidongle.github.io/screen-picture-demo/floe.html)               | Pick a station on the thickness profile. Start a calving replay, then scrub from impact to drift.                                    | [GIF](media/prism/floe-demo.gif)        |
+| [35 · Resonance](https://yinweinidongle.github.io/screen-picture-demo/resonance.html)     | Pick a seat, select 入座 and press play. Compare the same phrase with wood, curtain and stone finishes.                              | [GIF](media/prism/resonance-demo.gif)   |
+| [36 · Optica](https://yinweinidongle.github.io/screen-picture-demo/optica.html)           | Separate the lens groups, stop down the aperture and tilt the incident rays. Pick a focus distance to compare blur.                  | [GIF](media/prism/optica-demo.gif)      |
+| [37 · Descent](https://yinweinidongle.github.io/screen-picture-demo/descent.html)         | Enable line B, jump to a split and compare chase, helmet and aerial cameras.                                                         | [GIF](media/prism/descent-demo.gif)     |
+| [38 · Span](https://yinweinidongle.github.io/screen-picture-demo/span.html)               | Select cable load on the bridge outline. Move the probe, vary traffic and wind, then compare the three modes.                        | [GIF](media/prism/span-demo.gif)        |
+| [39 · Relic](https://yinweinidongle.github.io/screen-picture-demo/relic.html)             | Separate the sherds, fill gaps on the unfolded map and select a fragment. Change the light in glaze view.                            | [GIF](media/prism/relic-demo.gif)       |
+| [40 · Canopy](https://yinweinidongle.github.io/screen-picture-demo/canopy.html)           | Follow the trail to the canopy or creek. Change the season and rainfall. The firefly stop switches to a summer evening.              | [GIF](media/prism/canopy-demo.gif)      |
+| [41 · Selvedge](https://yinweinidongle.github.io/screen-picture-demo/selvedge.html)       | Drag the fabric to pull a fold or drag outside it to orbit. Compare corner, edge and central supports before inspecting the weave.   | [GIF](media/prism/selvedge-demo.gif)    |
+| [42 · Orderflow](https://yinweinidongle.github.io/screen-picture-demo/orderflow.html)     | Select a depth level to inspect its queue. Scrub the chart and step between individual fills, including fills at the same timestamp. | [GIF](media/prism/orderflow-demo.gif)   |
+
+Run `npm run export:prism` to produce `dist/prism-offline.zip`. The [asset notes](licensing/prism-assets.txt) describe the simulation limits and visual sources.
 
 ## Voyage · Twelve interactive scenes
 

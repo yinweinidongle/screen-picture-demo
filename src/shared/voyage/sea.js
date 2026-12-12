@@ -72,6 +72,7 @@ const fragment = `
  uniform vec3 sunVec;
  uniform vec4 wake;
  uniform float dark,time,seaState,port,wide;
+ uniform vec4 reflectParams;
  varying vec4 proj;varying vec3 world,slope;
  void main(){
    vec2 p=world.xz;
@@ -98,7 +99,7 @@ const fragment = `
    vec3 ref=reflect(-V,normal);
    float fres=.055+.88*pow(1.-viewN,4.);
    vec2 uv=proj.xy/proj.w;
-   vec2 diff=grad*vec2(.17,.23)*clamp(138./dist,.28,1.4);
+   vec2 diff=grad*reflectParams.xy*clamp(138./dist,.28,1.4);
    diff.y+=.0032*slope.y;
    vec3 reflection=texture2D(tDiffuse,clamp(uv+diff,.001,.999)).rgb;
    float sun=pow(max(0.,dot(normal,normalize(V+sunVec))),830.);
@@ -106,7 +107,7 @@ const fragment = `
    vec3 water=mix(vec3(.003,.036,.060),vec3(.013,.107,.146),crest);
    water+=vec3(.033,.113,.132)*max(0.,.21+noise)*(.42+crest);
    water*=1.-dark*.79;
-   water=mix(water,reflection*(.81+.23*crest),min(.98,.21+fres*1.44));
+   water=mix(water,reflection*(reflectParams.z+reflectParams.w*crest),min(.98,.21+fres*1.44));
    water+=vec3(1.,.59,.27)*(sun*5.+broad*.44)*(1.-dark);
    water=mix(water,vec3(.76,.87,.89)*(1.-.72*dark),clamp(froth,.0,.92));
    float above=wide*smoothstep(75.,396.,cameraPosition.y);
@@ -114,7 +115,11 @@ const fragment = `
    water=mix(water,mix(vec3(.60,.54,.48),vec3(.017,.037,.068),dark),.88*smoothstep(320.+1570.*above,1500.+2600.*above,dist));
    gl_FragColor=vec4(water,1.);
  }`;
-export function ocean(ctx, sky, { port = false, roughness = 1, extent = 1 } = {}) {
+export function ocean(
+  ctx,
+  sky,
+  { port = false, roughness = 1, extent = 1, reflection = [0.17, 0.23, 0.81, 0.23] } = {},
+) {
   const { scene, cheap, embedded } = ctx;
   const ms = cheap ? 80 : embedded ? 164 : 278;
   const g = new T.PlaneGeometry(2, 2, ms, ms);
@@ -142,6 +147,7 @@ export function ocean(ctx, sky, { port = false, roughness = 1, extent = 1 } = {}
   const u = object.material.uniforms;
   Object.assign(u, sky.uniforms, {
     ripples: { value: tile },
+    reflectParams: { value: new T.Vector4(...reflection) },
     port: { value: port ? 1 : 0 },
     seaState: { value: roughness },
     wide: { value: extent > 1 ? 1 : 0 },

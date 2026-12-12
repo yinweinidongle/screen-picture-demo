@@ -51,3 +51,11 @@ The [capture script](../scripts/capture-voyage.mjs) opens the embedded file offl
 Pass several IDs to process selected scenes in order. To refresh the whole collection, make a complete build, run `npm run capture:voyage` without arguments and rebuild. Browser, font and graphics differences can affect the output. Review the images before committing.
 
 After rebuilding the changed covers into Home, run `npm run capture:voyage -- --gallery` to refresh the [contact sheet](media/voyage/overview.webp), desktop and mobile Home screenshots and their hashes. This command reads the standalone gallery offline. Make a final build to include the new documentation images. The GIFs in `docs/media/voyage/` show edited, accelerated sequences recorded from the standalone pages at 1280 × 720 and encoded at 736 × 414. The [capture inventory](media/capture-manifest.json) records the file hashes.
+
+## Prism
+
+The [scene notes](licensing/prism-assets.txt) cover the original models, local Web Audio synthesizer, simulation references and reused CC0 rock material. The [generation log](licensing/prism-prompts.txt) records the original instructions for the five WebP resources under `assets/art/prism/`. The concert console, bridge fascia, porcelain label and fabric trim sit behind live HTML controls. Canopy instances its transparent branch in the 3D scene. The five generated images are separate from the MIT license on the code.
+
+Run `npm run capture:prism` after a build to capture all twelve covers and landscape/portrait pairs from the standalone pages. The optional ID works like `npm run capture:prism -- floe`. The capture hides overlays while retaining each camera's projection. Selvedge uses its atlas in its thumbnail navigation, so build and recapture `selvedge` once more after an atlas change. Rebuild before `npm run capture:prism -- --gallery` to refresh [the contact sheet](media/prism/overview.webp) and both Home screenshots.
+
+The GIFs in `docs/media/prism/` are edited recordings of these local pages. The demo covers, fallback strips and clips inherit the terms of the materials in the scene. The controls, SVG trails, diagrams and readings are generated at runtime.
