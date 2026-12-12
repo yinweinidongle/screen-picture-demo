@@ -211,11 +211,14 @@ export function boot(c) {
     s.tour = false;
     refresh();
   }
-  function go(i, auto = false) {
+  function go(i, { auto = false, fade = false } = {}) {
     const next = clamp(i, 0, c.views.length - 1);
     const from = s.view;
     restart();
-    if (travelling && from !== next && stage.dissolve?.(from, next, s)) dissolve = lensFx.hold();
+    // A moving subject and a fixed camera can share a view number but be on
+    // opposite sides of the scene. Let the caller request an optical cut.
+    if (travelling && (fade || (from !== next && stage.dissolve?.(from, next, s))))
+      dissolve = lensFx.hold();
     s.view = next;
     s.tour = auto;
     tourAge = 0;
@@ -581,7 +584,8 @@ export function boot(c) {
     real += dt;
     if (!s.paused) {
       s.t += dt * s.rate;
-      if (s.tour && (tourAge += dt) > (c.tourTime ?? 7.5)) go((s.view + 1) % c.views.length, true);
+      if (s.tour && (tourAge += dt) > (c.tourTime ?? 7.5))
+        go((s.view + 1) % c.views.length, { auto: true });
     }
     const m = c.sample(s);
     c.animate?.(s, m, ui, dt);

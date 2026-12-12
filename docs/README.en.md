@@ -2,7 +2,32 @@
 
 [Live gallery](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [中文](../README.md) · [Contributing](../CONTRIBUTING.md)
 
-Explore 42 interactive dashboards built with Three.js, shaders and D3. Follow a container from ship to yard, cross a hurricane eyewall or watch an automated wafer transfer. Home uses actual browser captures and runs one live scene at a time. All readings are simulated.
+Explore 54 interactive dashboards built with Three.js, shaders and D3. Follow a container from ship to yard, cross a hurricane eyewall or watch an automated wafer transfer. Home uses actual browser captures and runs one live scene at a time. All readings are simulated.
+
+## Frontier · Twelve interactive science and engineering scenes
+
+[Open Frontier](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier) · [Controls, models and limitations](screens/frontier.en.md) · [Portrait](media/frontier/portrait.webp) · [Landscape](media/frontier/landscape.webp) · [Offline gallery](https://yinweinidongle.github.io/screen-picture-demo/frontier-offline.zip)
+
+[![Twelve browser renders from the ice array to the air shuttle above Sky City](media/frontier/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier)
+
+Each scene offers five camera positions. Press `1`–`5` to switch between them, `H` to hide the controls and `R` to reset the camera. On a phone, tap the instrument buttons below the header. The design lab ranks seven heat sinks locally using a weighted score.
+
+| Scene                                                                                             | Try this                                                                                                              | Recording                                        |
+| ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| [43 · Ice Array](https://yinweinidongle.github.io/screen-picture-demo/ice-array.html)             | Scrub a track or a cascade, then move inside the detector array for a close look at an optical module.                | [WebP](media/frontier/ice-array-demo.webp)       |
+| [44 · Moiré](https://yinweinidongle.github.io/screen-picture-demo/moire.html)                     | Compare the supercell at 1.10° and 3.60°. Dive down to the carbon bonds.                                              | [WebP](media/frontier/moire-demo.webp)           |
+| [45 · Transit](https://yinweinidongle.github.io/screen-picture-demo/transit.html)                 | Scrub a planetary transit and compare the simulated absorption near 4.30 μm with a nearby band.                       | [WebP](media/frontier/transit-demo.webp)         |
+| [46 · Connectome](https://yinweinidongle.github.io/screen-picture-demo/connectome.html)           | Trace one hop at a time from the left optic lobe, then pick the central complex as a new starting point.              | [WebP](media/frontier/connectome-demo.webp)      |
+| [47 · Attosecond](https://yinweinidongle.github.io/screen-picture-demo/attosecond.html)           | Scan the pulse delay and compare the electron packet with the time–frequency panel.                                   | [WebP](media/frontier/attosecond-demo.webp)      |
+| [48 · Sun Tower](https://yinweinidongle.github.io/screen-picture-demo/heliostat.html)             | Fly above the mirrors and scrub past sunset to see the hot tank discharge.                                            | [WebP](media/frontier/heliostat-demo.webp)       |
+| [49 · Hydrogen](https://yinweinidongle.github.io/screen-picture-demo/electrolyzer.html)           | Open the nine-layer stack, then compare transport across the membrane with gas evolution on each side.                | [WebP](media/frontier/electrolyzer-demo.webp)    |
+| [50 · Carbon Vault](https://yinweinidongle.github.io/screen-picture-demo/carbon-vault.html)       | Separate the strata, advance the plume over forty simulated years and check three monitoring wells.                   | [WebP](media/frontier/carbon-vault-demo.webp)    |
+| [51 · Refinery](https://yinweinidongle.github.io/screen-picture-demo/refinery.html)               | Select a feed and a product on the ring chart, then move the camera to its tray.                                      | [WebP](media/frontier/refinery-demo.webp)        |
+| [52 · Ion Cell](https://yinweinidongle.github.io/screen-picture-demo/ion-cell.html)               | Unroll the cell, reverse the charge direction and follow the particles at the electrodes and in the external circuit. | [WebP](media/frontier/ion-cell-demo.webp)        |
+| [53 · Research Engine](https://yinweinidongle.github.io/screen-picture-demo/research-engine.html) | Change the cooling weight, replay the seven proposals and compare two fin layouts side by side.                       | [WebP](media/frontier/research-engine-demo.webp) |
+| [54 · Sky City](https://yinweinidongle.github.io/screen-picture-demo/sky-city.html)               | Ride from the metro to the skywalk, follow an air shuttle and compare flows across three hubs.                        | [WebP](media/frontier/sky-city-demo.webp)        |
+
+Run `npm run export:frontier` to produce `dist/frontier-offline.zip`. See the [asset notes](licensing/frontier-assets.txt) and [capture instructions](assets.md#frontier).
 
 ## Prism · Twelve interactive experiments
 

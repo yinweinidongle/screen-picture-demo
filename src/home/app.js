@@ -120,6 +120,7 @@
   );
   const preset = new URLSearchParams(location.search).get('filter');
   filters.find((b) => b.dataset.filter === preset)?.click();
+  delete document.documentElement.dataset.filtering;
   const resize = new ResizeObserver(() => {
     if (active) size(active);
   });

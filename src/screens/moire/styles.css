@@ -1,0 +1,386 @@
+/* SPDX-License-Identifier: MIT */
+#moire {
+  --ink: #112c30;
+  --dim: #4f6667;
+  --panel: 247 250 245;
+  --accent: #007268;
+  --gold: #cf501e;
+  --edge: 2.35rem;
+  --tool-x: 2.4rem;
+  --tool-y: 14.1rem;
+  color-scheme: light;
+  background: #e9efee;
+}
+#moire .veil {
+  background:
+    linear-gradient(115deg, #f7faf1aa, transparent 45%),
+    linear-gradient(0deg, #fcfaf5ab, transparent 28%);
+}
+#moire header {
+  background: none;
+  backdrop-filter: none;
+  border: 0;
+  align-items: center;
+}
+#moire .identity {
+  gap: 0.68rem;
+}
+#moire .identity .emblem {
+  width: 2.43rem;
+}
+#moire .identity h1 {
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+#moire .tools .key {
+  border: 1px solid #304b4b3d;
+  background: #f7fbf67a;
+  box-shadow: none;
+}
+#moire .tools {
+  gap: 0.56rem;
+}
+#moire .stamp {
+  font-size: 0.84rem;
+}
+#moire .tools time {
+  display: none;
+}
+#moire .paper-title {
+  position: absolute;
+  top: 50%;
+  left: 14rem;
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.88rem;
+}
+.paper-title b {
+  font: 0.71rem var(--mono);
+  letter-spacing: 0.1em;
+}
+.paper-title i {
+  width: 1.56rem;
+  border-top: 1px solid;
+}
+#moire nav {
+  border-radius: 3rem;
+  gap: 0.12rem;
+  padding: 0.26rem 0.34rem;
+  border: 1px solid #50787342;
+  box-shadow: 0 0.45rem 0.8rem #2a413b09;
+  background: #fcffface;
+}
+#moire nav .key {
+  border-radius: 3rem;
+}
+#moire nav .view[aria-pressed='true'] {
+  color: #fbfffe;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 1px #054b4399;
+}
+#moire nav i {
+  background: var(--hair);
+}
+#moire .view-tools {
+  border-radius: 1.46rem;
+  box-shadow: 0 0.24rem 0.74rem #2246451e;
+  background: #fcfffb9c;
+  opacity: 1;
+}
+#moire .view-tools .key {
+  border-radius: 1.67rem;
+}
+.reg-mark {
+  position: absolute;
+  right: 2.34rem;
+  top: 8.5rem;
+  display: grid;
+  gap: 0.43rem;
+  text-align: right;
+  font: 0.93rem var(--number);
+}
+.reg-mark b {
+  font: 0.71rem var(--mono);
+  letter-spacing: 0.08em;
+}
+.reg-mark svg {
+  width: 2.53rem;
+  margin: 0 0 0.39rem auto;
+}
+.lab-index small {
+  color: var(--accent);
+  font: 0.71rem var(--mono);
+  letter-spacing: 0.12em;
+}
+.lab-index h2 {
+  font-size: 1.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin: 0.53rem 0 0.4rem;
+}
+.lab-index p {
+  font-size: 0.83rem;
+  color: var(--dim);
+}
+#moire .knob {
+  position: relative;
+  width: 14rem;
+  margin: auto;
+}
+#moire .knob canvas {
+  width: 100%;
+  height: 14rem;
+}
+.knob > div {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+.knob .reading {
+  font-size: 2.86rem;
+  letter-spacing: -0.067em;
+  color: var(--accent);
+}
+.knob small {
+  font-size: 0.94rem;
+}
+.knob .reading small {
+  font-size: 1.3rem;
+  align-self: flex-start;
+}
+.nudge {
+  margin: 0.18rem 0 0.5rem;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.nudge .key,
+.angles button {
+  border: 1px solid var(--hair);
+  border-radius: 1.27rem;
+  font-size: 0.85rem;
+  background: #ffffff9e;
+  gap: 0.4rem;
+  padding: 0 0.45rem;
+}
+.nudge .key:not([data-act='scan']) span {
+  display: none;
+}
+.nudge .key[data-act='scan'] {
+  padding: 0 1.25rem;
+}
+#moire .angles {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.63rem;
+  gap: 0.32rem;
+}
+#moire .angles button {
+  font: 1rem var(--number);
+  height: 2rem;
+  flex: 1;
+  padding: 0;
+}
+#moire .angles button:is([aria-pressed='true'], :hover) {
+  background: #08786a;
+  color: #fff;
+}
+#moire .layers {
+  display: grid;
+  gap: 0.33rem;
+}
+#moire .layers > button {
+  display: flex;
+  align-items: center;
+  gap: 0.56rem;
+  min-height: 2.72rem;
+  border-block-end: 1px solid var(--hair);
+  font-size: 0.92rem;
+}
+.layers > button i {
+  margin-left: auto;
+  width: 2.09rem;
+  height: 1.24rem;
+  border-radius: 1rem;
+  background: #bfcac9;
+  display: flex;
+  padding: 0.16rem;
+}
+.layers button i:after {
+  content: '';
+  display: block;
+  width: 0.92rem;
+  height: 0.92rem;
+  background: white;
+  border-radius: 50%;
+  transition: translate 0.19s;
+}
+#moire .layers [data-act='bottom'] {
+  --accent: #bf5322;
+}
+#moire .layers [aria-pressed='true'] i {
+  background: var(--accent);
+}
+#moire .layers [aria-pressed='true'] i:after {
+  translate: 0.85rem;
+}
+#moire .layers .field {
+  margin-top: 0.77rem;
+}
+#moire .formula {
+  --ink: #f8ffff;
+  --accent: #8ff8e2;
+  --hair: #d1eae632;
+  --dim: #accecb;
+  color: var(--ink);
+  background: #123536;
+  border-radius: 1.34rem;
+  box-shadow: 0 1rem 2.2rem #183e4321;
+  display: flex;
+  padding: 1.4rem;
+  gap: 1.5rem;
+}
+.formula .big {
+  display: grid;
+  align-content: center;
+  gap: 0.35rem;
+  min-width: 9rem;
+}
+.formula .big .reading {
+  font-size: 2.8rem;
+  color: #a1f5de;
+  letter-spacing: -0.04em;
+}
+.formula .big .reading small {
+  letter-spacing: 0;
+}
+.formula .big small {
+  font-size: 0.85rem;
+}
+.formula .legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.formula .slope {
+  flex: 1;
+  display: grid;
+  gap: 0.41rem;
+}
+#moire .slope canvas {
+  height: 4.85rem;
+}
+.formula .extent {
+  display: grid;
+  align-content: center;
+  gap: 0.78rem;
+}
+.formula .extent .key {
+  color: #effffb;
+  background: #1e4a4c;
+  padding-inline: 1rem;
+  border-radius: 0.75rem;
+}
+.formula .extent .key[aria-pressed='true'] {
+  background: #285957;
+  color: var(--accent);
+}
+#moire[data-compact='false'] .desk {
+  inset-block: 6.35rem 2.26rem;
+}
+#moire[data-compact='false'] .left {
+  background: #f9faf5d9;
+  box-shadow:
+    0 0.47rem 1.35rem #0c37380e,
+    inset 0 0 0 1px #ffffffbd;
+  border-radius: 1.4rem;
+  padding: 1.45rem 1.66rem;
+  width: 19.56rem;
+  justify-content: space-between;
+  align-self: start;
+  max-height: 51rem;
+  min-height: 100%;
+  backdrop-filter: blur(19px);
+}
+#moire[data-compact='false'] .right {
+  position: absolute;
+  bottom: 0;
+  left: 21.26rem;
+  right: 0;
+  width: auto;
+}
+#moire[data-compact='false'] .formula {
+  padding: 1.35rem 1.9rem;
+  gap: 2rem;
+  align-items: stretch;
+}
+#moire[data-compact='false'] .big {
+  padding-right: 2rem;
+  border-right: 1px solid var(--hair);
+}
+#moire[data-compact='false'] .extent {
+  width: 17rem;
+  border-left: 1px solid var(--hair);
+  padding-left: 2rem;
+}
+#moire[data-compact='false'] .transport {
+  top: 1.03rem;
+  bottom: auto;
+  left: 58.5%;
+  z-index: 7;
+}
+#moire[data-compact='false'] nav .key {
+  min-width: 5.26rem;
+  height: 2.78rem;
+  font-size: 0.86rem;
+  padding-inline: 0.64rem;
+}
+#moire[data-compact='false'] nav .tour {
+  min-width: 4.7rem;
+}
+#moire[data-compact='false'] nav .key .symbol {
+  display: none;
+}
+#moire[data-compact='false'] nav .tour .symbol {
+  display: block;
+}
+#moire[data-compact='true'] .formula {
+  flex-direction: column;
+  gap: 1.65rem;
+}
+#moire[data-compact='true'] #slope {
+  height: 7.5rem;
+}
+#moire[data-compact='true'] .mobile-graphene {
+  display: flex;
+  position: absolute;
+  bottom: 6.65rem;
+  left: 50%;
+  translate: -50%;
+  background: #f7fffcdd;
+  border-radius: 4rem;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  white-space: nowrap;
+  box-shadow: 0 1rem 2rem #2a515210;
+}
+#moire .mobile-graphene .mono {
+  color: var(--accent);
+}
+.mobile-graphene .key span {
+  display: none;
+}
+@container compact-stage (max-height:540px) {
+  #moire[data-compact='true'] .mobile-graphene {
+    display: none;
+  }
+}

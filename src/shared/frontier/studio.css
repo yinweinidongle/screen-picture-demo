@@ -1,0 +1,281 @@
+/* SPDX-License-Identifier: MIT */
+.frontier {
+  --soft: var(--fog);
+  --num: Monitor, ui-monospace, monospace;
+  --mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', monospace;
+  --serif: 'Songti SC', 'STSong', 'SimSun', serif;
+  --hair: color-mix(in srgb, var(--ink) 19%, transparent);
+  --line: color-mix(in srgb, var(--accent) 19%, transparent);
+  --surface: rgb(var(--panel)/0.84);
+  --glass: blur(13px) saturate(115%);
+}
+.frontier .identity h1 {
+  text-shadow: none;
+}
+.frontier .symbol {
+  stroke-width: 1.6;
+}
+.frontier .emblem svg {
+  overflow: visible;
+}
+.crest {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.frontier .switches {
+  display: flex;
+  gap: 0.32rem;
+}
+.frontier .switches .key {
+  flex: 1;
+  gap: 0.35rem;
+  padding-inline: 0.4rem;
+  font-size: 0.84rem;
+  background: var(--fog);
+  border: 1px solid transparent;
+  border-radius: 0.27rem;
+}
+.frontier .switches .key[aria-pressed='true'],
+.frontier .switches .key:hover {
+  background: var(--line);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  color: var(--accent);
+}
+.frontier .scope {
+  height: var(--plot, 6.2rem);
+}
+.frontier .ticks,
+.frontier .legends {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 0.76rem var(--number);
+  color: var(--dim);
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.frontier .legends {
+  font-size: 0.78rem;
+  line-height: 1.32;
+  font-family: inherit;
+}
+.frontier .tag {
+  display: flex;
+  align-items: center;
+  gap: 0.44rem;
+  white-space: nowrap;
+  color: var(--dim);
+  font:
+    0.81rem/1.3 system-ui,
+    sans-serif;
+}
+.frontier .tag::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--c);
+  border-radius: 50%;
+  flex: none;
+}
+.frontier .mono {
+  font: 500 1.24rem/1.15 var(--number);
+}
+.frontier .mono small {
+  margin-inline-start: 0.34rem;
+  font-size: 0.63em;
+}
+.frontier .kv {
+  display: flex;
+  flex-direction: column;
+  gap: 0.74rem;
+}
+.frontier .kv p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.frontier .kv .reading {
+  font-size: 1.06rem;
+}
+.frontier .kv label,
+.frontier .facts dt {
+  font-size: 0.82rem;
+}
+.frontier .readout .reading {
+  font-size: 3rem;
+  line-height: 1.2;
+}
+.frontier .readout small {
+  font-size: 1rem;
+}
+.frontier .field {
+  position: relative;
+  align-items: center;
+  gap: 0.18rem;
+}
+.frontier .field .reading {
+  font-size: 1.16rem;
+}
+.frontier :where(.tools, .identity, aside, .heading, .scenic, .transport) small {
+  white-space: nowrap;
+}
+.frontier .tools .symbol {
+  width: 1.26rem;
+  height: 1.26rem;
+}
+.frontier .opt {
+  padding: 0.5rem 0.8rem;
+  gap: 0.5rem;
+  font-weight: 600;
+  border: 1px solid var(--hair);
+}
+.frontier .opt[aria-pressed='true'] {
+  background: var(--line);
+  border-color: var(--accent);
+}
+.frontier .tools .key {
+  border-radius: 50%;
+}
+.frontier .pin {
+  max-width: 18rem;
+  background: var(--surface);
+  backdrop-filter: blur(6px);
+}
+.frontier :is(.pin, .view-tools) {
+  border-color: var(--hair);
+}
+.frontier .view-tools {
+  bottom: var(--tool-y, 7.5rem);
+  right: var(--tool-x, calc(var(--width) + var(--edge) + 0.88rem));
+}
+.frontier[data-compact='false'] .view-tools .key {
+  min-width: 2.2rem;
+  height: 2.2rem;
+}
+.frontier[data-compact='false'] .tools .key {
+  min-width: 2.48rem;
+  height: 2.48rem;
+}
+.frontier .loading {
+  color: #c3ddff;
+  background: #0c1420;
+}
+.frontier [data-act='hide'] svg {
+  stroke-width: 1.8;
+}
+.frontier .exit .key,
+.frontier .float-tools .key {
+  background: rgb(var(--panel) / 0.92);
+}
+.frontier .exit {
+  z-index: 32;
+}
+.frontier :is(h2, h3) {
+  font-weight: 620;
+}
+.frontier h2 {
+  font-size: 1.04rem;
+}
+.frontier h3 {
+  font-size: 0.92rem;
+}
+.frontier .rule {
+  line-height: 1.55;
+}
+.frontier aside button .reading {
+  color: inherit;
+}
+.frontier[data-compact='true'] .desk aside {
+  width: min(calc(100vw - 1.8rem), 25rem);
+  padding: 1rem 1rem 2.4rem;
+  max-height: 100%;
+  gap: 1.1rem;
+}
+.frontier[data-compact='true'] .desk aside > :not(.dismiss) {
+  flex-shrink: 0;
+}
+.frontier[data-compact='true'] aside .key.dismiss {
+  background: var(--fog);
+  border-color: var(--hair);
+  margin-bottom: 0.2rem;
+}
+.frontier[data-compact='true'] .switches .key {
+  min-height: 2.8rem;
+}
+.frontier[data-compact='true'] .transport .view {
+  white-space: nowrap;
+}
+.frontier[data-compact='true'] .scenic > .compact-only {
+  pointer-events: auto;
+}
+.frontier[data-compact='true'] .tools .key {
+  min-width: 2.55rem;
+}
+.frontier[data-compact='true'] .identity h1 {
+  white-space: nowrap;
+}
+.frontier[data-compact='true'] .tools {
+  margin-left: auto;
+}
+.frontier[data-compact='true'] .float-tools .key {
+  font-weight: 560;
+}
+.frontier[data-compact='true'] .float-tools .fallback-tag {
+  color: var(--ink);
+  background: var(--surface);
+}
+.frontier[data-compact='true'] .heading {
+  display: none;
+}
+.frontier[data-compact='true'] nav {
+  overflow: hidden;
+}
+.frontier[data-compact='true'] .subdock:has(> .wide-only:only-child) {
+  display: none;
+}
+@container compact-stage (max-width:540px) {
+  .frontier[data-compact='true'] .transport nav {
+    width: calc(100vw - 1.55rem);
+  }
+  .frontier[data-compact='true'] .float-tools .fallback-tag {
+    font-size: 0.68rem;
+    margin: auto;
+    padding: 0.25rem;
+  }
+}
+@container compact-stage (max-height:510px) {
+  .frontier .transport .subdock,
+  .frontier .transport .subline {
+    display: none;
+  }
+  .frontier[data-compact='true'] nav .key {
+    height: 2.6rem;
+  }
+  .frontier .transport {
+    bottom: var(--bottom-space);
+  }
+}
+@media (max-width: 359px) {
+  .prism.frontier .tools .key {
+    min-width: 2.17rem;
+  }
+  .prism.frontier .identity h1 {
+    font-size: 1.02rem;
+    letter-spacing: 0;
+  }
+  .prism.frontier .identity div > span {
+    letter-spacing: 0.1em;
+  }
+  .frontier .float-tools .key {
+    font-size: 0.78rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frontier * {
+    scroll-behavior: auto;
+  }
+}

@@ -62,3 +62,26 @@ The [Prism collection](screens/prism.en.md) uses the same counters as Voyage. Th
 To reproduce these readings, open `dist/standalone/<id>.html?hold=1` after a build, wait for `main[data-renderer="webgl"]` and the local font, then press keys 1 through 5. Allow two animation frames after each change, with the default panels open. Record `main.dataset.draws` and `main.dataset.triangles` and take the maximum of the five triangle counts.
 
 Scene costs vary with the camera. For example, the forest overview submits many small leaves, the cloth solver performs constraint iterations on the CPU and the black hole evaluates light paths in a fragment shader. Draw counts alone cannot predict frame times. The stage can reduce the internal render resolution as frame times increase. The fixed camera images on devices without WebGL are excluded from these measurements.
+
+## Frontier
+
+The [Frontier scenes](screens/frontier.en.md) use the same sampling procedure as Prism. These figures were recorded in standalone Chromium at 1280 × 720, DPR 1, with reduced motion enabled on an Apple M5 using ANGLE Metal. Columns 1–5 give WebGL draw calls for single frames after settling at each camera. The last column gives the highest submitted triangle count among them.
+
+| Scene             |   1 |   2 |   3 |   4 |   5 | Peak triangles |
+| ----------------- | --: | --: | --: | --: | --: | -------------: |
+| `ice-array`       |  16 |  16 |  16 |  15 |  71 |         15,046 |
+| `moire`           |  13 |  12 |  15 |  10 |  17 |        255,902 |
+| `transit`         |   7 |   7 |   7 |   8 |   7 |         18,186 |
+| `connectome`      |  18 |  17 |  18 |  18 |  18 |             10 |
+| `attosecond`      |  55 |  33 |  50 |  45 |  55 |         70,612 |
+| `heliostat`       |  61 |  54 |  36 |  51 |  60 |        285,508 |
+| `electrolyzer`    |  47 |  47 |  21 |  13 |  22 |         48,734 |
+| `carbon-vault`    |  61 |  61 |  62 |  46 |  52 |        110,248 |
+| `refinery`        |  61 |  52 |  55 |  61 |  60 |        132,046 |
+| `ion-cell`        |  33 |  33 |  12 |  12 |  12 |         74,652 |
+| `research-engine` |  31 |  31 |  31 |  30 |  55 |         26,242 |
+| `sky-city`        |  94 |  46 |  84 |  87 |  80 |        333,934 |
+
+The graph in Connectome and the detectors in Ice Array mostly draw lines and points. Triangle counts exclude those primitives. The city’s canal uses a separate reflection pass over selected layers. The station camera hides the outdoor city. Sun Tower renders 9,426 mirrors using instancing. Only mechanisms near the camera use articulated geometry, adding at most one draw call. The far overhead view skips this pass. Hydrogen hides the plates outside each close-up.
+
+For an animation check, open each standalone scene separately, allow ordinary motion and leave the controls at their defaults. Verify the WebGL drawing-buffer size before and after sampling. A slower device may render fewer internal pixels than the viewport. The gallery preview also has a smaller pixel budget and caps its update rate. Compare frame intervals on the display hardware that will run the show.
