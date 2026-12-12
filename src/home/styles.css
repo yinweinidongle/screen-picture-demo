@@ -421,7 +421,8 @@ a:focus-visible {
 .screen-card.loading .preview-loading {
   display: flex;
 }
-.preview-loading span {
+.preview-loading::after {
+  content: '';
   width: 15px;
   height: 15px;
   border-radius: 50%;
