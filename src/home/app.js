@@ -45,6 +45,8 @@
     });
   }
   cards.forEach((card) => {
+    const loading = card.querySelector('.preview-loading');
+    const starting = loading.textContent;
     card.querySelector('.live-toggle').onclick = () => {
       if (active === card) {
         stop(card);
@@ -52,19 +54,26 @@
       }
       stop(active);
       active = card;
+      loading.textContent = starting;
       card.classList.add('live', 'loading');
       const frame = document.createElement('iframe');
       frame.title = card.dataset.title + '实时预览';
       frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-downloads');
       frame.src = card.dataset.page;
+      const pending = () =>
+        active === card && frame.isConnected && card.classList.contains('loading');
       const fail = () => {
-        if (active !== card) return;
+        if (!pending()) return;
         stop(card);
         card.querySelector('.live-toggle').textContent = '预览失败，点击重试';
       };
       frame.onerror = fail;
+      // Same-origin 3D scenes can draw before the last image finishes downloading.
+      frame.addEventListener('vizlab:ready', () => {
+        if (!offline && pending()) ready(card);
+      });
       frame.onload = () => {
-        if (offline || active !== card || !frame.isConnected) return;
+        if (offline || !pending()) return;
         try {
           if (!frame.contentDocument?.querySelector('canvas, svg, main')) {
             fail();
@@ -76,7 +85,11 @@
         }
         ready(card);
       };
-      timers.set(card, setTimeout(fail, 20000));
+      const slow = () => {
+        if (pending()) loading.textContent = '加载较慢，仍在继续';
+      };
+      // Local files need a timeout when a missing page cannot acknowledge the load.
+      timers.set(card, setTimeout(offline ? fail : slow, 20000));
       card.querySelector('.iframe-host').append(frame);
       size(card);
       const button = card.querySelector('.live-toggle');

@@ -151,6 +151,69 @@ test('Prism gallery URL, original filters and embedded preview work together', a
   await expect(page.locator('.screen-card[hidden]')).toHaveCount(0);
 });
 
+test('A slow preview stays open and an invalid response can be retried', async ({ page }) => {
+  test.setTimeout(90000);
+  await page.clock.install();
+  const { promise: pending, resolve: resume } = Promise.withResolvers();
+  await page.route(
+    '**/descent.html',
+    async (route) => {
+      await pending;
+      await route.fulfill({ contentType: 'text/html', body: '<p>Unavailable</p>' });
+    },
+    { times: 1 },
+  );
+  await page.goto('/home.html?filter=prism');
+  const card = page.locator('[data-page="descent.html"]');
+  const toggle = card.locator('.live-toggle');
+  try {
+    await toggle.click();
+    await page.clock.fastForward(21000);
+    await expect(card.locator('iframe')).toHaveCount(1);
+    await expect(card.locator('[role=status]')).toContainText('加载较慢');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  } finally {
+    resume();
+  }
+  await expect(toggle).toContainText('点击重试');
+  await expect(card.locator('iframe')).toHaveCount(0);
+  await toggle.click();
+  await expect(card).not.toHaveClass(/loading/, { timeout: 65000 });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('A rendered preview is visible while a nonessential image is still loading', async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  const { promise: pending, resolve: resume } = Promise.withResolvers();
+  await page.route('**/pending-thumbnail.png', async (route) => {
+    await pending;
+    await route.fulfill({ status: 204 });
+  });
+  await page.route('**/pulse.html', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(
+      '</body>',
+      '<img hidden alt="" src="pending-thumbnail.png"></body>',
+    );
+    await route.fulfill({ response, body });
+  });
+  await page.goto('/home.html?filter=prism');
+  const card = page.locator('[data-page="pulse.html"]');
+  const preview = card.frameLocator('iframe').locator('main');
+  try {
+    await card.locator('.live-toggle').click();
+    await expect(preview).toHaveAttribute('data-renderer', 'webgl', { timeout: 65000 });
+    await expect(card).not.toHaveClass(/loading/, { timeout: 3000 });
+    expect(await preview.evaluate((el) => el.ownerDocument.readyState)).toBe('interactive');
+  } finally {
+    resume();
+  }
+  await expect.poll(() => preview.evaluate((el) => el.ownerDocument.readyState)).toBe('complete');
+  await expect(card.locator('.live-toggle')).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('Prism controls stay reachable across screen sizes with WebGL unavailable', async ({
   page,
 }) => {

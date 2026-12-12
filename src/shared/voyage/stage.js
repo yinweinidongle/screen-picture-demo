@@ -646,6 +646,7 @@ export function boot(c) {
       first = false;
       root.dataset.renderer = stage ? 'webgl' : 'static';
       root.setAttribute('aria-busy', 'false');
+      if (stage && embedded) window.frameElement?.dispatchEvent(new Event('vizlab:ready'));
     }
     // A camera change or a scene callback may already have requested this frame.
     if (
