@@ -30,6 +30,20 @@
       transform: `scale(${scale})`,
     });
   }
+  function ready(card) {
+    clearTimeout(timers.get(card));
+    card.classList.remove('loading');
+    size(card);
+  }
+  const offline = location.protocol === 'file:';
+  if (offline) {
+    // Only accept the acknowledgement from the current preview frame.
+    window.addEventListener('message', (event) => {
+      const frame = active?.querySelector('iframe');
+      if (frame && event.source === frame.contentWindow && event.data === 'vizlab:ready')
+        ready(active);
+    });
+  }
   cards.forEach((card) => {
     card.querySelector('.live-toggle').onclick = () => {
       if (active === card) {
@@ -50,7 +64,7 @@
       };
       frame.onerror = fail;
       frame.onload = () => {
-        if (active !== card) return;
+        if (offline || active !== card || !frame.isConnected) return;
         try {
           if (!frame.contentDocument?.querySelector('canvas, svg, main')) {
             fail();
@@ -60,9 +74,7 @@
           fail();
           return;
         }
-        clearTimeout(timers.get(card));
-        card.classList.remove('loading');
-        size(card);
+        ready(card);
       };
       timers.set(card, setTimeout(fail, 20000));
       card.querySelector('.iframe-host').append(frame);
@@ -79,13 +91,22 @@
         filters.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
         let count = 0;
         cards.forEach((card) => {
+          const key = button.dataset.filter;
           card.hidden =
-            button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter;
+            key !== 'all' && card.dataset.category !== key && card.dataset.series !== key;
           if (!card.hidden) count++;
         });
         document.querySelector('#collection-count').textContent = count + ' 个作品';
+        if (location.protocol !== 'file:') {
+          const url = new URL(location.href);
+          if (button.dataset.filter === 'all') url.searchParams.delete('filter');
+          else url.searchParams.set('filter', button.dataset.filter);
+          if (url.href !== location.href) history.replaceState(null, '', url);
+        }
       }),
   );
+  const preset = new URLSearchParams(location.search).get('filter');
+  filters.find((b) => b.dataset.filter === preset)?.click();
   const resize = new ResizeObserver(() => {
     if (active) size(active);
   });

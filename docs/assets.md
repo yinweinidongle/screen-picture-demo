@@ -4,7 +4,7 @@
 
 ## Current map and texture permissions
 
-All files under `assets/geo/`, the population globe's textures and the relief map derive from public-domain Natural Earth data. The population globe's city lights are an illustration derived from populated places. The factory grid is original procedural material under MIT. Orbital Relay uses three 2K equirectangular JPEGs by Solar System Scope for its day, night and cloud layers. Both the page and its exports credit the publisher and describe the adaptations. [Original textures](https://www.solarsystemscope.com/textures/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+All files under `assets/geo/`, the population globe's textures and the relief map derive from public-domain Natural Earth data. The population globe's city lights are an illustration derived from populated places. The factory grid is original procedural material under MIT. Orbital Relay, Storm Atlas and Orbital Lab share three 2K equirectangular JPEGs by Solar System Scope for day, night and cloud layers. The pages and exports credit the publisher and describe the adaptations. [Original textures](https://www.solarsystemscope.com/textures/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Natural Earth geometries follow the upstream dataset's generalized boundaries. Admin-1 regions for Taiwan, Hong Kong and Macao are dissolved into the existing demo groups; other names are mapped to stable display identifiers. A shared-edge simplification at 0.018° keeps adjacent borders aligned. The outline is dissolved from the same polygons. The relief retains the existing Mercator extent and design dimensions so material placement, glow, side depth and hover coordinates remain aligned.
 
@@ -32,3 +32,22 @@ After an intentional change, update inventory checksums, validate permissions an
 The transparent population header and factory fallback illustration remain existing ImageGen-generated project art. They are separate from the cleared geographic sources and the code MIT grant. See [third-party notices](../THIRD_PARTY_NOTICES.md). The old generated grid has been replaced with reproducible original geometry in a texture.
 
 Preview images and GIFs are recordings of actual pages. Population GIF intentionally shows continuous globe rotation; inspection GIF intentionally shows province hover and tooltip changes. Keep these focused, without mode switching or dialogs. Raw frames belong under ignored `.local/`; commit final optimized assets. Ensure all textures have loaded before recording. Capture real PNG/WebP bytes rather than renaming JPEG files.
+
+## Voyage gallery captures
+
+The [Voyage guide](screens/voyage.en.md) lists scenes 19 through 30. See the [source credits](licensing/voyage-assets.txt) for the models, skies, Earth imagery, terrain and typeface. The covers, fallback views and GIFs are recorded from those scenes. No scene needs a GIF at runtime.
+
+After installing project dependencies, run these commands to refresh a single scene’s stills.
+
+```bash
+npx playwright install chromium
+npm run build -- --target skyport
+npm run capture:voyage -- skyport
+npm run build -- --target skyport
+```
+
+The [capture script](../scripts/capture-voyage.mjs) opens the embedded file offline in Chromium with reduced motion. A 1920 × 1080 screenshot becomes `assets/previews/<id>.webp`. The script hides the instruments, visits all five cameras and renders each again at a portrait aspect ratio. Each row in `assets/art/<id>-views.webp` is a 960 × 540 landscape view beside a 324 × 540 portrait view. WebGL 2 must render successfully to capture a scene. The script refreshes the asset and preview checksums. Rebuild afterwards to embed the new images.
+
+Pass several IDs to process selected scenes in order. To refresh the whole collection, make a complete build, run `npm run capture:voyage` without arguments and rebuild. Browser, font and graphics differences can affect the output. Review the images before committing.
+
+After rebuilding the changed covers into Home, run `npm run capture:voyage -- --gallery` to refresh the [contact sheet](media/voyage/overview.webp), desktop and mobile Home screenshots and their hashes. This command reads the standalone gallery offline. Make a final build to include the new documentation images. The GIFs in `docs/media/voyage/` show edited, accelerated sequences recorded from the standalone pages at 1280 × 720 and encoded at 736 × 414. The [capture inventory](media/capture-manifest.json) records the file hashes.

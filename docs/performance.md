@@ -14,3 +14,28 @@ Shared box/cylinder/ring geometries and parent-local instancing reduce repeated 
 Reproduce by building and opening `wind.html` in a fixed viewport, waiting for `#wind-3d-canvas[data-ready=true]`, and reading its `data-draw-calls`, `data-geometries`, `data-triangles`, `data-instance-batches` and `data-instanced-parts`. Counters are exposed for diagnostics, not as product UI. Wire and flow modes naturally produce different counts. The browser test guards against a default-view regression above 300 calls, with software WebGL in CI.
 
 Use a consistent camera, viewport, model state and browser when comparing. FPS varies with GPU, thermal state and tab visibility; no cross-device FPS improvement has been asserted. Factory/globe quality tiers, context restoration and visual golden baselines are still planned.
+
+## Voyage
+
+The [twelve scenes](screens/voyage.en.md) expose counters on the page's `main` element. These measurements use a 1280 × 720 CSS viewport, device scale factor 1, Chromium with WebGL 2, reduced motion and each scene's initial simulation time. To repeat them, build the site and open `<id>.html?hold=1` with reduced motion enabled. Wait for `main[data-renderer="webgl"]`, select each camera with keys 1–5 and wait for two animation frames before reading `data-draws` and `data-triangles`.
+
+The five numbered columns count draw calls per rendered frame. The last column gives the highest triangle count among these five samples. The [stage](../src/shared/voyage/stage.js) resets the renderer counters before updating the scene and reads them after all render passes, including any reflections, shadows and post-processing. Counts vary with visibility, time, graphics support and camera input.
+
+| Scene         |   1 |   2 |   3 |   4 |   5 | Peak triangles |
+| ------------- | --: | --: | --: | --: | --: | -------------: |
+| `tideport`    | 291 | 278 | 198 | 189 | 284 |        718,524 |
+| `flux-core`   |  44 |  59 |  70 |  35 |  46 |        166,848 |
+| `blue-abyss`  | 101 |  47 |  98 |  27 |  99 |        344,128 |
+| `skyport`     | 159 | 156 |  71 | 146 | 131 |        293,868 |
+| `strata`      |  77 |  77 |  46 |  54 |  77 |        197,956 |
+| `cyclone`     |  15 |  12 |   9 |  15 |  15 |         81,006 |
+| `wafer-fab`   | 146 | 164 | 156 | 144 | 125 |        129,880 |
+| `orbital-lab` | 167 | 167 | 158 | 156 |  47 |        187,540 |
+| `subterra`    | 163 | 145 |  34 |  68 |  45 |        335,602 |
+| `wind-shelf`  | 105 | 171 |  94 |  69 | 126 |        473,144 |
+| `cargo-grid`  | 262 | 223 | 224 | 194 | 186 |        181,144 |
+| `stadium`     |  94 |  74 |  84 | 133 |  83 |        492,818 |
+
+[Motion batching](../src/shared/voyage/fabric.js) combines compatible meshes attached to different moving parents. It keeps the original pivot transforms and updates instance matrices in place. Comparing the earlier development build to these captures, Offshore Wind's array view dropped from 551 to 171 calls at 426,680 triangles. Subterra's street view dropped from 282 to 145 at 335,602 triangles. Tideport's yard view fell from 585 to 284, including new wheel detail in the final build.
+
+Larger batches can submit more triangles when only part of an assembly is in view. Offshore Wind's opening view rose from 409,736 to 473,080 triangles as calls dropped from 312 to 105. Compare GPU frame times on the target hardware before increasing batch sizes further. These counters alone cannot establish a frame rate.

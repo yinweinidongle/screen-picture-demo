@@ -1,0 +1,307 @@
+:root {
+  --accent: #4ad8eb;
+  --gold: #68ebba;
+  --dim: #afcad8;
+  --panel: 5 27 40;
+  --width: 19.49rem;
+  --edge: 1.83rem;
+}
+header {
+  height: 5.32rem;
+  background: linear-gradient(90deg, #0d3646e3, #05161c33 42%, #08273793);
+  border-color: #39738565;
+}
+header:after {
+  content: '';
+  position: absolute;
+  bottom: -0.1rem;
+  left: 1.91rem;
+  width: 6.15rem;
+  height: 0.21rem;
+  background: var(--accent);
+}
+.emblem {
+  width: 2.61rem;
+  height: 2.61rem;
+}
+.identity h1 {
+  font-weight: 580;
+  font-size: 1.44rem;
+  letter-spacing: 0.11em;
+}
+.identity div > span {
+  letter-spacing: 0.14em;
+  font-size: 0.64rem;
+  color: var(--accent);
+}
+.blocks {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  color: #abcbdb;
+  letter-spacing: 0.08em;
+}
+.blocks svg {
+  color: var(--accent);
+  width: 1.14rem;
+  height: 1.14rem;
+}
+.desk {
+  inset-block: 6.81rem 2.41rem;
+}
+aside {
+  gap: 1.07rem;
+}
+aside section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #8eccf727;
+  background: linear-gradient(125deg, #0c3347dc, #061f30c2);
+  padding: 1rem 1.21rem 1.18rem;
+  gap: 0.65rem;
+  backdrop-filter: blur(16px);
+  border-radius: 0.37rem;
+}
+h2,
+.net-select button,
+.tag,
+.volume,
+.motors,
+.distribution button,
+.tank,
+.dayline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+h2 {
+  font-size: 1rem;
+  font-weight: 550;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid #78c1c838;
+  padding-bottom: 0.74rem;
+}
+h2 small {
+  font: 0.68rem var(--number);
+  color: #70cbcf;
+  letter-spacing: 0.13em;
+}
+.net-select,
+.distribution {
+  display: grid;
+  gap: 0.36rem;
+}
+.net-select {
+  flex: 1;
+}
+.net-select button {
+  gap: 0.64rem;
+  background: #86c0db0c;
+  padding: 0.47rem 0.66rem;
+  text-align: left;
+  border-radius: 0.32rem;
+}
+.net-select .symbol {
+  color: var(--tone);
+  width: 1.41rem;
+  height: 1.41rem;
+}
+.net-select button > div {
+  flex: 1;
+  font-size: 0.85rem;
+}
+.net-select button > div b {
+  font-weight: 520;
+}
+.net-select button > div small {
+  font: 0.61rem var(--number);
+  letter-spacing: 0.16em;
+  display: block;
+  margin-top: 0.22rem;
+  color: var(--tone);
+}
+.net-select .reading {
+  font-size: 1.22rem;
+  display: grid;
+  text-align: right;
+  gap: 0.04rem;
+}
+.net-select .reading small {
+  font-size: 0.7rem;
+}
+.net-select button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: white;
+  box-shadow: inset 0.16rem 0 var(--tone);
+}
+.tag {
+  font-size: 0.83rem;
+}
+.tag .reading {
+  font-size: 1.09rem;
+  color: var(--gold);
+}
+.tag + input {
+  margin-top: -0.41rem;
+}
+.metrics .reading {
+  font-size: 1.31rem;
+}
+.motors {
+  gap: 0.66rem;
+}
+.motors button {
+  color: #6895a6;
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  background: #09314377;
+  padding: 0.67rem 0.31rem;
+  border: 1px solid #49798d4a;
+  border-radius: 0.28rem;
+  font: 1.21rem var(--number);
+}
+.motors svg {
+  width: 3.36rem;
+  height: 3.36rem;
+}
+.motors [data-active='true'] {
+  color: var(--gold);
+  background: #32747429;
+}
+.motors small {
+  font-size: 0.74rem;
+  font-family: system-ui;
+  font-weight: 460;
+}
+.branch {
+  flex: 1.24;
+}
+.volume > b {
+  font-weight: 400;
+  font-size: 0.87rem;
+  color: var(--dim);
+}
+.volume .reading {
+  font-size: 1.72rem;
+}
+.distribution button {
+  gap: 0.51rem;
+  font-size: 0.78rem;
+  padding: 0.31rem 0.14rem;
+}
+.distribution .reading {
+  font-size: 0.95rem;
+  min-width: 3.5rem;
+  justify-content: flex-end;
+}
+.distribution i {
+  height: 0.32rem;
+  background: #285361;
+  flex: 1;
+}
+.distribution i b {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2977af, #52ddd9);
+}
+.distribution [aria-pressed='true'] i b {
+  background: var(--gold);
+}
+.trend {
+  min-height: 5.24rem;
+}
+.tank {
+  justify-content: space-evenly;
+  gap: 0.93rem;
+}
+.dial {
+  width: 8.3rem;
+}
+.tank > div:last-child {
+  text-align: left;
+  display: grid;
+  gap: 0.19rem;
+}
+.tank > div:last-child .reading {
+  font-size: 1.22rem;
+}
+.tank > div:last-child .reading:first-of-type {
+  margin-bottom: 0.52rem;
+}
+.dayline {
+  padding: 0.64rem 0.91rem;
+  border: 1px solid var(--line);
+  font: 0.81rem var(--number);
+  background: #062232cc;
+  backdrop-filter: blur(14px);
+  border-radius: 0.38rem;
+  gap: 0.6rem;
+}
+.dayline .symbol {
+  width: 1.09rem;
+  height: 1.09rem;
+  color: var(--gold);
+}
+.dayline input {
+  width: 18rem;
+}
+nav {
+  border-radius: 0.42rem;
+}
+nav .key {
+  border-radius: 0.27rem;
+}
+nav .key[aria-pressed='true'] {
+  border: none;
+  background: linear-gradient(125deg, #12778b, #114b77);
+  color: white;
+}
+@media (max-width: 1020px), (max-height: 600px), (max-aspect-ratio: 13/10) {
+  :root {
+    --width: min(92vw, 23.9rem);
+    --edge: 1rem;
+  }
+  .desk {
+    inset: 0;
+  }
+  aside section {
+    flex: 0 0 auto !important;
+    gap: 1.28rem;
+  }
+  header {
+    height: 4.37rem;
+  }
+  .net-select button {
+    min-height: 3.8rem;
+  }
+  .trend {
+    flex: 0 0 7rem;
+  }
+  .distribution button {
+    min-height: 2.65rem;
+  }
+}
+@media (max-width: 680px) {
+  .dayline input {
+    width: 37vw;
+  }
+  .identity h1 {
+    font-size: 1.21rem;
+  }
+  .identity div > span {
+    font-size: 0.53rem;
+  }
+  .dayline {
+    padding: 0.34rem 0.68rem;
+  }
+}
+@media (max-height: 510px) {
+  header {
+    height: 3.5rem;
+  }
+}

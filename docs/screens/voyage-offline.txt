@@ -1,0 +1,25 @@
+全景巡航  /  VIZ LAB
+
+请先解压全部文件，然后双击 home.html。每个场景也可直接打开。
+保留所有 HTML 的相对位置，点击大屏左上角标志可以返回展厅。
+
+点击底部「巡航」自动参观。拖动旋转，滚轮或双指缩放，双击复位。
+按 1 至 5 切换镜头，H 切换沉浸模式，空格暂停或继续，Esc 收起面板。
+开启系统「减少动态效果」时默认暂停。点击顶部播放键可启动模拟。
+完整三维交互需要 WebGL 2。显示「静态预览」时，可以切换五个固定机位。
+所有数据均为本地模拟。请勿用于实际调度、预报或工程决策。
+
+Voyage  /  VIZ LAB
+
+Extract all files together and open home.html. Each page is also self-contained.
+Use the logo in the top left to return to the gallery.
+
+Select 巡航 for an automatic tour. Drag to orbit, scroll or pinch to zoom and
+double-click to reset. Press 1–5 to change views, H for immersive mode, Space
+to pause or resume and Esc to close a panel. Reduced motion starts paused.
+WebGL 2 enables full interaction. Five static camera views remain available
+without it. All measurements and operational controls are illustrative.
+
+Original code is under MIT. See LICENSE and credits/ for asset terms.
+
+https://github.com/yinweinidongle/screen-picture-demo

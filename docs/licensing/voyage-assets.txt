@@ -1,0 +1,14 @@
+VIZ / LAB • Voyage collection
+
+The procedural model geometry, diagrams, interface and demonstration logic are original work by VIZ / LAB contributors, available under the project MIT license.
+The view strips and card covers are in-browser captures. Their underlying resources retain the terms below.
+Three.js and its addons are distributed under MIT. Chakra Petch Medium is included under the SIL Open Font License, version 1.1. See the bundled license texts.
+
+Tideport reuses falcon-sunrise.webp and falcon-dawn.webp from this repository, originally generated with OpenAI ImageGen. The art is separate from the code MIT grant. See docs/licensing/falcon-flight-assets.txt and assets/manifest.json for provenance.
+Bathyscaphe reuses the two sky panoramas above. Its underwater terrain uses Rock Face 03 by Dario Barresi and Rico Cilliers (https://polyhaven.com/a/rock_face_03) and Gravelly Sand by Dario Barresi (https://polyhaven.com/a/gravelly_sand). The textures are local WebP conversions from the existing project inventory. Both Poly Haven works are CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+Skyport reuses the two Falcon sky images credited above. Strata Mine uses the same two CC0 rock textures as Bathyscaphe.
+
+Storm Atlas and Orbital Lab reuse Earth Day Map, Earth Night Map and Earth Clouds by Solar System Scope (publisher and originals https://www.solarsystemscope.com/textures/). Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/. Local 2K JPEGs are encoded to WebP during the build. These scenes add lighting, atmosphere, cloud motion and procedural weather or orbital graphics. The gallery previews, stills and documentation captures include the same adaptations.
+Flux Compute and Wafer Fab use procedural materials and geometry.
+Offshore Wind uses the Falcon skies credited above and Gravelly Sand by Dario Barresi from Poly Haven, CC0 1.0, as the submarine cable bed. Subterra is procedural.
+Cargo Grid is entirely procedural. Ring Arena reuses the Falcon skies. The venue names, crowd counts and match are fictional.

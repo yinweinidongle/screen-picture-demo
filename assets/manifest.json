@@ -891,6 +891,198 @@
       "license": "Capture of project interface and local scene assets; see docs/licensing/lumina-assets.txt",
       "status": "composite",
       "sha256": "250504b0932c090a561a9e9302b6716217a2b118abddd0117acd5fd23b4ee290"
+    },
+    {
+      "path": "assets/previews/tideport.webp",
+      "source": "Gallery preview of the TIDEPORT WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "a71724874873cf36f54b01b9e3adb21e254ac8b6536f42603b10bac3df88ceb8"
+    },
+    {
+      "path": "assets/art/tideport-views.webp",
+      "source": "Landscape and portrait browser captures of the five tideport views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "f8302dab88229446e96b19f186cb9032fcedff21d98560e7f9c73c91cd23038f"
+    },
+    {
+      "path": "assets/previews/flux-core.webp",
+      "source": "Gallery preview of the FLUX COMPUTE WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "b4e869df0ef1cca630e335e7bb2a2a192fbc19ea9045ba87ddd7a93d7a713203"
+    },
+    {
+      "path": "assets/art/flux-core-views.webp",
+      "source": "Landscape and portrait browser captures of the five flux-core views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "9c0930852d7608b089d1ed424ef357992d68f786d4dcf99b571ee38727b9dd46"
+    },
+    {
+      "path": "assets/previews/blue-abyss.webp",
+      "source": "Gallery preview of the BATHYSCAPHE WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "50c4aca349445bf0f53f3543fc370cac49529c25c602d2752138aa7953005f56"
+    },
+    {
+      "path": "assets/art/blue-abyss-views.webp",
+      "source": "Landscape and portrait browser captures of the five blue-abyss views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "a3472b6ad849920cfeed9e99ff68eebb83784aff4c583b11faf7397f1e7960c7"
+    },
+    {
+      "path": "assets/previews/skyport.webp",
+      "source": "Gallery preview of the AIRFIELD WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "f0df44d47660698ae6a0b879a2d4db15e68ee065cfec74c8cbd72bda80cb3205"
+    },
+    {
+      "path": "assets/art/skyport-views.webp",
+      "source": "Landscape and portrait browser captures of the five skyport views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "96ad16782b8ff4e7b504ae8fa13c91bbd9d3b4e5c93d14c59fd5ffb8751a551a"
+    },
+    {
+      "path": "assets/previews/strata.webp",
+      "source": "Gallery preview of the STRATA MINE WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "8e45bace164af1c906756a95c6fd7743428b9ca8e8a12bb0865a8be29a2983dd"
+    },
+    {
+      "path": "assets/art/strata-views.webp",
+      "source": "Landscape and portrait browser captures of the five strata views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "a1a6692e3d87fcaceba6bf50f9325e0dad72e2fe9db460d818badd4450dc9fca"
+    },
+    {
+      "path": "assets/previews/cyclone.webp",
+      "source": "Gallery preview of the STORM ATLAS WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "cfb86f19ba6873866514ab6280ca7dd238b2a6dd0beb7cc677438b7a46a5a7d8"
+    },
+    {
+      "path": "assets/art/cyclone-views.webp",
+      "source": "Landscape and portrait browser captures of the five cyclone views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "f6804105400065f6b97c649a251aeb423e1f64f44a3e910aa3a86265958f4a35"
+    },
+    {
+      "path": "assets/previews/wafer-fab.webp",
+      "source": "Gallery preview of the WAFER FAB WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "3bdb0aa79912ea55d9047aab704f78fd616945af918569a41a1f2e218eda117b"
+    },
+    {
+      "path": "assets/art/wafer-fab-views.webp",
+      "source": "Landscape and portrait browser captures of the five wafer-fab views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "3719ba2e20f022b4648b272f08cbe572dd4b1ac9325b6e839f50e1e03e777ae1"
+    },
+    {
+      "path": "assets/previews/orbital-lab.webp",
+      "source": "Gallery preview of the ORBITAL LAB WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "d81c4bf840c59c98bdef0ea5498d9a9373fa4c4a44723d073ca9b2d5a3d283c8"
+    },
+    {
+      "path": "assets/art/orbital-lab-views.webp",
+      "source": "Landscape and portrait browser captures of the five orbital-lab views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "575764ff80e54a5115188bf1bf4944706bc0e63e0bba711a42ebf68c15748a73"
+    },
+    {
+      "path": "assets/previews/subterra.webp",
+      "source": "Gallery preview of the URBAN GRID WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "207d4eb98738319a21871cf664f25904d43c4f1163d59680f381958d6e7ba6ab"
+    },
+    {
+      "path": "assets/art/subterra-views.webp",
+      "source": "Landscape and portrait browser captures of the five subterra views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "88d5bcfc4404ec4da23251890a4ec8e1ab9d5bfeb145bbcd9f33d42dea13d3d1"
+    },
+    {
+      "path": "assets/previews/wind-shelf.webp",
+      "source": "Gallery preview of the OFFSHORE WIND WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "5dfea115d4f427efc49dc391c488fb02b4a1e1dca3f2ace1f24f1a8ad3bdb0a5"
+    },
+    {
+      "path": "assets/art/wind-shelf-views.webp",
+      "source": "Landscape and portrait browser captures of the five wind-shelf views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "c8a7682779835a45997d746d3484a1e0dd9af5d9046e23145194f63c881f7c65"
+    },
+    {
+      "path": "assets/previews/cargo-grid.webp",
+      "source": "Gallery preview of the CARGO GRID WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "05a6f387c96733d12d166fe3805938c6587a20ef46952b8fc9be368b578fdf2a"
+    },
+    {
+      "path": "assets/art/cargo-grid-views.webp",
+      "source": "Landscape and portrait browser captures of the five cargo-grid views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "1e04e0eddd11b9aaf7e92630a31e5a54408c11ff8c3fa9a8c85e08144bdc826b"
+    },
+    {
+      "path": "assets/previews/stadium.webp",
+      "source": "Gallery preview of the STADIUM WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "39256895259c72fb21a714f230cde21afa487f312061b0d81f8d38d8cf8b9a4a"
+    },
+    {
+      "path": "assets/art/stadium-views.webp",
+      "source": "Landscape and portrait browser captures of the five stadium views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project capture. Underlying scene assets retain their terms in docs/licensing/voyage-assets.txt",
+      "status": "composite",
+      "sha256": "8c2dbb3cf75d5febeb861d336471956bdf480b0342c5ef12ef739f7dcac3e134"
     }
   ]
 }
