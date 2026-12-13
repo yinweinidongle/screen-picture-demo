@@ -1,0 +1,69 @@
+/* SPDX-License-Identifier: MIT */
+:root {
+  --accent: #104cb0;
+  --active: #fff;
+  --ink: #122f55;
+  --dim: #405b80;
+  --panel: 244 249 255;
+  --radius: 0.12rem;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  background: #fbfdff96;
+}
+.unit {
+  background: #f8fbffd9;
+  border-top: 2px solid var(--accent);
+}
+.unit h2:before {
+  content: '+';
+  color: #ea681b;
+  font: 1.5rem var(--number);
+}
+.unit h2 small {
+  margin-left: auto;
+}
+nav .key[aria-pressed='true'] {
+  background: #0f45a4;
+  color: white;
+  border-radius: 0;
+}
+.identity h1 {
+  font-weight: 800;
+}
+@media (min-width: 1021px) and (min-height: 601px) and (min-aspect-ratio: 13/10) {
+  :root {
+    --width: 17.7rem;
+  }
+  .left {
+    align-self: flex-end;
+  }
+  .right {
+    align-self: flex-start;
+  }
+  .transport {
+    left: var(--edge);
+    top: 7rem;
+    transform: none;
+    bottom: auto;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    padding: 0;
+  }
+  nav i {
+    display: none;
+  }
+  nav .key {
+    flex-direction: column;
+    min-width: 5.8rem;
+    height: 4.4rem;
+    background: #f7faffbf;
+    gap: 0.26rem;
+  }
+  .view-tools {
+    background: white;
+  }
+}

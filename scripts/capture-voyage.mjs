@@ -58,40 +58,56 @@ const voyagePresets = {
 };
 const args = process.argv.slice(2);
 const prism = args[0] === '--prism';
+const dimensions = args[0] === '--dimensions';
 const frontier = args[0] === '--frontier';
-if (prism || frontier) args.shift();
-const series = frontier ? 'frontier' : prism ? 'prism' : 'voyage';
-const presets = prism
+if (prism || frontier || dimensions) args.shift();
+const series = dimensions ? 'dimensions' : frontier ? 'frontier' : prism ? 'prism' : 'voyage';
+const presets = dimensions
   ? {
-      pulse: {},
-      caldera: {},
-      singularity: {},
-      floe: { 2: 'phase=11.7', 3: 'day:1' },
-      resonance: {},
-      optica: {},
-      descent: { 1: 'timepoint=14.2', 2: 'timepoint=17.8', 3: 'ghost', 4: 'timepoint=23.1' },
-      span: { 2: 'night', 3: 'night' },
-      relic: {},
-      canopy: {},
-      selvedge: {},
-      orderflow: {},
+      calibre: {},
+      'drone-ballet': {},
+      cenote: {},
+      tomogram: {},
+      murmuration: {},
+      anamorph: {},
+      kinetic: {},
+      photogram: {},
+      crease: {},
+      dougong: {},
+      parallax: {},
+      hyperspace: {},
     }
-  : frontier
+  : prism
     ? {
-        'ice-array': {},
-        moire: {},
-        transit: { 1: 'mid' },
-        connectome: {},
-        attosecond: {},
-        heliostat: {},
-        electrolyzer: {},
-        'carbon-vault': {},
-        refinery: {},
-        'ion-cell': {},
-        'research-engine': {},
-        'sky-city': {},
+        pulse: {},
+        caldera: {},
+        singularity: {},
+        floe: { 2: 'phase=11.7', 3: 'day:1' },
+        resonance: {},
+        optica: {},
+        descent: { 1: 'timepoint=14.2', 2: 'timepoint=17.8', 3: 'ghost', 4: 'timepoint=23.1' },
+        span: { 2: 'night', 3: 'night' },
+        relic: {},
+        canopy: {},
+        selvedge: {},
+        orderflow: {},
       }
-    : voyagePresets;
+    : frontier
+      ? {
+          'ice-array': {},
+          moire: {},
+          transit: { 1: 'mid' },
+          connectome: {},
+          attosecond: {},
+          heliostat: {},
+          electrolyzer: {},
+          'carbon-vault': {},
+          refinery: {},
+          'ion-cell': {},
+          'research-engine': {},
+          'sky-city': {},
+        }
+      : voyagePresets;
 const galleryOnly = args.length === 1 && args[0] === '--gallery';
 const selected = galleryOnly ? [] : args.length ? [...new Set(args)] : Object.keys(presets);
 for (const id of selected) assert.ok(Object.hasOwn(presets, id), 'Unknown scene ' + id);
@@ -180,7 +196,7 @@ async function render(browser, id) {
       if (width === 1920) cover = await encode(page, [await page.screenshot()], 'single', 0.902);
       await page.addStyleTag({ content: '[data-hide=true] .exit{display:none}' });
       // Keep the asymmetric camera projection used by the visible dashboard.
-      if (prism || frontier)
+      if (prism || frontier || dimensions)
         await page.addStyleTag({ content: 'main>:not(.world){visibility:hidden!important}' });
       else await action(page, 'hide');
       const count = await page.locator('nav .view').count();
@@ -262,7 +278,7 @@ async function phoneSheet(browser, ids, width, height, cols) {
 async function captureHome(page) {
   const { width, height } = page.viewportSize();
   const total = await page.evaluate(() => document.documentElement.scrollHeight);
-  if (total <= 16384) return page.screenshot({ fullPage: true, animations: 'disabled' });
+  if (total <= 8192) return page.screenshot({ fullPage: true, animations: 'disabled' });
   const sheet = await page.evaluateHandle(
     ({ width, total }) => {
       const canvas = document.createElement('canvas');
@@ -366,15 +382,16 @@ async function gallery(browser) {
     assert.ok(sheet.startsWith('data:image/webp;base64,'));
     output.set(series + '/overview.webp', Buffer.from(sheet.split(',')[1], 'base64'));
     for (const [width, height, name] of [
-      [1280, 840, 'home-preview.png'],
-      [390, 844, 'home-mobile-preview.png'],
+      // Keep the long README previews readable at their actual display widths.
+      [1024, 800, 'home-preview.png'],
+      [360, 800, 'home-mobile-preview.png'],
     ]) {
       await page.setViewportSize({ width, height });
       await settle(page);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       output.set(name, await captureHome(page));
     }
-    if (prism || frontier) {
+    if (prism || frontier || dimensions) {
       output.set(series + '/portrait.webp', await phoneSheet(browser, ids, 390, 844, 6));
       output.set(series + '/landscape.webp', await phoneSheet(browser, ids, 844, 390, 3));
     }

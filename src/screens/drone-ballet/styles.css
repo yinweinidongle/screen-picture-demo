@@ -1,0 +1,83 @@
+/* SPDX-License-Identifier: MIT */
+:root {
+  --accent: #73fcf3;
+  --panel: 12 11 37;
+  --ink: #f0f2ff;
+  --dim: #c7c3df;
+  --radius: 1.22rem;
+}
+.unit {
+  background: linear-gradient(137deg, #6759ae29, #1a183449);
+  border-color: #c8bdff30;
+}
+.queue {
+  flex-direction: column;
+  counter-reset: item;
+}
+.queue .key {
+  justify-content: flex-start;
+  gap: 1.1rem;
+  border: 0;
+  border-radius: 0.8rem;
+  padding: 1.42rem 0.9rem;
+}
+.queue .key:before {
+  counter-increment: item;
+  content: '0' counter(item);
+  font: 1rem var(--number);
+  opacity: 0.65;
+}
+.queue .key[aria-pressed='true'] {
+  background: linear-gradient(90deg, #7658e5, #5038b329);
+  color: white;
+}
+.sequence {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(48rem, 87vw);
+  padding: 0.55rem 1.25rem;
+  border-radius: 1rem;
+  background: #151435c9;
+  font: 0.9rem var(--number);
+  white-space: nowrap;
+}
+.sequence canvas {
+  flex: 1;
+  min-width: 0;
+  height: 2.2rem;
+}
+@media (min-width: 1021px) and (min-height: 601px) and (min-aspect-ratio: 13/10) {
+  :root {
+    --width: 16rem;
+  }
+  .left {
+    align-self: flex-start;
+    margin-top: 4rem;
+  }
+  .right {
+    align-self: flex-end;
+    margin-bottom: 4rem;
+  }
+  nav {
+    background: none;
+    border: 0;
+  }
+  nav .key {
+    border-radius: 1.6rem;
+  }
+  header {
+    background: linear-gradient(#08051f, transparent);
+  }
+  .identity h1 {
+    font-style: italic;
+  }
+  .transport {
+    flex-direction: column-reverse;
+  }
+}
+@media (max-height: 510px) {
+  .sequence {
+    display: none;
+  }
+}

@@ -757,7 +757,7 @@ footer > a:last-child:hover {
   .filters:has(button:nth-child(7)) button {
     grid-column: span 3;
   }
-  .filters:has(button:nth-child(7)) button:nth-child(n + 5) {
+  .filters:has(button:nth-child(7)):not(:has(button:nth-child(8))) button:nth-child(n + 5) {
     grid-column: span 4;
   }
   .filters:not(:has(button:nth-child(5))) {
@@ -766,5 +766,19 @@ footer > a:last-child:hover {
   .filters button {
     padding: 0.67rem 1px;
     font-size: 11px;
+  }
+}
+.filters button[data-filter='dimensions']:not([aria-pressed='true']) {
+  color: #becaff;
+}
+@media (min-width: 538px) and (max-width: 620px) {
+  .filters:has(button:nth-child(8)) button {
+    padding-inline: 3px;
+    flex: auto;
+  }
+}
+@media (min-width: 761px) and (max-width: 975px) {
+  .collection-heading:has(button:nth-child(8)) {
+    flex-wrap: wrap;
   }
 }
