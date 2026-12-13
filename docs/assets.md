@@ -75,6 +75,25 @@ npm run record:frontier -- heliostat
 npm run build
 ```
 
-The second Sun Tower capture places the updated five-view strip in its camera buttons. The gallery command generates a [desktop contact sheet](media/frontier/overview.webp), [portrait sheet](media/frontier/portrait.webp), [landscape sheet](media/frontier/landscape.webp) and both Home screenshots. It checks the embedded covers against the source images before writing a sheet. For Home pages taller than 16,384 CSS pixels it captures successive viewports, then joins the rows in a software canvas. The media tests check that the page header never repeats at a texture boundary.
+The second Sun Tower capture places the updated five-view strip in its camera buttons. The gallery command generates a [desktop contact sheet](media/frontier/overview.webp), [portrait sheet](media/frontier/portrait.webp), [landscape sheet](media/frontier/landscape.webp) and both Home screenshots. It checks the embedded covers against the source images before writing a sheet. For Home pages taller than 8,192 CSS pixels it captures successive viewports, then joins the rows in a software canvas. The media tests check that the page header never repeats at a texture boundary.
 
 To update one recording, replace `heliostat` with another screen ID. Omit the ID to process the collection sequentially. The [recorder](../scripts/record-frontier.mjs) advances the page clock, activates real UI controls and records the 1280 × 720 viewport. It uses selected cuts and time scaling. It encodes an infinite 736 × 414 WebP loop at 12 frames per second, decodes every frame to check the file and updates the [capture inventory](media/capture-manifest.json). Review the motion visually as well. The gallery loads stills on demand and never downloads these documentation clips at startup.
+
+## Dimensions
+
+The [twelve screens](screens/dimensions.en.md) build from the committed assets. Three scenes use small GLB part libraries. The watch assembles its movement in the browser, the athlete uses an articulated rig and the brackets form a nine-layer assembly. The other scenes generate geometry, volume data and textures at runtime. The [asset notes](licensing/dimensions-assets.txt) describe their provenance.
+
+Only rebuild the mesh libraries when changing their geometry. The optional generator was tested with Python 3.13 and `bpy==5.3.1` in a separate environment. Run `python scripts/prepare_dimensions.py` there, inspect the meshes, then update the three model checksums in `assets/manifest.json`. The normal build bundles the GLBs locally.
+
+To regenerate the media, install the project's Chromium browser and run the commands below from the repository root. Each capture reads the built standalone pages. Rebuild between the individual pages and the gallery so that the Home captures include the new covers.
+
+```sh
+npm run build
+npm run capture:dimensions
+npm run build
+npm run capture:dimensions -- --gallery
+npm run record:dimensions
+npm run build
+```
+
+A screen ID after `--` limits page captures or recordings to a specific screen. The scripts update the capture checksums. Commit the changed files and matching manifests together. For the portable gallery alone, use `npm run export:dimensions`.

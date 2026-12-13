@@ -2,7 +2,13 @@
 
 [Live gallery](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [中文](../README.md) · [Contributing](../CONTRIBUTING.md)
 
-Explore 54 interactive dashboards built with Three.js, shaders and D3. Follow a container from ship to yard, cross a hurricane eyewall or watch an automated wafer transfer. Home uses actual browser captures and runs one live scene at a time. All readings are simulated.
+Explore 66 interactive dashboards built with Three.js, shaders and D3. Follow a container from ship to yard, cross a hurricane eyewall or watch an automated wafer transfer. Home uses actual browser captures and runs one live scene at a time. All readings are simulated.
+
+## Dimensions · Twelve spatial experiments
+
+[Open Dimensions](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions) · [Controls, techniques and recordings](screens/dimensions.en.md) · [Offline gallery](https://yinweinidongle.github.io/screen-picture-demo/dimensions-offline.zip)
+
+[![Dimensions, scenes 55–66](media/dimensions/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions)
 
 ## Frontier · Twelve interactive science and engineering scenes
 

@@ -1,0 +1,60 @@
+/* SPDX-License-Identifier: MIT */
+:root {
+  --accent: #edbe81;
+  --ink: #fff1df;
+  --dim: #c9b59f;
+  --panel: 19 14 12;
+  --radius: 0;
+}
+.identity h1,
+.unit h2 {
+  font-family: var(--serif);
+}
+.heading {
+  font: 1rem Georgia;
+  letter-spacing: 0.32em;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.unit {
+  background: linear-gradient(110deg, #43291a40, #120f0d10);
+  border-width: 1px 0;
+  gap: 1.2rem;
+  padding: 1.5rem 0.4rem;
+}
+.case h2 {
+  font-size: 1.5rem;
+}
+.bigstat .reading {
+  font-family: Georgia;
+  font-size: 3.62rem;
+}
+@media (min-width: 1021px) and (min-height: 601px) and (min-aspect-ratio: 13/10) {
+  nav {
+    border: 0;
+    gap: 0.75rem;
+    background: #130d0ac4;
+    border-radius: 5rem;
+    padding: 0.65rem 1.4rem;
+  }
+  nav .key {
+    border-radius: 3rem;
+  }
+  nav .key.view .symbol {
+    display: none;
+  }
+  nav .view:before {
+    content: attr(data-index);
+    font: italic 0.9rem Georgia;
+    opacity: 0.66;
+  }
+  .left {
+    align-self: flex-start;
+    margin-top: 5vh;
+  }
+  .right {
+    align-self: flex-end;
+    margin-bottom: 7vh;
+  }
+}

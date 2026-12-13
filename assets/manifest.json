@@ -1502,6 +1502,222 @@
       "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/frontier-assets.txt",
       "status": "composite",
       "sha256": "420e1027facfab61b04ae77a5044b4cd71e0afd94fb67fc1487abbc550e6eb6a"
+    },
+    {
+      "path": "assets/models/calibre.glb",
+      "author": "VIZ / LAB contributors",
+      "source": "Original Blender part library created by scripts/prepare_dimensions.py",
+      "license": "MIT",
+      "status": "original",
+      "sha256": "017a98a1f423bad92fe886f829355bbb5aceb75b4902066f8c04c49bf760c5d6"
+    },
+    {
+      "path": "assets/models/kinetic.glb",
+      "author": "VIZ / LAB contributors",
+      "source": "Original Blender part library created by scripts/prepare_dimensions.py",
+      "license": "MIT",
+      "status": "original",
+      "sha256": "31e423f4ceab61199e0c2ca840274461581826c2f2fc3e06e265c582ce4716a9"
+    },
+    {
+      "path": "assets/models/dougong.glb",
+      "author": "VIZ / LAB contributors",
+      "source": "Original Blender part library created by scripts/prepare_dimensions.py",
+      "license": "MIT",
+      "status": "original",
+      "sha256": "4742a6948d6a155f14543b9368175f15730142e784c7644ae66aed0c0f366cdd"
+    },
+    {
+      "path": "assets/previews/calibre.webp",
+      "source": "Gallery preview of the HAUTE HORLOGERIE WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "0f00011f6b5e2e1d2bd32826133598a864bc445dee473556d11927fefac12cc3"
+    },
+    {
+      "path": "assets/art/calibre-views.webp",
+      "source": "Landscape and portrait browser captures of the five calibre views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "0a000402e99b13228f612b9c9d7c8a3e97a287165e70ff3a7bbf2820c714b05c"
+    },
+    {
+      "path": "assets/previews/drone-ballet.webp",
+      "source": "Gallery preview of the DRONE BALLET WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "c3c6fe5f39065618fbf237782ab52dd0a0fb53f7cd72a4f613214edcf55e8db8"
+    },
+    {
+      "path": "assets/art/drone-ballet-views.webp",
+      "source": "Landscape and portrait browser captures of the five drone-ballet views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "0a13ddfb01a6073884b4891287304bb51b80f13aa064e37ce58c1a2d322390e5"
+    },
+    {
+      "path": "assets/previews/cenote.webp",
+      "source": "Gallery preview of the CAVE EXPLORATION WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "bc0d1e232ab2f505c58ec86d9a4ce4c0277cdbde1f266b216a09b56f1ade17c1"
+    },
+    {
+      "path": "assets/art/cenote-views.webp",
+      "source": "Landscape and portrait browser captures of the five cenote views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "37a6673f19f8142273c345ad3e37df893f9dee314a17d6bf29febab53e86bb28"
+    },
+    {
+      "path": "assets/previews/tomogram.webp",
+      "source": "Gallery preview of the VOLUME INSPECTION WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "27ed4c623223e24ef46815086eaac8e7383f3e8139bf3feca7c292e69cfa1cb3"
+    },
+    {
+      "path": "assets/art/tomogram-views.webp",
+      "source": "Landscape and portrait browser captures of the five tomogram views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "afa701ea74f33f84a2909728d06cc6664228c1dd3f56a186bd4c3edba54a5d6e"
+    },
+    {
+      "path": "assets/previews/murmuration.webp",
+      "source": "Gallery preview of the MURMURATION WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "58c6a9f0f8772bdde77473b87a112103ea9db4f8df43532dad6b6e1c68488421"
+    },
+    {
+      "path": "assets/art/murmuration-views.webp",
+      "source": "Landscape and portrait browser captures of the five murmuration views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "b7abbee8749d8f214dfafcbe72435496a32ea6b401680ad62bff3d270f14acf4"
+    },
+    {
+      "path": "assets/previews/anamorph.webp",
+      "source": "Gallery preview of the ANAMORPHOSIS WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "8746b5dc9e4b3760259e0f7090e3de001e78df0d1f3fcd8faf1fc46041b6db9a"
+    },
+    {
+      "path": "assets/art/anamorph-views.webp",
+      "source": "Landscape and portrait browser captures of the five anamorph views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "ad5cc59bd0d277f58799701229da0c65fcf17a20b1667601c152725a985b84c3"
+    },
+    {
+      "path": "assets/previews/kinetic.webp",
+      "source": "Gallery preview of the MOTION STUDY WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "6a6881e31b32291549fbe37e3fea6b968e5d5fd4940e05c30a29d7f5d9eba32e"
+    },
+    {
+      "path": "assets/art/kinetic-views.webp",
+      "source": "Landscape and portrait browser captures of the five kinetic views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "cd905cde1654c28feb4d073062793789b428b9fa7df93683c1d6e7b2b3d25cdb"
+    },
+    {
+      "path": "assets/previews/photogram.webp",
+      "source": "Gallery preview of the PHOTOGRAMMETRY WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "9a29612b1038272bc097285a95bc9e87e81dd6f4717c950256908fd225c2f525"
+    },
+    {
+      "path": "assets/art/photogram-views.webp",
+      "source": "Landscape and portrait browser captures of the five photogram views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "d97b434bfbbc10aa831c031e322f7e27f65dbfad2b37e0a6f6a646adc6a2e95a"
+    },
+    {
+      "path": "assets/previews/crease.webp",
+      "source": "Gallery preview of the DEPLOYABLES WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "06d1834701690029e2829d1019a43bb5f98f4f106cac07e64f91807aafd21f48"
+    },
+    {
+      "path": "assets/art/crease-views.webp",
+      "source": "Landscape and portrait browser captures of the five crease views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "0237e3d1d0e23e0b94e08150926b20ad2569fc8d28cf0ea49a7b27e71b087cab"
+    },
+    {
+      "path": "assets/previews/dougong.webp",
+      "source": "Gallery preview of the TIMBER JOINERY WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "cf1c14fb4059a1e71d0fee0219a9396e740e66a489c88caec62387f55949b132"
+    },
+    {
+      "path": "assets/art/dougong-views.webp",
+      "source": "Landscape and portrait browser captures of the five dougong views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "21aecf5b3ed211e873ddd48dd927ffa79142fa85e5e670daaa37b20fd428d35f"
+    },
+    {
+      "path": "assets/previews/parallax.webp",
+      "source": "Gallery preview of the STELLAR PARALLAX WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "37ca6217ba1db0fdbee4d74856f52d8d06134ad2391ab156e97110a9d2fa304a"
+    },
+    {
+      "path": "assets/art/parallax-views.webp",
+      "source": "Landscape and portrait browser captures of the five parallax views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "d3e3316c3fd4cb4b55c2aae046cbdec0f87794d40eb701d016b5439dd960b611"
+    },
+    {
+      "path": "assets/previews/hyperspace.webp",
+      "source": "Gallery preview of the HYPERSPACE WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "cea3ec7275f4807cb98a1a70a95b8f33bd8591015242e55e7c01750588254dd2"
+    },
+    {
+      "path": "assets/art/hyperspace-views.webp",
+      "source": "Landscape and portrait browser captures of the five hyperspace views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
+      "status": "composite",
+      "sha256": "7e6c30407dbf6bcc652d548ea2058004eaa6f11f250aaa482446a17c1d122a73"
     }
   ]
 }

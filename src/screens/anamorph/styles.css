@@ -1,0 +1,79 @@
+/* SPDX-License-Identifier: MIT */
+:root {
+  --accent: #b53011;
+  --ink: #271c15;
+  --dim: #594e43;
+  --panel: 252 246 237;
+  --active: white;
+  --radius: 0;
+}
+.veil {
+  background: linear-gradient(90deg, #f8f4ecad, transparent 32%, transparent 72%, #f8f4ecad);
+}
+.identity h1,
+.unit h2 {
+  font-family: var(--serif);
+}
+.unit {
+  border-width: 1px 0;
+  background: #fffcf052;
+  backdrop-filter: blur(15px);
+}
+.piece {
+  flex-direction: column;
+  counter-reset: art;
+}
+.piece .key {
+  border: none;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+}
+.piece .key:before {
+  counter-increment: art;
+  content: 'Study　0' counter(art);
+  font: italic 1rem Georgia;
+}
+@media (min-width: 1021px) and (min-height: 601px) and (min-aspect-ratio: 13/10) {
+  :root {
+    --width: 15rem;
+    --edge: 3.4rem;
+  }
+  header {
+    height: 7.4rem;
+  }
+  .identity h1 {
+    font-size: 2.2rem;
+  }
+  .heading b {
+    font: italic 2.6rem Georgia;
+  }
+  .right {
+    align-self: flex-end;
+  }
+  .left {
+    align-self: flex-start;
+    margin-top: 5rem;
+  }
+  .transport {
+    left: var(--edge);
+    transform: none;
+  }
+  nav {
+    gap: 0.5rem;
+    background: none;
+    backdrop-filter: none;
+    border: 0;
+  }
+  nav .key {
+    border-radius: 0;
+    border-top: 2px solid #705e4850;
+  }
+  nav .view .symbol {
+    display: none;
+  }
+  nav .key[aria-pressed='true'] {
+    background: none;
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}

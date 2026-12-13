@@ -61,3 +61,7 @@ Scenes 31 through 42 use procedural models, shaders, simulations, icon paths and
 ## Frontier collection
 
 Scenes 43 through 54 use original, procedurally generated geometry, shaders, textures, icon paths and synthetic examples. The project MIT license covers this work. The bundled [Three.js](docs/licensing/three-webgpu-MIT.txt) code and [Chakra Petch Medium](docs/licensing/chakra-petch-OFL.txt) font retain their respective MIT and SIL Open Font License notices. The [asset notes](docs/licensing/frontier-assets.txt) also cover the browser captures, fallback strips and recorded demonstrations. The [subject references](docs/screens/frontier.en.md#reading-the-displays) provide context. No figures or datasets were copied from them.
+
+## Dimensions collection
+
+Scenes 55 through 66 include original meshes, shaders, procedural motion and diagrams under the project MIT license. See the [asset notes](docs/licensing/dimensions-assets.txt) and [star distance references](docs/screens/dimensions.en.md#65--stellar-parallax). The [Three.js license](docs/licensing/three-webgpu-MIT.txt) and the [Chakra Petch font license](docs/licensing/chakra-petch-OFL.txt) are included in the offline archive.

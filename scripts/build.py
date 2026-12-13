@@ -30,6 +30,8 @@ def build(target="all", mode="all", out=None):
     if mode in ["standalone", "all"]:
         builders.append(Builder(output / "standalone", "standalone"))
     for builder in builders:
+        if target == "all" and builder.mode == "web":
+            builder.bundle_series(entries)
         for entry in entries:
             if target in ["all", entry["id"]]:
                 builder.screen(entry)

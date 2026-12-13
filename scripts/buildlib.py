@@ -78,6 +78,7 @@ SERIES = {
     "voyage": "全景巡航",
     "prism": "棱镜实验室",
     "frontier": "科学前沿",
+    "dimensions": "维度",
 }
 
 
@@ -232,7 +233,28 @@ class Builder:
     def __init__(self, out, mode):
         self.out = Path(out)
         self.mode = mode
+        self.modules = {}
         self.out.mkdir(parents=True, exist_ok=True)
+
+    def bundle_series(self, entries):
+        """Cache common rendering code across the series in a full web build."""
+        ids = [e["id"] for e in entries if collection(e)]
+        if self.mode != "web" or not ids:
+            return
+        self.modules = json.loads(
+            subprocess.check_output(
+                [
+                    "node",
+                    "scripts/bundle-screen.mjs",
+                    "--series",
+                    str(self.out.resolve() / "_assets"),
+                    *ids,
+                ],
+                cwd=ROOT,
+            )
+        )
+        if set(self.modules) != set(ids):
+            raise ValueError("Missing series entry in the web module graph")
 
     def resource(self, data, stem, extension, mime=None):
         if self.mode == "standalone":
@@ -332,6 +354,8 @@ class Builder:
             style = (folder / "voyage/deck.css").read_text()
             if series in ("prism", "frontier"):
                 style += "\n" + (folder / "prism/controls.css").read_text()
+            if series == "dimensions":
+                style += "\n" + (folder / "dimensions/exhibit.css").read_text()
             if series == "frontier":
                 style += "\n" + (folder / "frontier/studio.css").read_text()
             replacements[f"/*__{series.upper()}_CSS__*/"] = style
@@ -376,6 +400,15 @@ class Builder:
             )
         for bundle in ["/*__EARTH_BUNDLE__*/", "/*__MODULE_BUNDLE__*/"]:
             if bundle not in content:
+                continue
+            if entry["id"] in self.modules and bundle == "/*__MODULE_BUNDLE__*/":
+                file = self.modules[entry["id"]]
+                content = re.sub(
+                    r"<script>\s*" + re.escape(bundle) + r"\s*</script>",
+                    f'<script type="module" src="_assets/{file}"></script>',
+                    content,
+                )
+                extra_notices.append("docs/licensing/three-webgpu-MIT.txt")
                 continue
             replacements[bundle] = subprocess.run(
                 ["node", "scripts/bundle-screen.mjs", str(source / "app.js")],

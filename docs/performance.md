@@ -85,3 +85,28 @@ The [Frontier scenes](screens/frontier.en.md) use the same sampling procedure as
 The graph in Connectome and the detectors in Ice Array mostly draw lines and points. Triangle counts exclude those primitives. The city’s canal uses a separate reflection pass over selected layers. The station camera hides the outdoor city. Sun Tower renders 9,426 mirrors using instancing. Only mechanisms near the camera use articulated geometry, adding at most one draw call. The far overhead view skips this pass. Hydrogen hides the plates outside each close-up.
 
 For an animation check, open each standalone scene separately, allow ordinary motion and leave the controls at their defaults. Verify the WebGL drawing-buffer size before and after sampling. A slower device may render fewer internal pixels than the viewport. The gallery preview also has a smaller pixel budget and caps its update rate. Compare frame intervals on the display hardware that will run the show.
+
+## Dimensions
+
+Full web builds share ECMAScript modules across Voyage, Prism, Frontier and Dimensions. On this 66-screen build the entry scripts for those 48 pages totalled 36,337,978 bytes when built individually. Shared chunks and screen entries together totalled 1,633,647 bytes before transfer compression. These figures exclude static images, styles and the common runtime. Each offline page still embeds its dependencies so it opens directly from disk.
+
+The table records one local run of the [twelve scenes](screens/dimensions.en.md). Each standalone page opened offline in Chromium on an Apple M5 using ANGLE Metal. The viewport was 1920 × 1080 at device scale 1. All default cameras retained a 1920 px drawing buffer width. The sample started 950 ms after the scene and fonts were ready and lasted 3.6 seconds with normal motion enabled.
+
+To measure cadence, count animation frames containing WebGL draws and compute the time between consecutive draws using animation timestamps. The 95th percentile is a frame interval, independent of GPU execution time. The two rightmost columns come from the last published renderer counters on the main element. They include post-processing. Point clouds, lines and shader work such as volume sampling contribute little to triangle counts.
+
+| Initial view   | Drawn frames/s | p95 interval (ms) | Draw calls | Triangles |
+| -------------- | -------------: | ----------------: | ---------: | --------: |
+| `calibre`      |             30 |              33.4 |        138 |   179,146 |
+| `drone-ballet` |             30 |              33.4 |         11 |    12,182 |
+| `cenote`       |             30 |              33.4 |         10 |   143,374 |
+| `tomogram`     |             30 |              33.4 |          8 |        22 |
+| `murmuration`  |             30 |              33.4 |          8 |    39,610 |
+| `anamorph`     |             30 |              33.4 |         16 |    40,682 |
+| `kinetic`      |             30 |              33.4 |        155 |    28,348 |
+| `photogram`    |             30 |              33.4 |         34 |     1,114 |
+| `crease`       |             30 |              33.4 |         11 |       334 |
+| `dougong`      |             30 |              33.4 |         68 |    40,060 |
+| `parallax`     |             30 |              33.4 |          9 |       138 |
+| `hyperspace`   |             30 |              33.4 |          9 |     7,418 |
+
+The test environment delivered 30 frames per second for every initial view. This is an observed cadence for that run. Allow for differences in display refresh rate, resolution, browser and camera. Repeat with the intended device, especially during close-ups, full-screen playback and camera transitions.

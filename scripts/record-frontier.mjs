@@ -6,97 +6,171 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
-const shots = {
-  'ice-array': [
-    ['replay', 2.1, 24, 3.85],
-    ['view:1', 0, 20, 1.28],
-    ['event:1 view:2', 2.07, 18, 4.2],
-    ['event:2 view:3', 2.26, 19, 4.1],
-    ['view:4', 1.66, 17, 0.88],
-  ],
-  moire: [
-    ['', 0, 17, 1, ['gap', 64, 3]],
-    ['view:1', 0.08, 21, 1.33],
-    ['', 0, 22, 0.92, ['theta', 2.3, 1.1]],
-    ['view:2', 2.06, 16, 1.24],
-    ['view:3', 2.16, 21, 1.43, ['theta', 1.1, 3.9]],
-  ],
-  transit: [
-    ['', 0, 18, 0.39],
-    ['mid', 2.88, 27, 1, ['phase', 190, 810]],
-    ['view:2 play', 2.91, 24, 0.97, ['lambda', 3730, 4300]],
-    ['view:3', 3.02, 16, 4.1],
-    ['view:4', 2.93, 16, 1.2],
-  ],
-  connectome: [
-    ['', 0, 18, 1.5],
-    ['focus:3 view:1', 0.15, 21, 1.33],
-    ['view:2 focus:6 isolate step:1', 2.13, 9, 1.32],
-    ['step:2', 0, 8, 1.04],
-    ['step:4', 0, 10, 1],
-    ['isolate view:3', 2.36, 16, 1.5],
-    ['view:4', 2.38, 15, 2.2],
-  ],
-  attosecond: [
-    ['', 0, 16, 0.52],
-    ['view:1', 6.89, 17, 2.58],
-    ['view:2', 1.62, 25, 0.92, ['delay', 745, 0]],
-    ['view:3 width:0 delay=1000', 1.83, 17, 1.16],
-    ['view:4 scan', 2.26, 20, 2.13],
-  ],
-  heliostat: [
-    ['', 0, 21, 0.91, ['hour', 1055, 1142]],
-    ['timepoint:0 view:1', 3.42, 17, 1.61],
-    ['view:2 timepoint:1', 3.53, 17, 1.2],
-    ['view:3 timepoint:3', 3.51, 21, 1.88],
-    ['view:4', 3.51, 21, 1.38, ['hour', 1194, 987]],
-  ],
-  electrolyzer: [
-    ['', 0, 13, 1],
-    ['view:1', 0.04, 20, 1.56],
-    ['view:0', 0, 19, 1.8],
-    ['view:2', 2.87, 16, 1.21],
-    ['view:3', 2.82, 16, 1.35],
-    ['view:4', 2.88, 16, 1.16],
-  ],
-  'carbon-vault': [
-    ['', 0, 18, 1, ['lift', 0, 92]],
-    ['view:1', 2.65, 14, 1.49],
-    ['view:2', 2.36, 19, 1.4, ['year', 4, 20]],
-    ['view:3', 2.37, 23, 1.23, ['year', 20, 40]],
-    ['view:4', 2.52, 18, 1.32],
-  ],
-  refinery: [
-    ['', 0, 16, 1.32],
-    ['view:1', 0.13, 21, 1.54],
-    ['cut:0 view:2', 2.36, 12, 1.22],
-    ['cut:4', 0, 22, 1.39],
-    ['feed:2 view:3', 2.65, 15, 1.25],
-    ['view:4', 2.72, 15, 1.29],
-  ],
-  'ion-cell': [
-    ['', 0, 16, 1.43],
-    ['view:1', 0.15, 20, 1.42],
-    ['view:2', 2.46, 18, 1.32],
-    ['mode:1', 0, 15, 1.57],
-    ['view:3', 2.52, 15, 1.52],
-    ['view:4', 2.37, 16, 1.6],
-  ],
-  'research-engine': [
-    ['run', 0, 33, 2.64],
-    ['view:1', 2.32, 20, 1.26, ['weight', 54, 97]],
-    ['view:2', 2.36, 16, 1.22],
-    ['view:3', 2.66, 13, 1.64],
-    ['view:4 choice:0', 2.52, 18, 1.71],
-  ],
-  'sky-city': [
-    ['', 0, 18, 1.14],
-    ['view:1', 1.22, 19, 1.44],
-    ['view:2 period:2', 1.87, 16, 1.3],
-    ['view:3 period:0', 0, 25, 1.8],
-    ['view:4 period:1', 1.24, 24, 2.32],
-  ],
-};
+const dimensions = process.argv[2] === '--dimensions';
+const shots = dimensions
+  ? {
+      calibre: [
+        ['', 0, 16, 1.5],
+        ['view:2', 0.24, 18, 1.4],
+        ['view:3', 0.28, 22, 1.56],
+        ['', 0, 24, 1, ['split', 85, 0]],
+      ],
+      'drone-ballet': [
+        ['', 0, 16, 2],
+        ['', 1.9, 27, 2.1],
+        ['', 4, 26, 2.1],
+        ['', 4, 23, 2.6],
+      ],
+      cenote: [
+        ['', 0, 14, 1],
+        ['view:1', 1.15, 28, 1.6, ['chain', 18, 57]],
+        ['view:2', 0.9, 17, 1.6],
+        ['view:4', 1.13, 22, 1.45, ['chain', 0, 100]],
+      ],
+      tomogram: [
+        ['', 0, 19, 1, ['density', 25, 89]],
+        ['mode:2', 0, 26, 1, ['depth', 21, -9]],
+        ['view:4', 0.16, 22, 1.3],
+        ['flaw:1', 0, 16, 1, ['az', 0, 57]],
+      ],
+      murmuration: [
+        ['', 0, 30, 1.18],
+        ['view:1', 0.26, 24, 1.29],
+        ['view:3', 1, 22, 1.35],
+        ['view:4', 1.5, 20, 1],
+      ],
+      anamorph: [
+        ['', 0, 9, 1],
+        ['view:2', 0, 24, 1.1],
+        ['view:1 work:1', 0.1, 21, 1.2],
+        ['align', 0, 27, 1.05],
+      ],
+      kinetic: [
+        ['', 0, 27, 1, ['frame', 0, 120]],
+        ['view:1', 2.04, 24, 1, ['frame', 0, 120]],
+        ['view:3', 2.04, 23, 1, ['frame', 0, 120]],
+        ['view:4', 2.06, 17, 1, ['frame', 0, 66]],
+      ],
+      photogram: [
+        ['', 0, 16, 1.1],
+        ['photo:3', 0.12, 24, 1.25],
+        ['view:2', 0.24, 18, 1.2, ['stride', 12, 1]],
+        ['view:3', 0.18, 24, 1.24],
+      ],
+      crease: [
+        ['', 0, 27, 1, ['theta', 5, 59]],
+        ['view:4', 0.22, 27, 1.3, ['theta', 59, 15]],
+        ['view:2', 0.9, 23, 1, ['theta', 15, 48]],
+      ],
+      dougong: [
+        ['', 0, 14, 1],
+        ['view:3', 0, 21, 1.3],
+        ['', 0, 24, 1.3, ['gap', 84, 0]],
+        ['view:1 stress', 0.3, 26, 1.34],
+      ],
+      parallax: [
+        ['', 0, 14, 1],
+        ['view:1', 0, 25, 1.11],
+        ['view:0 sky:1', 0.1, 23, 1.18],
+        ['', 0, 21, 1.4, ['epoch', 0, 10]],
+      ],
+      hyperspace: [
+        ['', 0, 30, 1.6],
+        ['view:3', 0.39, 25, 1.32, ['cut', -1.15, 1.15]],
+        ['view:4', 0.1, 31, 1.2],
+      ],
+    }
+  : {
+      'ice-array': [
+        ['replay', 2.1, 24, 3.85],
+        ['view:1', 0, 20, 1.28],
+        ['event:1 view:2', 2.07, 18, 4.2],
+        ['event:2 view:3', 2.26, 19, 4.1],
+        ['view:4', 1.66, 17, 0.88],
+      ],
+      moire: [
+        ['', 0, 17, 1, ['gap', 64, 3]],
+        ['view:1', 0.08, 21, 1.33],
+        ['', 0, 22, 0.92, ['theta', 2.3, 1.1]],
+        ['view:2', 2.06, 16, 1.24],
+        ['view:3', 2.16, 21, 1.43, ['theta', 1.1, 3.9]],
+      ],
+      transit: [
+        ['', 0, 18, 0.39],
+        ['mid', 2.88, 27, 1, ['phase', 190, 810]],
+        ['view:2 play', 2.91, 24, 0.97, ['lambda', 3730, 4300]],
+        ['view:3', 3.02, 16, 4.1],
+        ['view:4', 2.93, 16, 1.2],
+      ],
+      connectome: [
+        ['', 0, 18, 1.5],
+        ['focus:3 view:1', 0.15, 21, 1.33],
+        ['view:2 focus:6 isolate step:1', 2.13, 9, 1.32],
+        ['step:2', 0, 8, 1.04],
+        ['step:4', 0, 10, 1],
+        ['isolate view:3', 2.36, 16, 1.5],
+        ['view:4', 2.38, 15, 2.2],
+      ],
+      attosecond: [
+        ['', 0, 16, 0.52],
+        ['view:1', 6.89, 17, 2.58],
+        ['view:2', 1.62, 25, 0.92, ['delay', 745, 0]],
+        ['view:3 width:0 delay=1000', 1.83, 17, 1.16],
+        ['view:4 scan', 2.26, 20, 2.13],
+      ],
+      heliostat: [
+        ['', 0, 21, 0.91, ['hour', 1055, 1142]],
+        ['timepoint:0 view:1', 3.42, 17, 1.61],
+        ['view:2 timepoint:1', 3.53, 17, 1.2],
+        ['view:3 timepoint:3', 3.51, 21, 1.88],
+        ['view:4', 3.51, 21, 1.38, ['hour', 1194, 987]],
+      ],
+      electrolyzer: [
+        ['', 0, 13, 1],
+        ['view:1', 0.04, 20, 1.56],
+        ['view:0', 0, 19, 1.8],
+        ['view:2', 2.87, 16, 1.21],
+        ['view:3', 2.82, 16, 1.35],
+        ['view:4', 2.88, 16, 1.16],
+      ],
+      'carbon-vault': [
+        ['', 0, 18, 1, ['lift', 0, 92]],
+        ['view:1', 2.65, 14, 1.49],
+        ['view:2', 2.36, 19, 1.4, ['year', 4, 20]],
+        ['view:3', 2.37, 23, 1.23, ['year', 20, 40]],
+        ['view:4', 2.52, 18, 1.32],
+      ],
+      refinery: [
+        ['', 0, 16, 1.32],
+        ['view:1', 0.13, 21, 1.54],
+        ['cut:0 view:2', 2.36, 12, 1.22],
+        ['cut:4', 0, 22, 1.39],
+        ['feed:2 view:3', 2.65, 15, 1.25],
+        ['view:4', 2.72, 15, 1.29],
+      ],
+      'ion-cell': [
+        ['', 0, 16, 1.43],
+        ['view:1', 0.15, 20, 1.42],
+        ['view:2', 2.46, 18, 1.32],
+        ['mode:1', 0, 15, 1.57],
+        ['view:3', 2.52, 15, 1.52],
+        ['view:4', 2.37, 16, 1.6],
+      ],
+      'research-engine': [
+        ['run', 0, 33, 2.64],
+        ['view:1', 2.32, 20, 1.26, ['weight', 54, 97]],
+        ['view:2', 2.36, 16, 1.22],
+        ['view:3', 2.66, 13, 1.64],
+        ['view:4 choice:0', 2.52, 18, 1.71],
+      ],
+      'sky-city': [
+        ['', 0, 18, 1.14],
+        ['view:1', 1.22, 19, 1.44],
+        ['view:2 period:2', 1.87, 16, 1.3],
+        ['view:3 period:0', 0, 25, 1.8],
+        ['view:4 period:1', 1.24, 24, 2.32],
+      ],
+    };
 
 const root = new URL('../', import.meta.url);
 const fps = 12,
@@ -253,7 +327,7 @@ async function record(browser, id) {
     await page.close();
   }
 }
-const selected = process.argv.slice(2);
+const selected = process.argv.slice(dimensions ? 3 : 2);
 if (!selected.length) selected.push(...Object.keys(shots));
 for (const id of selected) assert.ok(Object.hasOwn(shots, id), 'Unknown scene ' + id);
 const browser = await chromium.launch({
@@ -263,7 +337,7 @@ const browser = await chromium.launch({
 try {
   for (const id of selected) {
     const bytes = await record(browser, id);
-    const path = 'frontier/' + id + '-demo.webp';
+    const path = (dimensions ? 'dimensions/' : 'frontier/') + id + '-demo.webp';
     const index = new URL('docs/media/capture-manifest.json', root);
     const manifest = JSON.parse(await readFile(index, 'utf8'));
     manifest.files[path] = createHash('sha256').update(bytes).digest('hex');

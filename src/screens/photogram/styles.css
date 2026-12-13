@@ -1,0 +1,87 @@
+/* SPDX-License-Identifier: MIT */
+:root {
+  --accent: #64c6ff;
+  --panel: 12 23 36;
+  --dim: #a9c0d3;
+  --radius: 0.38rem;
+}
+.film {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+.film button {
+  position: relative;
+  border: 1px solid #44617c;
+}
+.film canvas {
+  display: block;
+  width: 100%;
+}
+.film span {
+  position: absolute;
+  left: 0.22rem;
+  bottom: 0.1rem;
+  font: 0.68rem var(--number);
+  color: white;
+}
+.film [aria-pressed='true'] {
+  border: 2px solid #ffaf4f;
+}
+.subdock .options {
+  background: #0a1726cd;
+  border-radius: 0.4rem;
+  padding: 0.42rem;
+}
+header {
+  height: 4.1rem;
+  background: #0b1624;
+  box-shadow: 0 1px #ffffff25;
+}
+@media (min-width: 1021px) and (min-height: 601px) and (min-aspect-ratio: 13/10) {
+  .left {
+    width: 16.1rem;
+  }
+  .film {
+    max-height: 70vh;
+  }
+  .film canvas {
+    height: min(4.6rem, 9.4vh);
+    object-fit: contain;
+  }
+  .right {
+    align-self: flex-start;
+    margin-top: 3vh;
+  }
+  .transport {
+    flex-direction: row-reverse;
+    bottom: 2rem;
+    gap: 1rem;
+  }
+  .transport nav {
+    background: #0a1726;
+  }
+  .transport nav .key {
+    min-width: 2.8rem;
+    padding: 0.4rem;
+  }
+  .transport nav .key span {
+    display: none;
+  }
+  .subdock .options {
+    padding: 0.4rem 1rem;
+    gap: 0.6rem;
+  }
+  .subdock .key {
+    padding: 0 1.2rem;
+  }
+  .right .unit {
+    border-width: 0 0 0 2px;
+    border-color: var(--accent);
+  }
+}
+@media (max-height: 510px) {
+  .subdock {
+    display: none;
+  }
+}

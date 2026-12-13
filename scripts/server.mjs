@@ -62,7 +62,10 @@ export function createServer(directory = path.join(root, 'dist')) {
       response.setHeader('X-Content-Type-Options', 'nosniff');
       response.setHeader(
         'Cache-Control',
-        /\.[a-f0-9]{16}\./.test(file) ? 'public, max-age=31536000, immutable' : 'no-cache',
+        /\.[a-f0-9]{16}\./.test(file) ||
+          /^(?:screen\.[\w-]+|shared)\.[A-Z2-7]{8}\.js$/.test(path.basename(file))
+          ? 'public, max-age=31536000, immutable'
+          : 'no-cache',
       );
       response.setHeader('Content-Length', statSync(file).size);
       response.writeHead(200);

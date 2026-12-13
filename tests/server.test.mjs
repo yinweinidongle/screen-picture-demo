@@ -11,6 +11,8 @@ before(async () => {
   writeFileSync(path.join(directory, 'index.html'), '<main>OK</main>');
   mkdirSync(path.join(directory, '_assets'));
   writeFileSync(path.join(directory, '_assets/code.0123456789abcdef.js'), 'let a=1;');
+  for (const name of ['shared.KFY6E7RP.js', 'screen.drone-ballet.YWSIWVJD.js', 'screen.test.js'])
+    writeFileSync(path.join(directory, '_assets', name), 'export default 1');
   server = createServer(directory);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   base = 'http://127.0.0.1:' + server.address().port;
@@ -37,6 +39,13 @@ test('HTML is refreshable and hashed resources are immutable', async () => {
   const code = await fetch(base + '/_assets/code.0123456789abcdef.js');
   assert.match(code.headers.get('content-type'), /javascript/);
   assert.match(code.headers.get('cache-control'), /immutable/);
+  for (const name of ['shared.KFY6E7RP.js', 'screen.drone-ballet.YWSIWVJD.js', 'screen.test.js']) {
+    const module = await fetch(base + '/_assets/' + name);
+    assert.equal(
+      module.headers.get('cache-control').includes('immutable'),
+      name !== 'screen.test.js',
+    );
+  }
 });
 test('blocks source traversal, hidden files and malformed paths', async () => {
   for (const route of ['/%2e%2e%2fpackage.json', '/.git/config', '/%5c..%5cpackage.json', '/%00'])

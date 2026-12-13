@@ -4,9 +4,13 @@
 
 **[打开 Home 展厅](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [English](docs/README.en.md) · [参与贡献](CONTRIBUTING.md) · [路线图](ROADMAP.md)
 
-54 个交互大屏共用一个展厅。选一张卡片，点「实时预览」就能原位操作。想仔细看模型，可以点「进入大屏」。数据均为本地模拟。
+66 个交互大屏共用一个展厅。选一张卡片，点「实时预览」就能原位操作。想仔细看模型，可以点「进入大屏」。数据均为本地模拟。
 
-[科学前沿 · 12 个新场景](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier) · [操作指南与演示](docs/screens/frontier.md) · [手机竖屏](docs/media/frontier/portrait.webp) · [手机横屏](docs/media/frontier/landscape.webp) · [离线合集](https://yinweinidongle.github.io/screen-picture-demo/frontier-offline.zip)
+[维度 · 12 个新场景](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions) · [操作指南与演示](docs/screens/dimensions.md) · [手机竖屏](docs/media/dimensions/portrait.webp) · [手机横屏](docs/media/dimensions/landscape.webp) · [离线合集](https://yinweinidongle.github.io/screen-picture-demo/dimensions-offline.zip)
+
+[![维度系列十二个大屏](docs/media/dimensions/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions)
+
+[科学前沿 · 12 个场景](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier) · [操作指南与演示](docs/screens/frontier.md) · [手机竖屏](docs/media/frontier/portrait.webp) · [手机横屏](docs/media/frontier/landscape.webp) · [离线合集](https://yinweinidongle.github.io/screen-picture-demo/frontier-offline.zip)
 
 [![从冰下阵列到立体城市，十二个科学与工程现场](docs/media/frontier/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier)
 
@@ -21,7 +25,7 @@
 <details>
 <summary>查看完整展厅</summary>
 
-[![54 个大屏的展厅总览](docs/media/home-preview.png)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
+[![66 个大屏的展厅总览](docs/media/home-preview.png)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
 
 </details>
 
@@ -31,7 +35,7 @@
 <img src="docs/media/home-mobile-preview.png" alt="手机端单列卡片" width="320">
 </details>
 
-## 体验五十四个大屏
+## 体验 66 个大屏
 
 | 场景                      | 核心交互                                                           | 在线体验                                                                                          |
 | ------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
@@ -89,6 +93,18 @@
 | 离子旅程 · 锂电池内部     | 展开卷芯并切换充放电，在电极和外电路之间跟随粒子移动。             | [ion-cell.html](https://yinweinidongle.github.io/screen-picture-demo/ion-cell.html)               |
 | 智研 · 自主研究系统       | 在轻量化和散热之间取舍，重跑七套方案的评分并排对照结构。           | [research-engine.html](https://yinweinidongle.github.io/screen-picture-demo/research-engine.html) |
 | 云阶 · 立体超级城市       | 从地铁站抵达空中连廊，跟随飞行舱穿楼，再比较三个枢纽的客流。       | [sky-city.html](https://yinweinidongle.github.io/screen-picture-demo/sky-city.html)               |
+| 时序 · 机械腕表           | 透过镂空表盘观察摆轮与齿轮联动，沿表壳轴线逐层拆解机芯。           | [calibre.html](https://yinweinidongle.github.io/screen-picture-demo/calibre.html)                 |
+| 千羽 · 无人机光影秀       | 沿着水岸看万架无人机变换队形，拖动节目进度，追随其中一盏灯。       | [drone-ballet.html](https://yinweinidongle.github.io/screen-picture-demo/drone-ballet.html)       |
+| 潜境 · 水下溶洞           | 穿过水下石笋和天光，切换测绘视图查看弯曲的洞穴与深度。             | [cenote.html](https://yinweinidongle.github.io/screen-picture-demo/cenote.html)                   |
+| 透界 · 工业 CT            | 从射线体绘制进入铸件，联动三张正交切片，沿任意方向剖开孔隙。       | [tomogram.html](https://yinweinidongle.github.io/screen-picture-demo/tomogram.html)               |
+| 万羽 · 鸟群行为           | 在湖畔落日下调整鸟群的聚合、间距和朝向，切入群中追踪邻居。         | [murmuration.html](https://yinweinidongle.github.io/screen-picture-demo/murmuration.html)         |
+| 幻构 · 空间错视美术馆     | 走入悬挂装置之间，改变观察角度，让散落的碎片重组成图形。           | [anamorph.html](https://yinweinidongle.github.io/screen-picture-demo/anamorph.html)               |
+| 瞬身 · 运动捕捉           | 慢放一次空中翻腾，叠加不同时间的动作，观察重心与关节角度。         | [kinetic.html](https://yinweinidongle.github.io/screen-picture-demo/kinetic.html)                 |
+| 重现 · 多视角三维重建     | 从环绕取景到特征交会，切换点云、高斯光斑和表面网格。               | [photogram.html](https://yinweinidongle.github.io/screen-picture-demo/photogram.html)             |
+| 折界 · 可展开结构         | 移动折叠角度，查看折痕、单元与收纳包络，比较不同折板。             | [crease.html](https://yinweinidongle.github.io/screen-picture-demo/crease.html)                   |
+| 榫境 · 木构斗拱           | 从出檐下看木构如何咬合，逐层起落斗与拱，追踪荷载传递。             | [dougong.html](https://yinweinidongle.github.io/screen-picture-demo/dougong.html)                 |
+| 星移 · 星空时空漫游       | 从地球出发，侧看星座的深度，调节年代观察星点移动。                 | [parallax.html](https://yinweinidongle.github.io/screen-picture-demo/parallax.html)               |
+| 四维 · 高维投影实验室     | 转动第四维，观察超立方体的投影和截面，切换曲面研究空间关系。       | [hyperspace.html](https://yinweinidongle.github.io/screen-picture-demo/hyperspace.html)           |
 
 ### 01 / 智慧风电
 
@@ -255,6 +271,27 @@ WS 700 驶入 02 站台时，车速曲线与剩余距离随列车同步变化。
 | [53 · 智研 · 自主研究系统](https://yinweinidongle.github.io/screen-picture-demo/research-engine.html)  | 多智能体 · 方案推演 · 多目标权衡 | [动图](docs/media/frontier/research-engine-demo.webp) · [截图](assets/previews/research-engine.webp) |
 | [54 · 云阶 · 立体超级城市](https://yinweinidongle.github.io/screen-picture-demo/sky-city.html)         | 立体交通 · 分层剖切 · 跨层换乘   | [动图](docs/media/frontier/sky-city-demo.webp) · [截图](assets/previews/sky-city.webp)               |
 
+### 55—66 / 维度
+
+[从这里开始](docs/screens/dimensions.md) · [在线体验](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions) · [下载离线合集](https://yinweinidongle.github.io/screen-picture-demo/dimensions-offline.zip)
+
+[![旋转视角，观察悬片组成的空间错视](docs/media/dimensions/anamorph-demo.webp)](https://yinweinidongle.github.io/screen-picture-demo/anamorph.html)
+
+| 大屏                                                                                               | 交互                           | 演示                                                                                             |
+| -------------------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------ |
+| [55 · 时序 · 机械腕表](https://yinweinidongle.github.io/screen-picture-demo/calibre.html)          | 机械传动 · 机芯拆解 · 摆轮微距 | [动图](docs/media/dimensions/calibre-demo.webp) · [截图](assets/previews/calibre.webp)           |
+| [56 · 千羽 · 无人机光影秀](https://yinweinidongle.github.io/screen-picture-demo/drone-ballet.html) | 万机编队 · 轨迹变形 · 夜景倒影 | [动图](docs/media/dimensions/drone-ballet-demo.webp) · [截图](assets/previews/drone-ballet.webp) |
+| [57 · 潜境 · 水下溶洞](https://yinweinidongle.github.io/screen-picture-demo/cenote.html)           | 第一视角 · 洞穴测绘 · 水下光束 | [动图](docs/media/dimensions/cenote-demo.webp) · [截图](assets/previews/cenote.webp)             |
+| [58 · 透界 · 工业 CT](https://yinweinidongle.github.io/screen-picture-demo/tomogram.html)          | 体绘制 · 正交切片 · 缺陷定位   | [动图](docs/media/dimensions/tomogram-demo.webp) · [截图](assets/previews/tomogram.webp)         |
+| [59 · 万羽 · 鸟群行为](https://yinweinidongle.github.io/screen-picture-demo/murmuration.html)      | 群体运动 · 邻域观察 · 暮色湿地 | [动图](docs/media/dimensions/murmuration-demo.webp) · [截图](assets/previews/murmuration.webp)   |
+| [60 · 幻构 · 空间错视美术馆](https://yinweinidongle.github.io/screen-picture-demo/anamorph.html)   | 透视对齐 · 空间装置 · 光影投射 | [动图](docs/media/dimensions/anamorph-demo.webp) · [截图](assets/previews/anamorph.webp)         |
+| [61 · 瞬身 · 运动捕捉](https://yinweinidongle.github.io/screen-picture-demo/kinetic.html)          | 骨架追踪 · 姿态叠加 · 逐帧分析 | [动图](docs/media/dimensions/kinetic-demo.webp) · [截图](assets/previews/kinetic.webp)           |
+| [62 · 重现 · 多视角三维重建](https://yinweinidongle.github.io/screen-picture-demo/photogram.html)  | 多视角 · 点云重建 · 相机视锥   | [动图](docs/media/dimensions/photogram-demo.webp) · [截图](assets/previews/photogram.webp)       |
+| [63 · 折界 · 可展开结构](https://yinweinidongle.github.io/screen-picture-demo/crease.html)         | 刚性折纸 · 展开面积 · 几何约束 | [动图](docs/media/dimensions/crease-demo.webp) · [截图](assets/previews/crease.webp)             |
+| [64 · 榫境 · 木构斗拱](https://yinweinidongle.github.io/screen-picture-demo/dougong.html)          | 榫卯节点 · 木构装配 · 传力路径 | [动图](docs/media/dimensions/dougong-demo.webp) · [截图](assets/previews/dougong.webp)           |
+| [65 · 星移 · 星空时空漫游](https://yinweinidongle.github.io/screen-picture-demo/parallax.html)     | 恒星视差 · 星座纵深 · 时间推演 | [动图](docs/media/dimensions/parallax-demo.webp) · [截图](assets/previews/parallax.webp)         |
+| [66 · 四维 · 高维投影实验室](https://yinweinidongle.github.io/screen-picture-demo/hyperspace.html) | 四维旋转 · 截面投影 · 参数曲面 | [动图](docs/media/dimensions/hyperspace-demo.webp) · [截图](assets/previews/hyperspace.webp)     |
+
 ## 本地开发
 
 需要 **Node.js 22+** 和 **Python 3.10+**。CI 使用 Node.js 24、Python 3.13；依赖版本保存在 `package-lock.json` 和 `requirements.txt`。
@@ -273,6 +310,9 @@ npm run dev
 npm run build        # dist/ 网站 + dist/standalone/ 离线单文件 + 源码 ZIP
 npm run export:voyage # 全景巡航与独立首页打包为 dist/voyage-offline.zip
 npm run export:prism  # 棱镜实验室与独立首页打包为 dist/prism-offline.zip
+npm run export:dimensions # 维度系列与独立首页打包为 dist/dimensions-offline.zip
+npm run capture:dimensions -- calibre # 截取腕表封面和机位图
+npm run record:dimensions -- calibre # 录制腕表操作动图
 npm run export:frontier # 科学前沿与独立首页打包为 dist/frontier-offline.zip
 npm run capture:frontier -- moire  # 构建后截取「叠境」封面及十张机位图
 npm run record:frontier -- moire   # 从本地页面录制「叠境」操作动图

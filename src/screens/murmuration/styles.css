@@ -1,0 +1,61 @@
+/* SPDX-License-Identifier: MIT */
+:root {
+  --accent: #ffd7a1;
+  --dim: #ead6c7;
+  --panel: 31 16 30;
+  --ink: #fff7ee;
+  --radius: 0.1rem;
+}
+.unit {
+  border: 0;
+  background: linear-gradient(#28132538, #180e19a6);
+  border-left: 1px solid var(--accent);
+  backdrop-filter: blur(9px);
+}
+.identity h1 {
+  font: 2.3rem var(--serif);
+  letter-spacing: 0.4em;
+}
+.veil {
+  background: linear-gradient(#180b1c9c, transparent 28%, transparent 49%, #1d0e21c7);
+}
+.unit h2 {
+  font: 1.3rem var(--serif);
+}
+@media (min-width: 1021px) and (min-height: 601px) and (min-aspect-ratio: 13/10) {
+  .desk {
+    align-items: flex-end;
+    bottom: 2.7rem;
+  }
+  .transport {
+    bottom: 2.7rem;
+  }
+  .view-tools {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 7.2rem;
+    border: 0;
+    background: transparent;
+  }
+  nav {
+    background: none;
+    border-width: 1px 0;
+    border-color: #fff5;
+    backdrop-filter: none;
+  }
+  nav .key {
+    flex-direction: column;
+    min-width: 5rem;
+    height: 4.4rem;
+  }
+  nav .key[aria-pressed='true'] {
+    background: transparent;
+    color: var(--accent);
+    box-shadow: 0 2px var(--accent);
+    border-radius: 0;
+  }
+  .left .unit {
+    background: transparent;
+    backdrop-filter: none;
+  }
+}
