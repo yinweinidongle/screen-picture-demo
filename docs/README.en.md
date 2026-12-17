@@ -1,20 +1,76 @@
-# VIZ / LAB — Interactive Dashboard Gallery
+# Three.js examples · 66 interactive 3D dashboards
 
-[Live gallery](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [中文](../README.md) · [Contributing](../CONTRIBUTING.md)
+**[Live demos ↗](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [Find source code](#find-source-code) · [Offline HTML](#offline-html) · [Run locally](#run-locally) · [中文](../README.md)
 
-Explore 66 interactive dashboards built with Three.js, shaders and D3. Follow a container from ship to yard, cross a hurricane eyewall or watch an automated wafer transfer. Home uses actual browser captures and runs one live scene at a time. All readings are simulated.
+[![VIZ / LAB gallery with a wind turbine, a rocket launch, a black hole, a drone show and a container terminal](media/gallery/cover.jpg)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
 
-## Dimensions · Twelve spatial experiments
+**VIZ / LAB** is a data visualization gallery of digital twins, interactive maps and science demos built with Three.js, WebGL shaders and D3. Each example has its own [source directory](../src/screens) and runs on simulated data in your browser. No backend required.
+
+| [Explore a wind turbine in exploded view](https://yinweinidongle.github.io/screen-picture-demo/wind.html)           | [Follow a car down the assembly line](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)                               |
+| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Wind turbine teardown](media/gallery/wind.webp)](https://yinweinidongle.github.io/screen-picture-demo/wind.html) | [![Robotic welding and painting](media/gallery/assembly-hall.webp)](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html) |
+| [Turbine model](../src/screens/wind/model.js) · [Full recording](media/wind-demo.gif)                               | [Six-axis robot](../src/screens/assembly-hall/robotics.js) · [Full recording](media/assembly-hall-demo.gif)                                  |
+
+## Find source code
+
+Open any [gallery card](https://yinweinidongle.github.io/screen-picture-demo/home.html) and click **源码** to go straight to its source. The dashboards use Chinese labels.
+
+| Try a live example                                                                                                                                                                                        | View source                                                                                            |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [Building digital twin](https://yinweinidongle.github.io/screen-picture-demo/lumina.html) · Pick a room and switch the lights                                                                             | [Floor layouts](../src/screens/lumina/interior.js)                                                     |
+| [Smart factory](https://yinweinidongle.github.io/screen-picture-demo/factory.html) · Change the time of day                                                                                               | [Factory model](../src/screens/factory/model.js)                                                       |
+| [3D globe](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · Trace a link between two ground stations                                                                               | [Globe and arcs](../src/screens/earth-link/earth.js)                                                   |
+| [Drone inspection](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html) · Replay a solar panel scan                                                                                    | [Scan timing](../src/screens/solar-patrol/scan.js) · [Heatmap](../src/screens/solar-patrol/thermal.js) |
+| [WebGL shaders](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html) · Launch a rocket or [orbit a black hole](https://yinweinidongle.github.io/screen-picture-demo/singularity.html) | [Exhaust](../src/screens/falcon-flight/exhaust.js) · [Lensing](../src/screens/singularity/lens.js)     |
+| [3D animation](https://yinweinidongle.github.io/screen-picture-demo/drone-ballet.html) · Watch a drone swarm change formation                                                                             | [Flight paths](../src/screens/drone-ballet/score.js)                                                   |
+
+If you use an example in your own project, **star this repository** to find it again.
+
+## Offline HTML
+
+For one dashboard, right-click its title in the [standalone gallery](https://yinweinidongle.github.io/screen-picture-demo/standalone/home.html) and choose **Save link as**. Open the saved HTML file offline. To edit the code, [download the source ZIP](https://yinweinidongle.github.io/screen-picture-demo/screen-picture-source.zip) or clone the repository.
+
+Each collection contains 12 demos. Unzip it and open `home.html`.
+
+| Live collection                                                                                                                              | Guide and ZIP                                                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [Dimensions](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions) · Mechanical watch, drone show, 4D projection | [Guide](screens/dimensions.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/dimensions-offline.zip) |
+| [Frontier](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier) · Brain networks, solar tower, battery            | [Guide](screens/frontier.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/frontier-offline.zip)     |
+| [Prism](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism) · Black hole, volcano, optics                           | [Guide](screens/prism.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/prism-offline.zip)           |
+| [Voyage](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage) · Container port, hurricane, wafer fab                | [Guide](screens/voyage.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/voyage-offline.zip)         |
+
+## Run locally
+
+Install Node.js 22+ and Python 3.10+. CI uses Node 24 and Python 3.13.
+
+```bash
+git clone --depth 1 https://github.com/yinweinidongle/screen-picture-demo.git
+cd screen-picture-demo
+npm ci
+npm run setup
+npm run dev
+```
+
+Open `http://127.0.0.1:5173/home.html`. Source changes rebuild automatically. Refresh to view them. `npm run setup` creates a project-local Python environment with the pinned Pillow version.
+
+`npm run build` produces `dist/` with hashed, locally hosted web resources, `dist/standalone/` with embedded offline HTML, and a source ZIP. `npm start` serves an existing build. Use `npm run check`, `npm test`, `npm run format:check` and `npm run test:browser` before a PR. Install Chromium first with `npx playwright install chromium`.
+
+Sources are in `src/screens/<id>/`. Gallery metadata lives in `config/screens.json`. Run `npm run new:screen -- solar` for a registered starter. See [architecture](architecture.md), [the contribution guide](../CONTRIBUTING.md), and [the roadmap](../ROADMAP.md). Small improvements to charts, shaders, models, accessibility, tests and documentation are welcome.
+
+<details>
+<summary>Explore the full collections, controls and recordings</summary>
+
+### Dimensions · Twelve spatial experiments
 
 [Open Dimensions](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions) · [Controls, techniques and recordings](screens/dimensions.en.md) · [Offline gallery](https://yinweinidongle.github.io/screen-picture-demo/dimensions-offline.zip)
 
-[![Dimensions, scenes 55–66](media/dimensions/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions)
+[Dimensions, scenes 55–66](media/dimensions/overview.webp) · [Live demo](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions)
 
-## Frontier · Twelve interactive science and engineering scenes
+### Frontier · Twelve interactive science and engineering scenes
 
 [Open Frontier](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier) · [Controls, models and limitations](screens/frontier.en.md) · [Portrait](media/frontier/portrait.webp) · [Landscape](media/frontier/landscape.webp) · [Offline gallery](https://yinweinidongle.github.io/screen-picture-demo/frontier-offline.zip)
 
-[![Twelve browser renders from the ice array to the air shuttle above Sky City](media/frontier/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier)
+[Twelve browser renders from the ice array to the air shuttle above Sky City](media/frontier/overview.webp) · [Live demo](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier)
 
 Each scene offers five camera positions. Press `1`–`5` to switch between them, `H` to hide the controls and `R` to reset the camera. On a phone, tap the instrument buttons below the header. The design lab ranks seven heat sinks locally using a weighted score.
 
@@ -35,11 +91,11 @@ Each scene offers five camera positions. Press `1`–`5` to switch between them,
 
 Run `npm run export:frontier` to produce `dist/frontier-offline.zip`. See the [asset notes](licensing/frontier-assets.txt) and [capture instructions](assets.md#frontier).
 
-## Prism · Twelve interactive experiments
+### Prism · Twelve interactive experiments
 
 [Open Prism](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism) · [Guide, source files and controls](screens/prism.en.md) · [Portrait](media/prism/portrait.webp) · [Landscape](media/prism/landscape.webp) · [Download the offline gallery](https://yinweinidongle.github.io/screen-picture-demo/prism-offline.zip)
 
-[![Prism gallery with all twelve WebGL scenes](media/prism/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism)
+[Prism gallery with all twelve WebGL scenes](media/prism/overview.webp) · [Live demo](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism)
 
 Each scene has five views and a navigation layout suited to its subject. The bridge diagram, museum tabs, concert tickets and fabric thumbnails double as camera controls. On a phone, use the two panel buttons for the full set of charts. All data is simulated. Audio in Resonance starts on request and stays on the device.
 
@@ -60,11 +116,11 @@ Each scene has five views and a navigation layout suited to its subject. The bri
 
 Run `npm run export:prism` to produce `dist/prism-offline.zip`. The [asset notes](licensing/prism-assets.txt) describe the simulation limits and visual sources.
 
-## Voyage · Twelve interactive scenes
+### Voyage · Twelve interactive scenes
 
 [Open the collection](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage) · [Controls, data and source files](screens/voyage.en.md) · [Full gallery capture](media/home-preview.png) · [Mobile capture](media/home-mobile-preview.png)
 
-[![Voyage gallery with all twelve WebGL scenes](media/voyage/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage)
+[Voyage gallery with all twelve WebGL scenes](media/voyage/overview.webp) · [Live demo](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage)
 
 Each dashboard offers five cameras. Drag to orbit or select 巡航 for a tour. The GIFs show short, edited browser recordings.
 
@@ -83,29 +139,29 @@ Each dashboard offers five cameras. Drag to orbit or select 巡航 for a tour. T
 | [29 · Cargo Grid](https://yinweinidongle.github.io/screen-picture-demo/cargo-grid.html)    | Track a single order from its shelf through scanning and sorting.                           | [GIF](media/voyage/cargo-grid-demo.gif) · [Still](../assets/previews/cargo-grid.webp)   |
 | [30 · Ring Arena](https://yinweinidongle.github.io/screen-picture-demo/stadium.html)       | Move the roof, cue lighting and replay the crowd leaving the stadium.                       | [GIF](media/voyage/stadium-demo.gif) · [Still](../assets/previews/stadium.webp)         |
 
-## More dashboards
+### More dashboards
 
 [Explore Lumina Park](https://yinweinidongle.github.io/screen-picture-demo/lumina.html) at dusk. Select one of three buildings to inspect a cutaway floor, choose a room and switch its lights. Four virtual cameras overlook the gate, fountain, car park and skybridge. The landscape and traffic views use the same scene. All readings and controls are simulated locally. [Controls and implementation notes in Chinese](screens/lumina.md)
 
 [Watch the 14-second recording](media/lumina-demo.gif) · [Full-resolution still](../assets/previews/lumina.webp)
 
-[![Lumina Park recording showing the campus orbit, a cutaway floor, room lights, a virtual camera, sprinklers and traffic](media/lumina-demo.gif)](https://yinweinidongle.github.io/screen-picture-demo/lumina.html)
+[Lumina Park recording showing the campus orbit, a cutaway floor, room lights, a virtual camera, sprinklers and traffic](media/lumina-demo.gif) · [Live demo](https://yinweinidongle.github.io/screen-picture-demo/lumina.html)
 
 Follow Falcon 9 from the launch pad to first-stage recovery at sea. Select the landing burn (着陆点火) and switch to the onboard camera (箭载) at 0.25× to watch the deck approach as the legs unfold. Hover over the timeline to preview altitude and speed without seeking. The 108-second replay uses an illustrative trajectory and simulated readings. [Open Falcon Flight](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html) · [Camera and data notes in Chinese](screens/falcon-flight.md)
 
 [Watch the 13.75-second recording](media/falcon-flight-demo.gif) · [Full-resolution still](../assets/previews/falcon-flight.webp)
 
-[![Falcon Flight recording from liftoff through stage separation and reentry to an onboard view of the landing deck and first-stage touchdown](media/falcon-flight-demo.gif)](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html)
+[Falcon Flight recording from liftoff through stage separation and reentry to an onboard view of the landing deck and first-stage touchdown](media/falcon-flight-demo.gif) · [Live demo](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html)
 
 Follow the inspection drone over six rows of photovoltaic modules. The beam reveals each simulated thermogram on contact. Select a hotspot in the log to replay the detection. [Open Heliofield](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)
 
 Start Lanchuan’s six-stop 3D tour from the live 3D overview to inspect the dam, reservoir, spillway, hoist, stilling basin and powerhouse. Switch to free orbit at any stop. A gate target drives a rate-limited hoist; the reported discharge and animated gate follow its actual lift. Hydrology and controls run locally. [Open the hydro works](https://yinweinidongle.github.io/screen-picture-demo/hydro-works.html) · [Spillway and stilling basin recording](media/hydro-spillway.webp) · [Controls and data](screens/hydro-works.md)
 
-[![Three-dimensional reservoir, dam and spillway with water monitoring instruments](../assets/previews/hydro-works.webp)](https://yinweinidongle.github.io/screen-picture-demo/hydro-works.html)
+[Three-dimensional reservoir, dam and spillway with water monitoring instruments](../assets/previews/hydro-works.webp) · [Live demo](https://yinweinidongle.github.io/screen-picture-demo/hydro-works.html)
 
 WERKRAUM follows two production lines through seven camera views. Pause during a paint pass or door fitment, switch stations and compare the deposited coating, skid displacement and six robot joint angles at that same instant. The readings come from the running model. The 15.5-second recording speeds up the paint, door and lift sequences. [Open the assembly hall](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html) · [Controls and data](screens/assembly-hall.md)
 
-[![Recorded assembly hall showing a weld, paint application, door fitment and chassis lift](media/assembly-hall-demo.gif)](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)
+[Recorded assembly hall showing a weld, paint application, door fitment and chassis lift](media/assembly-hall-demo.gif) · [Live demo](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)
 
 At Wangshu Station, follow the WS 700 using the four camera buttons at the bottom of the scene or scrub the velocity curve and inspect the holographic scan in free orbit. The speed trace, deceleration histogram, track locator and hologram phase dial follow the same 19-second arrival as the train. [Open Wangshu Station](https://yinweinidongle.github.io/screen-picture-demo/wangshu-station.html)
 
@@ -119,26 +175,12 @@ AERO / LAB puts Arion Digital’s Lamborghini Aventador in a photographic HDR st
 
 Orbital Relay uses Three.js and TSL to render Earth's day and night sides, drifting clouds and luminous signal trails. Select one of six ground stations to follow its links and inspect simulated throughput and latency. [Open Orbital Relay](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · [Rendering notes and captures](screens/earth-link.md)
 
-Factory details: [English rendering guide](screens/factory.en.md).
+[Factory rendering guide](screens/factory.en.md).
 
 The three new operations dashboards adapt owner-authorized procedural scenes from [big-screen-astra](https://github.com/yinweinidongle/big-screen-astra), with redesigned layouts, responsive charts, keyboard controls and lightweight fallbacks. See [implementation and provenance](astra-cases.md).
 
-## Run locally
+</details>
 
-Install Node.js 22+ and Python 3.10+; CI uses Node 24 and Python 3.13.
-
-```bash
-git clone https://github.com/yinweinidongle/screen-picture-demo.git
-cd screen-picture-demo
-npm ci
-npm run setup
-npm run dev
-```
-
-Open `http://127.0.0.1:5173/home.html`. Source changes rebuild automatically; refresh to view them. `npm run setup` creates a project-local Python environment with the pinned Pillow version.
-
-`npm run build` produces `dist/` with hashed, locally hosted web resources, `dist/standalone/` with embedded offline HTML, and a source ZIP. `npm start` serves an existing build. Use `npm run check`, `npm test`, `npm run format:check` and `npm run test:browser` before a PR. Install Chromium first with `npx playwright install chromium`.
-
-Sources are in `src/screens/<id>/`; gallery metadata lives in `config/screens.json`. Run `npm run new:screen -- solar` for a registered starter. See [architecture](architecture.md), [the contribution guide](../CONTRIBUTING.md), and [the roadmap](../ROADMAP.md). Small improvements to charts, shaders, models, accessibility, tests and documentation are welcome.
+## License and credits
 
 Original code, procedural geometry and the factory grid use the MIT license. Maps and terrain come from public-domain Natural Earth data. Solar System Scope provides the day, night and cloud textures for Orbital Relay, Storm Atlas and Orbital Lab under CC BY 4.0. Generated decoration, third-party software and composite previews have separate provenance. Controls and statistics are simulated. [Code license](../LICENSE) · [Third-party notices](../THIRD_PARTY_NOTICES.md)

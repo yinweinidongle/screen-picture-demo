@@ -353,6 +353,31 @@ a:focus-visible {
 .card-heading h3 a:hover {
   color: #b0dfdf;
 }
+.card-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  min-height: 32px;
+  color: #9edbd4;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+.card-source svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.card-source:hover,
+.card-source:focus-visible {
+  color: #d4fff7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .card-open {
   flex: none;
   border: 1px solid #72869933;
@@ -646,6 +671,9 @@ footer > a:last-child:hover {
   .card-heading h3 {
     font-size: clamp(16px, 5.1vw, 20px);
     letter-spacing: 0.3px;
+  }
+  .card-open {
+    display: none;
   }
   .card-body p {
     margin-bottom: 23px;

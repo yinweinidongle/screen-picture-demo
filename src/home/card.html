@@ -28,6 +28,16 @@
   <div class="card-body">
     <div class="card-heading">
       <h3><a href="{{entry}}">{{title}}</a></h3>
+      <a
+        class="card-source"
+        href="https://github.com/yinweinidongle/screen-picture-demo/tree/master/src/screens/{{id}}"
+        aria-label="查看{{title}}的 GitHub 源码"
+        target="_blank"
+        rel="noopener"
+        ><svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18" /></svg
+        >源码</a
+      >
       <a class="card-open" href="{{entry}}" aria-label="打开{{title}}">↗</a>
     </div>
     <p>{{description}}</p>

@@ -15,6 +15,15 @@ test.afterEach(async ({ page }, info) => {
 test('Home: registry cards, filters, one live scene and mobile layout', async ({ page }) => {
   await page.goto('/home.html');
   await expect(page.locator('.screen-card')).toHaveCount(registry.length);
+  const sources = await page
+    .locator('.screen-card .card-source')
+    .evaluateAll((links) => links.map((link) => link.href));
+  expect(sources).toEqual(
+    registry.map(
+      ({ id }) =>
+        `https://github.com/yinweinidongle/screen-picture-demo/tree/master/src/screens/${id}`,
+    ),
+  );
   await expect(page.locator('.hero')).toHaveCount(0);
   await page.locator('[data-filter="geo"]').click();
   await expect(page.locator('.screen-card:visible')).toHaveCount(
