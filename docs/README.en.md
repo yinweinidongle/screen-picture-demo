@@ -1,10 +1,10 @@
-# Three.js data visualization · 66 interactive 3D dashboards
+# Three.js examples · 66 interactive 3D dashboards
 
 **[Live demos ↗](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [Find source code](#find-source-code) · [Offline HTML](#offline-html) · [Run locally](#run-locally) · [中文](../README.md)
 
 [![VIZ / LAB gallery with a wind turbine, a rocket launch, a black hole, a drone show and a container terminal](media/gallery/cover.jpg)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
 
-**VIZ / LAB** brings together digital twins, interactive maps and scientific visualizations built with Three.js, WebGL shaders and D3. Each example has its own [source directory](../src/screens) and runs on simulated data in your browser. No backend required.
+**VIZ / LAB** is a data visualization gallery of digital twins, interactive maps and science demos built with Three.js, WebGL shaders and D3. Each example has its own [source directory](../src/screens) and runs on simulated data in your browser. No backend required.
 
 | [Explore a wind turbine in exploded view](https://yinweinidongle.github.io/screen-picture-demo/wind.html)           | [Follow a car down the assembly line](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)                               |
 | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -15,14 +15,14 @@
 
 Open any [gallery card](https://yinweinidongle.github.io/screen-picture-demo/home.html) and click **源码** to go straight to its source. The dashboards use Chinese labels.
 
-| Use case              | Live example                                                                                                                                                                             | Implementation                                                                                         |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Building digital twin | [Explore a floor and toggle room lights](https://yinweinidongle.github.io/screen-picture-demo/lumina.html)                                                                               | [Interiors](../src/screens/lumina/interior.js)                                                         |
-| Smart factory         | [Switch the factory from day to night](https://yinweinidongle.github.io/screen-picture-demo/factory.html)                                                                                | [Factory model](../src/screens/factory/model.js)                                                       |
-| 3D globe              | [Trace intercontinental connections](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html)                                                                               | [Globe and arcs](../src/screens/earth-link/earth.js)                                                   |
-| Drone inspection      | [Replay a solar panel scan](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)                                                                                      | [Scan timing](../src/screens/solar-patrol/scan.js) · [Heatmap](../src/screens/solar-patrol/thermal.js) |
-| WebGL shaders         | [Launch a rocket](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html) · [Orbit a black hole](https://yinweinidongle.github.io/screen-picture-demo/singularity.html) | [Exhaust](../src/screens/falcon-flight/exhaust.js) · [Lensing](../src/screens/singularity/lens.js)     |
-| 3D animation          | [Watch a drone swarm change formation](https://yinweinidongle.github.io/screen-picture-demo/drone-ballet.html)                                                                           | [Choreography](../src/screens/drone-ballet/score.js)                                                   |
+| Try a live example                                                                                                                                                                                        | View source                                                                                            |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [Building digital twin](https://yinweinidongle.github.io/screen-picture-demo/lumina.html) · Pick a room and switch the lights                                                                             | [Floor layouts](../src/screens/lumina/interior.js)                                                     |
+| [Smart factory](https://yinweinidongle.github.io/screen-picture-demo/factory.html) · Change the time of day                                                                                               | [Factory model](../src/screens/factory/model.js)                                                       |
+| [3D globe](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · Trace a link between two ground stations                                                                               | [Globe and arcs](../src/screens/earth-link/earth.js)                                                   |
+| [Drone inspection](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html) · Replay a solar panel scan                                                                                    | [Scan timing](../src/screens/solar-patrol/scan.js) · [Heatmap](../src/screens/solar-patrol/thermal.js) |
+| [WebGL shaders](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html) · Launch a rocket or [orbit a black hole](https://yinweinidongle.github.io/screen-picture-demo/singularity.html) | [Exhaust](../src/screens/falcon-flight/exhaust.js) · [Lensing](../src/screens/singularity/lens.js)     |
+| [3D animation](https://yinweinidongle.github.io/screen-picture-demo/drone-ballet.html) · Watch a drone swarm change formation                                                                             | [Flight paths](../src/screens/drone-ballet/score.js)                                                   |
 
 If you use an example in your own project, **star this repository** to find it again.
 
@@ -32,12 +32,12 @@ For one dashboard, right-click its title in the [standalone gallery](https://yin
 
 Each collection contains 12 demos. Unzip it and open `home.html`.
 
-| Live collection                                                                                | Examples                                   | Controls and recordings                      | Download                                                                           |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------ | -------------------------------------------- | ---------------------------------------------------------------------------------- |
-| [Dimensions](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions) | Watch mechanics, drone show, 4D projection | [Dimensions guide](screens/dimensions.en.md) | [ZIP](https://yinweinidongle.github.io/screen-picture-demo/dimensions-offline.zip) |
-| [Frontier](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier)     | Connectome, solar tower, battery           | [Frontier guide](screens/frontier.en.md)     | [ZIP](https://yinweinidongle.github.io/screen-picture-demo/frontier-offline.zip)   |
-| [Prism](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism)           | Black hole, volcano, optics                | [Prism guide](screens/prism.en.md)           | [ZIP](https://yinweinidongle.github.io/screen-picture-demo/prism-offline.zip)      |
-| [Voyage](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage)         | Container port, hurricane, wafer fab       | [Voyage guide](screens/voyage.en.md)         | [ZIP](https://yinweinidongle.github.io/screen-picture-demo/voyage-offline.zip)     |
+| Live collection                                                                                                                              | Guide and ZIP                                                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [Dimensions](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions) · Mechanical watch, drone show, 4D projection | [Guide](screens/dimensions.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/dimensions-offline.zip) |
+| [Frontier](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier) · Brain networks, solar tower, battery            | [Guide](screens/frontier.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/frontier-offline.zip)     |
+| [Prism](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism) · Black hole, volcano, optics                           | [Guide](screens/prism.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/prism-offline.zip)           |
+| [Voyage](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage) · Container port, hurricane, wafer fab                | [Guide](screens/voyage.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/voyage-offline.zip)         |
 
 ## Run locally
 

@@ -1,6 +1,6 @@
 # Three.js 数据可视化大屏 · 66 个开源案例
 
-**[在线体验 ↗](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [按场景找源码](#按场景找源码) · [离线下载](#离线下载) · [本地运行](#本地开发) · [English](docs/README.en.md)
+**[在线体验](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [找源码](#按场景找源码) · [离线包](#离线下载) · [本地运行](#本地开发) · [English](docs/README.en.md)
 
 [![VIZ / LAB 交互式大屏展厅，展示风机、火箭发射、黑洞、无人机编队与自动化码头](docs/media/gallery/cover.jpg)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
 
@@ -9,19 +9,19 @@
 | [智慧风电 · 拆开机舱看传动结构](https://yinweinidongle.github.io/screen-picture-demo/wind.html)                       | [汽车总装 · 跟随机械臂焊装和喷涂](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)                              |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | [![风机拆解与环绕实录](docs/media/gallery/wind.webp)](https://yinweinidongle.github.io/screen-picture-demo/wind.html) | [![总装线工位切换实录](docs/media/gallery/assembly-hall.webp)](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html) |
-| [风机建模源码](src/screens/wind/model.js) · [完整动图](docs/media/wind-demo.gif)                                      | [六轴机械臂源码](src/screens/assembly-hall/robotics.js) · [完整动图](docs/media/assembly-hall-demo.gif)                                 |
+| [风机源码](src/screens/wind/model.js) · [实录](docs/media/wind-demo.gif)                                              | [机械臂源码](src/screens/assembly-hall/robotics.js) · [实录](docs/media/assembly-hall-demo.gif)                                         |
 
 ## 按场景找源码
 
-| 想做什么               | 在线演示                                                                                                                                                                    | 从这里改                                                                                            |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| 智慧园区与楼宇数字孪生 | [园区能耗](https://yinweinidongle.github.io/screen-picture-demo/park.html) · [楼层剖面](https://yinweinidongle.github.io/screen-picture-demo/lumina.html)                   | [园区建模](src/screens/park/model.js) · [室内布局](src/screens/lumina/interior.js)                  |
-| 智慧工厂与工业设备     | [厂区日夜切换](https://yinweinidongle.github.io/screen-picture-demo/factory.html) · [总装车间](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)     | [厂区模型](src/screens/factory/model.js) · [喷涂工位](src/screens/assembly-hall/paintCell.js)       |
-| 3D 地图与地球飞线      | [中国地图](https://yinweinidongle.github.io/screen-picture-demo/inspection.html) · [跨洲链路](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html)         | [地图厚度](src/screens/inspection/map-depth.js) · [飞线路径](src/screens/earth-link/earth.js)       |
-| 光伏无人机巡检         | [回放热斑检测](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)                                                                                      | [光圈扫描](src/screens/solar-patrol/scan.js) · [热力图](src/screens/solar-patrol/thermal.js)        |
-| 智慧农业与作物监测     | [农田灌溉](https://yinweinidongle.github.io/screen-picture-demo/agriculture.html) · [辣椒生长](https://yinweinidongle.github.io/screen-picture-demo/chili-monitor.html)     | [农田模型](src/screens/agriculture/model.js) · [植株辉光](src/screens/chili-monitor/plant-bloom.js) |
-| WebGL Shader 特效      | [火箭尾焰](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html) · [黑洞引力透镜](https://yinweinidongle.github.io/screen-picture-demo/singularity.html) | [尾焰](src/screens/falcon-flight/exhaust.js) · [透镜](src/screens/singularity/lens.js)              |
-| 三维动画与科学可视化   | [无人机编队](https://yinweinidongle.github.io/screen-picture-demo/drone-ballet.html) · [四维投影](https://yinweinidongle.github.io/screen-picture-demo/hyperspace.html)     | [编队编排](src/screens/drone-ballet/score.js) · [投影场景](src/screens/hyperspace/scene.js)         |
+| 应用场景    | 在线演示                                                                                                                                                                 | 核心源码                                                                                             |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| 数字孪生    | [智慧园区](https://yinweinidongle.github.io/screen-picture-demo/park.html)<br>[楼层剖面](https://yinweinidongle.github.io/screen-picture-demo/lumina.html)               | [园区建模](src/screens/park/model.js)<br>[室内布局](src/screens/lumina/interior.js)                  |
+| 智慧工厂    | [昼夜切换](https://yinweinidongle.github.io/screen-picture-demo/factory.html)<br>[总装车间](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)     | [厂区模型](src/screens/factory/model.js)<br>[喷涂工位](src/screens/assembly-hall/paintCell.js)       |
+| 3D 地图飞线 | [中国地图](https://yinweinidongle.github.io/screen-picture-demo/inspection.html)<br>[跨洲链路](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html)     | [地图厚度](src/screens/inspection/map-depth.js)<br>[飞线路径](src/screens/earth-link/earth.js)       |
+| 光伏巡检    | [热斑回放](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)                                                                                       | [光圈扫描](src/screens/solar-patrol/scan.js)<br>[热力图](src/screens/solar-patrol/thermal.js)        |
+| 智慧农业    | [农田灌溉](https://yinweinidongle.github.io/screen-picture-demo/agriculture.html)<br>[辣椒生长](https://yinweinidongle.github.io/screen-picture-demo/chili-monitor.html) | [农田模型](src/screens/agriculture/model.js)<br>[植株辉光](src/screens/chili-monitor/plant-bloom.js) |
+| Shader 特效 | [火箭尾焰](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html)<br>[黑洞透镜](https://yinweinidongle.github.io/screen-picture-demo/singularity.html) | [尾焰](src/screens/falcon-flight/exhaust.js)<br>[透镜](src/screens/singularity/lens.js)              |
+| 科学可视化  | [飞行编队](https://yinweinidongle.github.io/screen-picture-demo/drone-ballet.html)<br>[四维投影](https://yinweinidongle.github.io/screen-picture-demo/hyperspace.html)   | [编队动画](src/screens/drone-ballet/score.js)<br>[投影场景](src/screens/hyperspace/scene.js)         |
 
 **[查看全部 66 个案例与源码](#体验-66-个大屏)** · [从空白模板新增大屏](docs/adding-a-screen.md) · [渲染架构](docs/architecture.md) · [性能优化](docs/performance.md)
 
