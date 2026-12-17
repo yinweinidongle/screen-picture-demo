@@ -33,6 +33,16 @@ The transparent population header and factory fallback illustration remain exist
 
 Preview images and GIFs are recordings of actual pages. Population GIF intentionally shows continuous globe rotation; inspection GIF intentionally shows province hover and tooltip changes. Keep these focused, without mode switching or dialogs. Raw frames belong under ignored `.local/`; commit final optimized assets. Ensure all textures have loaded before recording. Capture real PNG/WebP bytes rather than renaming JPEG files.
 
+## README and link previews
+
+Run `node scripts/capture-gallery-covers.mjs` after updating the gallery. The script reads the count and preview paths from the registry, renders the README cover and Pages share image in Chromium, and records their hashes in [the capture manifest](media/capture-manifest.json). Check both crops after changing the selected scenes. Update the counts in both READMEs and the repository description when the collection grows.
+
+The VIZ / LAB contributors made the layouts in `media/gallery/` from this project's browser captures. The artwork and recordings retain the [source scenes' credits and licenses](../THIRD_PARTY_NOTICES.md). The two thumbnail loops use the first few seconds of `wind-demo.gif` and `assembly-hall-demo.gif`. To recreate a loop with FFmpeg, replace `wind` with the scene ID and refresh its SHA-256 entry in the manifest.
+
+```sh
+ffmpeg -i docs/media/wind-demo.gif -vf "fps=7,scale=420:236:flags=lanczos" -t 5.4 -an -c:v libwebp_anim -compression_level 5 -q:v 64 -loop 0 docs/media/gallery/wind.webp
+```
+
 ## Voyage gallery captures
 
 The [Voyage guide](screens/voyage.en.md) lists scenes 19 through 30. See the [source credits](licensing/voyage-assets.txt) for the models, skies, Earth imagery, terrain and typeface. The covers, fallback views and GIFs are recorded from those scenes. No scene needs a GIF at runtime.
