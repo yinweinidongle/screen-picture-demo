@@ -9,13 +9,13 @@
 ### 实时渲染与三维动画
 
 <p align="center">
-  <a href="https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/falcon-flight.webp"><img src="docs/media/gallery/falcon-flight.webp" width="49%" alt="猎鹰九号从点火升空、级间分离到海上回收"></picture></a>
-  <a href="https://yinweinidongle.github.io/screen-picture-demo/singularity.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/singularity.webp"><img src="docs/media/gallery/singularity.webp" width="49%" alt="切换观测角度，查看黑洞吸积盘和引力透镜"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/falcon-flight.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/falcon-flight.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/falcon-flight.webp" width="464"><img src="docs/media/gallery/falcon-flight.webp" width="49%" alt="猎鹰九号从点火升空、级间分离到海上回收"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/singularity.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/singularity.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/singularity.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/singularity.webp" width="464"><img src="docs/media/gallery/singularity.webp" width="49%" alt="切换观测角度，查看黑洞吸积盘和引力透镜"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://yinweinidongle.github.io/screen-picture-demo/aero-lab.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/aero-lab.webp"><img src="docs/media/gallery/aero-lab.webp" width="49%" alt="超跑换漆、风洞气流与光带隧道"></picture></a>
-  <a href="https://yinweinidongle.github.io/screen-picture-demo/calibre.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/calibre.webp"><img src="docs/media/gallery/calibre.webp" width="49%" alt="机械腕表的齿轮传动与机芯分解"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/aero-lab.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/aero-lab.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/aero-lab.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/aero-lab.webp" width="464"><img src="docs/media/gallery/aero-lab.webp" width="49%" alt="超跑换漆、风洞气流与光带隧道"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/calibre.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/calibre.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/calibre.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/calibre.webp" width="464"><img src="docs/media/gallery/calibre.webp" width="49%" alt="机械腕表的齿轮传动与机芯分解"></picture></a>
 </p>
 
 [体验封面里的无人机编队](https://yinweinidongle.github.io/screen-picture-demo/drone-ballet.html) · [火箭尾焰源码](src/screens/falcon-flight/exhaust.js) · [引力透镜源码](src/screens/singularity/lens.js) · [风洞气流源码](src/screens/aero-lab/airflow.js)
@@ -23,13 +23,13 @@
 ### 数字孪生 · 智慧园区、工厂与能源
 
 <p align="center">
-  <a href="https://yinweinidongle.github.io/screen-picture-demo/lumina.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/lumina.webp"><img src="docs/media/gallery/lumina.webp" width="49%" alt="智慧楼宇数字孪生，切换园区夜景与楼层剖面"></picture></a>
-  <a href="https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/assembly-hall.webp"><img src="docs/media/gallery/assembly-hall.webp" width="49%" alt="智慧工厂汽车总装线的机械臂焊装和喷涂"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/lumina.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/lumina.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/lumina.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/lumina.webp" width="464"><img src="docs/media/gallery/lumina.webp" width="49%" alt="智慧楼宇数字孪生，切换园区夜景与楼层剖面"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/assembly-hall.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/assembly-hall.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/assembly-hall.webp" width="464"><img src="docs/media/gallery/assembly-hall.webp" width="49%" alt="智慧工厂汽车总装线的机械臂焊装和喷涂"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://yinweinidongle.github.io/screen-picture-demo/wind.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/wind.webp"><img src="docs/media/gallery/wind.webp" width="49%" alt="智慧风电，透视风机机舱并查看爆炸图"></picture></a>
-  <a href="https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/solar-patrol.webp"><img src="docs/media/gallery/solar-patrol.webp" width="49%" alt="光伏无人机巡检，光圈扫过组件后显现热力图"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/wind.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/wind.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/wind.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/wind.webp" width="464"><img src="docs/media/gallery/wind.webp" width="49%" alt="智慧风电，透视风机机舱并查看爆炸图"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/solar-patrol.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/solar-patrol.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/solar-patrol.webp" width="464"><img src="docs/media/gallery/solar-patrol.webp" width="49%" alt="光伏无人机巡检，光圈扫过组件后显现热力图"></picture></a>
 </p>
 
 [楼层剖面源码](src/screens/lumina/interior.js) · [六轴机械臂源码](src/screens/assembly-hall/robotics.js) · [风机拆解源码](src/screens/wind/model.js) · [光伏热力图源码](src/screens/solar-patrol/thermal.js)
@@ -37,13 +37,13 @@
 ### 3D 地图与科学可视化
 
 <p align="center">
-  <a href="https://yinweinidongle.github.io/screen-picture-demo/cyclone.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/cyclone.webp"><img src="docs/media/gallery/cyclone.webp" width="49%" alt="在 3D 地球上追踪台风，从风眼看到云顶"></picture></a>
-  <a href="https://yinweinidongle.github.io/screen-picture-demo/tideport.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/tideport.webp"><img src="docs/media/gallery/tideport.webp" width="49%" alt="无人码头岸桥与集装箱转运"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/cyclone.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/cyclone.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/cyclone.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/cyclone.webp" width="464"><img src="docs/media/gallery/cyclone.webp" width="49%" alt="在 3D 地球上追踪台风，从风眼看到云顶"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/tideport.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/tideport.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/tideport.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/tideport.webp" width="464"><img src="docs/media/gallery/tideport.webp" width="49%" alt="无人码头岸桥与集装箱转运"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://yinweinidongle.github.io/screen-picture-demo/blue-abyss.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/blue-abyss.webp"><img src="docs/media/gallery/blue-abyss.webp" width="49%" alt="跟随深海潜航器观察水母群"></picture></a>
-  <a href="https://yinweinidongle.github.io/screen-picture-demo/sky-city.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/sky-city.webp"><img src="docs/media/gallery/sky-city.webp" width="49%" alt="立体城市交通，从轨道列车切到空中航线"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/blue-abyss.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/blue-abyss.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/blue-abyss.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/blue-abyss.webp" width="464"><img src="docs/media/gallery/blue-abyss.webp" width="49%" alt="跟随深海潜航器观察水母群"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/sky-city.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/sky-city.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/sky-city.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/sky-city.webp" width="464"><img src="docs/media/gallery/sky-city.webp" width="49%" alt="立体城市交通，从轨道列车切到空中航线"></picture></a>
 </p>
 
 [浏览全部 66 个大屏](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [3D 地球飞线](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · [3D 中国地图巡检](https://yinweinidongle.github.io/screen-picture-demo/inspection.html) · [全景巡航源码](src/shared/voyage)
