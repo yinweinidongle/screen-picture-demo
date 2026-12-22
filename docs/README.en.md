@@ -1,15 +1,52 @@
 # Three.js examples · 66 interactive 3D dashboards
 
-**[Live demos ↗](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [Find source code](#find-source-code) · [Offline HTML](#offline-html) · [Run locally](#run-locally) · [中文](../README.md)
+**[Live demos ↗](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [Source index](#find-source-code) · [Offline HTML](#offline-html) · [Run locally](#run-locally) · [中文](../README.md)
 
-[![VIZ / LAB gallery with a wind turbine, a rocket launch, a black hole, a drone show and a container terminal](media/gallery/cover.jpg)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
+<a href="https://yinweinidongle.github.io/screen-picture-demo/home.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/gallery/cover.jpg"><img src="media/gallery/showreel.webp" width="100%" alt="Open VIZ / LAB to explore drone choreography, a black hole and watch mechanics"></picture></a>
 
-**VIZ / LAB** is a data visualization gallery of digital twins, interactive maps and science demos built with Three.js, WebGL shaders and D3. Each example has its own [source directory](../src/screens) and runs on simulated data in your browser. No backend required.
+**VIZ / LAB** is a collection of open-source data visualization examples built with Three.js, WebGL shaders and D3. Explore digital twins, 3D maps and scientific simulations in the browser. Each example uses simulated data and can run offline without a backend.
 
-| [Explore a wind turbine in exploded view](https://yinweinidongle.github.io/screen-picture-demo/wind.html)           | [Follow a car down the assembly line](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)                               |
-| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| [![Wind turbine teardown](media/gallery/wind.webp)](https://yinweinidongle.github.io/screen-picture-demo/wind.html) | [![Robotic welding and painting](media/gallery/assembly-hall.webp)](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html) |
-| [Turbine model](../src/screens/wind/model.js) · [Full recording](media/wind-demo.gif)                               | [Six-axis robot](../src/screens/assembly-hall/robotics.js) · [Full recording](media/assembly-hall-demo.gif)                                  |
+### Real-time rendering and animation
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/falcon-flight.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/falcon-flight.webp"><source media="(max-width: 640px)" srcset="media/gallery/falcon-flight.webp" width="464"><img src="media/gallery/falcon-flight.webp" width="49%" alt="Falcon 9 launch, stage separation and landing"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/singularity.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/singularity.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/singularity.webp"><source media="(max-width: 640px)" srcset="media/gallery/singularity.webp" width="464"><img src="media/gallery/singularity.webp" width="49%" alt="A black hole accretion disk and gravitational lensing from different camera angles"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/aero-lab.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/aero-lab.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/aero-lab.webp"><source media="(max-width: 640px)" srcset="media/gallery/aero-lab.webp" width="464"><img src="media/gallery/aero-lab.webp" width="49%" alt="Car paint, airflow ribbons and the light tunnel"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/calibre.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/calibre.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/calibre.webp"><source media="(max-width: 640px)" srcset="media/gallery/calibre.webp" width="464"><img src="media/gallery/calibre.webp" width="49%" alt="A mechanical watch, moving gears and an exploded view"></picture></a>
+</p>
+
+Click any recording to open the live scene. Try the [drone show](https://yinweinidongle.github.io/screen-picture-demo/drone-ballet.html) from the cover or inspect the [rocket exhaust](../src/screens/falcon-flight/exhaust.js), [lensing shader](../src/screens/singularity/lens.js) and [airflow](../src/screens/aero-lab/airflow.js).
+
+### Industrial digital twins
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/lumina.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/lumina.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/lumina.webp"><source media="(max-width: 640px)" srcset="media/gallery/lumina.webp" width="464"><img src="media/gallery/lumina.webp" width="49%" alt="Smart campus digital twin with interior floor views"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/assembly-hall.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/assembly-hall.webp"><source media="(max-width: 640px)" srcset="media/gallery/assembly-hall.webp" width="464"><img src="media/gallery/assembly-hall.webp" width="49%" alt="Industrial robots welding and painting on a car assembly line"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/wind.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/wind.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/wind.webp"><source media="(max-width: 640px)" srcset="media/gallery/wind.webp" width="464"><img src="media/gallery/wind.webp" width="49%" alt="Wind turbine with a transparent nacelle and exploded view"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/solar-patrol.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/solar-patrol.webp"><source media="(max-width: 640px)" srcset="media/gallery/solar-patrol.webp" width="464"><img src="media/gallery/solar-patrol.webp" width="49%" alt="Drone scanning a solar farm and revealing a thermal map"></picture></a>
+</p>
+
+[Floor plans](../src/screens/lumina/interior.js) · [Six-axis robot](../src/screens/assembly-hall/robotics.js) · [Wind turbine](../src/screens/wind/model.js) · [Solar heatmap](../src/screens/solar-patrol/thermal.js)
+
+### 3D maps, transport and exploration
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/cyclone.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/cyclone.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/cyclone.webp"><source media="(max-width: 640px)" srcset="media/gallery/cyclone.webp" width="464"><img src="media/gallery/cyclone.webp" width="49%" alt="Track a hurricane from the globe into the eye of the storm"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/tideport.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/tideport.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/tideport.webp"><source media="(max-width: 640px)" srcset="media/gallery/tideport.webp" width="464"><img src="media/gallery/tideport.webp" width="49%" alt="Container cranes transfer cargo at an automated port"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/blue-abyss.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/blue-abyss.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/blue-abyss.webp"><source media="(max-width: 640px)" srcset="media/gallery/blue-abyss.webp" width="464"><img src="media/gallery/blue-abyss.webp" width="49%" alt="An underwater vehicle explores a bloom of jellyfish"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/sky-city.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/sky-city.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/sky-city.webp"><source media="(max-width: 640px)" srcset="media/gallery/sky-city.webp" width="464"><img src="media/gallery/sky-city.webp" width="49%" alt="Explore a vertical city from the rail line to the air shuttle"></picture></a>
+</p>
+
+[Explore all 66 dashboards](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [3D globe and arcs](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · [China map](https://yinweinidongle.github.io/screen-picture-demo/inspection.html) · [Source code](../src/screens)
 
 ## Find source code
 
