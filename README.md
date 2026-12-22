@@ -2,14 +2,51 @@
 
 **[在线体验](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [找源码](#按场景找源码) · [离线包](#离线下载) · [本地运行](#本地开发) · [English](docs/README.en.md)
 
-[![VIZ / LAB 交互式大屏展厅，展示风机、火箭发射、黑洞、无人机编队与自动化码头](docs/media/gallery/cover.jpg)](https://yinweinidongle.github.io/screen-picture-demo/home.html)
+<a href="https://yinweinidongle.github.io/screen-picture-demo/home.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/gallery/cover.jpg"><img src="docs/media/gallery/showreel.webp" width="100%" alt="进入 VIZ / LAB 展厅，观看万架无人机从蓝鲸变成蝴蝶、黑洞吸积盘旋转与机械腕表拆解"></picture></a>
 
-**VIZ / LAB** 用 Three.js、WebGL Shader 和 D3 构建交互式 3D 大屏。点开场景就能操作，数据在浏览器里模拟，无需后端。每个案例都有[独立源码目录](src/screens)，也能导出离线 HTML。
+**VIZ / LAB** 收录 66 个用 Three.js、WebGL Shader 和 D3 制作的交互案例。点击动图就能操作大屏，数据在浏览器中模拟，无需后端。每个场景都能导出离线 HTML，也可以[从大屏模板开始改](docs/adding-a-screen.md)。
 
-| [智慧风电 · 拆开机舱看传动结构](https://yinweinidongle.github.io/screen-picture-demo/wind.html)                       | [汽车总装 · 跟随机械臂焊装和喷涂](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)                              |
-| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| [![风机拆解与环绕实录](docs/media/gallery/wind.webp)](https://yinweinidongle.github.io/screen-picture-demo/wind.html) | [![总装线工位切换实录](docs/media/gallery/assembly-hall.webp)](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html) |
-| [风机源码](src/screens/wind/model.js) · [实录](docs/media/wind-demo.gif)                                              | [机械臂源码](src/screens/assembly-hall/robotics.js) · [实录](docs/media/assembly-hall-demo.gif)                                         |
+### 实时渲染与三维动画
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/falcon-flight.webp"><img src="docs/media/gallery/falcon-flight.webp" width="49%" alt="猎鹰九号从点火升空、级间分离到海上回收"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/singularity.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/singularity.webp"><img src="docs/media/gallery/singularity.webp" width="49%" alt="切换观测角度，查看黑洞吸积盘和引力透镜"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/aero-lab.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/aero-lab.webp"><img src="docs/media/gallery/aero-lab.webp" width="49%" alt="超跑换漆、风洞气流与光带隧道"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/calibre.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/calibre.webp"><img src="docs/media/gallery/calibre.webp" width="49%" alt="机械腕表的齿轮传动与机芯分解"></picture></a>
+</p>
+
+[体验封面里的无人机编队](https://yinweinidongle.github.io/screen-picture-demo/drone-ballet.html) · [火箭尾焰源码](src/screens/falcon-flight/exhaust.js) · [引力透镜源码](src/screens/singularity/lens.js) · [风洞气流源码](src/screens/aero-lab/airflow.js)
+
+### 数字孪生 · 智慧园区、工厂与能源
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/lumina.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/lumina.webp"><img src="docs/media/gallery/lumina.webp" width="49%" alt="智慧楼宇数字孪生，切换园区夜景与楼层剖面"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/assembly-hall.webp"><img src="docs/media/gallery/assembly-hall.webp" width="49%" alt="智慧工厂汽车总装线的机械臂焊装和喷涂"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/wind.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/wind.webp"><img src="docs/media/gallery/wind.webp" width="49%" alt="智慧风电，透视风机机舱并查看爆炸图"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/solar-patrol.webp"><img src="docs/media/gallery/solar-patrol.webp" width="49%" alt="光伏无人机巡检，光圈扫过组件后显现热力图"></picture></a>
+</p>
+
+[楼层剖面源码](src/screens/lumina/interior.js) · [六轴机械臂源码](src/screens/assembly-hall/robotics.js) · [风机拆解源码](src/screens/wind/model.js) · [光伏热力图源码](src/screens/solar-patrol/thermal.js)
+
+### 3D 地图与科学可视化
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/cyclone.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/cyclone.webp"><img src="docs/media/gallery/cyclone.webp" width="49%" alt="在 3D 地球上追踪台风，从风眼看到云顶"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/tideport.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/tideport.webp"><img src="docs/media/gallery/tideport.webp" width="49%" alt="无人码头岸桥与集装箱转运"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/blue-abyss.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/blue-abyss.webp"><img src="docs/media/gallery/blue-abyss.webp" width="49%" alt="跟随深海潜航器观察水母群"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/sky-city.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/sky-city.webp"><img src="docs/media/gallery/sky-city.webp" width="49%" alt="立体城市交通，从轨道列车切到空中航线"></picture></a>
+</p>
+
+[浏览全部 66 个大屏](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [3D 地球飞线](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · [3D 中国地图巡检](https://yinweinidongle.github.io/screen-picture-demo/inspection.html) · [全景巡航源码](src/shared/voyage)
 
 ## 按场景找源码
 
@@ -17,7 +54,7 @@
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
 | 数字孪生    | [智慧园区](https://yinweinidongle.github.io/screen-picture-demo/park.html)<br>[楼层剖面](https://yinweinidongle.github.io/screen-picture-demo/lumina.html)               | [园区建模](src/screens/park/model.js)<br>[室内布局](src/screens/lumina/interior.js)                  |
 | 智慧工厂    | [昼夜切换](https://yinweinidongle.github.io/screen-picture-demo/factory.html)<br>[总装车间](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)     | [厂区模型](src/screens/factory/model.js)<br>[喷涂工位](src/screens/assembly-hall/paintCell.js)       |
-| 3D 地图飞线 | [中国地图](https://yinweinidongle.github.io/screen-picture-demo/inspection.html)<br>[跨洲链路](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html)     | [地图厚度](src/screens/inspection/map-depth.js)<br>[飞线路径](src/screens/earth-link/earth.js)       |
+| 3D 地球飞线 | [中国地图](https://yinweinidongle.github.io/screen-picture-demo/inspection.html)<br>[跨洲链路](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html)     | [地图厚度](src/screens/inspection/map-depth.js)<br>[飞线路径](src/screens/earth-link/earth.js)       |
 | 光伏巡检    | [热斑回放](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)                                                                                       | [光圈扫描](src/screens/solar-patrol/scan.js)<br>[热力图](src/screens/solar-patrol/thermal.js)        |
 | 智慧农业    | [农田灌溉](https://yinweinidongle.github.io/screen-picture-demo/agriculture.html)<br>[辣椒生长](https://yinweinidongle.github.io/screen-picture-demo/chili-monitor.html) | [农田模型](src/screens/agriculture/model.js)<br>[植株辉光](src/screens/chili-monitor/plant-bloom.js) |
 | Shader 特效 | [火箭尾焰](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html)<br>[黑洞透镜](https://yinweinidongle.github.io/screen-picture-demo/singularity.html) | [尾焰](src/screens/falcon-flight/exhaust.js)<br>[透镜](src/screens/singularity/lens.js)              |
