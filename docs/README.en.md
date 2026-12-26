@@ -1,10 +1,12 @@
-# Three.js examples · 66 interactive 3D dashboards
+# Three.js examples · 72 interactive 3D dashboards
 
 **[Live demos ↗](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [Source index](#find-source-code) · [Offline HTML](#offline-html) · [Run locally](#run-locally) · [中文](../README.md)
 
 <a href="https://yinweinidongle.github.io/screen-picture-demo/home.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/gallery/cover.jpg"><img src="media/gallery/showreel.webp" width="100%" alt="Open VIZ / LAB to explore drone choreography, a black hole and watch mechanics"></picture></a>
 
 **VIZ / LAB** is a collection of open-source data visualization examples built with Three.js, WebGL shaders and D3. Explore digital twins, 3D maps and scientific simulations in the browser. Each example uses simulated data and can run offline without a backend.
+
+**[New · Six interactive 3D scenes](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atelier)**　[Controls and recordings](screens/atelier.en.md) · [Offline ZIP](https://yinweinidongle.github.io/screen-picture-demo/atelier-offline.zip)
 
 ### Real-time rendering and animation
 
@@ -46,7 +48,7 @@ Click any recording to open the live scene. Try the [drone show](https://yinwein
   <a href="https://yinweinidongle.github.io/screen-picture-demo/sky-city.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/sky-city.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/sky-city.webp"><source media="(max-width: 640px)" srcset="media/gallery/sky-city.webp" width="464"><img src="media/gallery/sky-city.webp" width="49%" alt="Explore a vertical city from the rail line to the air shuttle"></picture></a>
 </p>
 
-[Explore all 66 dashboards](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [3D globe and arcs](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · [China map](https://yinweinidongle.github.io/screen-picture-demo/inspection.html) · [Source code](../src/screens)
+[Explore all 72 dashboards](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [3D globe and arcs](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · [China map](https://yinweinidongle.github.io/screen-picture-demo/inspection.html) · [Source code](../src/screens)
 
 ## Find source code
 
@@ -67,14 +69,15 @@ If you use an example in your own project, **star this repository** to find it a
 
 For one dashboard, right-click its title in the [standalone gallery](https://yinweinidongle.github.io/screen-picture-demo/standalone/home.html) and choose **Save link as**. Open the saved HTML file offline. To edit the code, [download the source ZIP](https://yinweinidongle.github.io/screen-picture-demo/screen-picture-source.zip) or clone the repository.
 
-Each collection contains 12 demos. Unzip it and open `home.html`.
+Atelier includes six scenes. Each earlier collection includes twelve. Extract a pack and open `home.html`.
 
-| Live collection                                                                                                                              | Guide and ZIP                                                                                                               |
-| -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| [Dimensions](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions) · Mechanical watch, drone show, 4D projection | [Guide](screens/dimensions.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/dimensions-offline.zip) |
-| [Frontier](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier) · Brain networks, solar tower, battery            | [Guide](screens/frontier.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/frontier-offline.zip)     |
-| [Prism](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism) · Black hole, volcano, optics                           | [Guide](screens/prism.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/prism-offline.zip)           |
-| [Voyage](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage) · Container port, hurricane, wafer fab                | [Guide](screens/voyage.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/voyage-offline.zip)         |
+| Live collection                                                                                                                                              | Guide and ZIP                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| [Atelier](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atelier) · Jellyfish, turbofan, Saturn, sailing, dahlias and roller coasters | [Guide](screens/atelier.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/atelier-offline.zip)       |
+| [Dimensions](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions) · Mechanical watch, drone show, 4D projection                 | [Guide](screens/dimensions.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/dimensions-offline.zip) |
+| [Frontier](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier) · Brain networks, solar tower, battery                            | [Guide](screens/frontier.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/frontier-offline.zip)     |
+| [Prism](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism) · Black hole, volcano, optics                                           | [Guide](screens/prism.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/prism-offline.zip)           |
+| [Voyage](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage) · Container port, hurricane, wafer fab                                | [Guide](screens/voyage.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/voyage-offline.zip)         |
 
 ## Run locally
 
@@ -96,6 +99,23 @@ Sources are in `src/screens/<id>/`. Gallery metadata lives in `config/screens.js
 
 <details>
 <summary>Explore the full collections, controls and recordings</summary>
+
+### Atelier · Six studies in form and motion
+
+[Atelier](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atelier) · [Controls and models](screens/atelier.en.md) · [Portrait](media/atelier/portrait.webp) · [Landscape](media/atelier/landscape.webp)
+
+[![Atelier, scenes 67–72](media/atelier/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atelier)
+
+| Scene                                                                                             | Recording                                 | Source                          |
+| ------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------- |
+| [67 · Jellyfish observatory](https://yinweinidongle.github.io/screen-picture-demo/medusa.html)    | [Watch](media/atelier/medusa-demo.webp)   | [Code](../src/screens/medusa)   |
+| [68 · Turbofan cutaway](https://yinweinidongle.github.io/screen-picture-demo/turbofan.html)       | [Watch](media/atelier/turbofan-demo.webp) | [Code](../src/screens/turbofan) |
+| [69 · Saturn’s rings](https://yinweinidongle.github.io/screen-picture-demo/saturn.html)           | [Watch](media/atelier/saturn-demo.webp)   | [Code](../src/screens/saturn)   |
+| [70 · Hydrofoil catamaran](https://yinweinidongle.github.io/screen-picture-demo/foiling.html)     | [Watch](media/atelier/foiling-demo.webp)  | [Code](../src/screens/foiling)  |
+| [71 · Dahlia anatomy](https://yinweinidongle.github.io/screen-picture-demo/dahlia.html)           | [Watch](media/atelier/dahlia-demo.webp)   | [Code](../src/screens/dahlia)   |
+| [72 · Roller coaster dynamics](https://yinweinidongle.github.io/screen-picture-demo/coaster.html) | [Watch](media/atelier/coaster-demo.webp)  | [Code](../src/screens/coaster)  |
+
+Run `npm run export:atelier` to build `dist/atelier-offline.zip`. See the [asset notes](licensing/atelier-assets.txt), [recording instructions](assets.md#atelier) and [measured performance](performance.md#atelier).
 
 ### Dimensions · Twelve spatial experiments
 

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Render the README reel from offline scenes and the cards from recorded interactions.
 import { chromium } from 'playwright';
-import { spawn } from 'node:child_process';
+import { animatedWebP } from './webp-frames.mjs';
+import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -84,7 +85,7 @@ function makeCover({ shots, count }) {
     ctx.letterSpacing = tracking + 'px';
     ctx.fillText(text, x, y);
   }
-  return async (index) => {
+  return async (index, quality) => {
     const i = Math.floor(index / 32);
     const t = index % 32;
     const [name, frames] = shots[i];
@@ -121,7 +122,7 @@ function makeCover({ shots, count }) {
       ctx.fillRect(87 + j * 42, 350, 35, 3);
     }
     label(230, 356, name, 'bold 16px Consolas,monospace', '#d6e9f3', 1.5);
-    return canvas.toDataURL().split(',')[1];
+    return (quality ? canvas.toDataURL('image/webp', quality) : canvas.toDataURL()).split(',')[1];
   };
 }
 
@@ -164,17 +165,20 @@ async function makeCard({ data, type, caption, english, fraction, number, frames
   ctx.lineTo(440, 283);
   ctx.lineTo(440, 294);
   ctx.stroke();
-  return async (index) => {
+  return async (index, quality) => {
     const frameIndex = Math.round((index * (length - 1) * fraction) / (frames - 1));
     const { image } = await decoder.decode({ frameIndex });
     ctx.drawImage(image, 0, 0, 464, 261);
     image.close();
     if (index === frames - 1) decoder.close();
-    return canvas.toDataURL().split(',')[1];
+    return (quality ? canvas.toDataURL('image/webp', quality) : canvas.toDataURL()).split(',')[1];
   };
 }
 
-async function encode(page, render, id, frames, fps, quality) {
+const hasWebPEncoder = /\blibwebp_anim\b/.test(
+  spawnSync('ffmpeg', ['-hide_banner', '-encoders'], { encoding: 'utf8' }).stdout || '',
+);
+async function encodeFFmpeg(render, frames, fps, quality) {
   const ff = spawn(
     'ffmpeg',
     [
@@ -216,7 +220,29 @@ async function encode(page, render, id, frames, fps, quality) {
     await render.dispose();
   }
   assert.equal((await done)[0], 0, 'WebP encoding failed');
-  const bytes = Buffer.concat(chunks);
+  return Buffer.concat(chunks);
+}
+
+async function encodeChromium(render, frames, fps, quality) {
+  const shots = [];
+  try {
+    for (let i = 0; i < frames; i++) {
+      const data = await render.evaluate((fn, args) => fn(...args), [i, quality / 100]);
+      shots.push(Buffer.from(data, 'base64'));
+    }
+    return animatedWebP(shots, fps);
+  } finally {
+    await render.dispose();
+  }
+}
+
+async function encode(page, render, id, frames, fps, quality) {
+  const bytes = await (hasWebPEncoder ? encodeFFmpeg : encodeChromium)(
+    render,
+    frames,
+    fps,
+    quality,
+  );
   const length = await page.evaluate(async (b) => {
     const d = new ImageDecoder({
       type: 'image/webp',

@@ -31,7 +31,9 @@ def export(output, standalone=None, *, series="voyage"):
             "chakra-petch-OFL.txt",
             "three-webgpu-MIT.txt",
         ]
-        if series == "prism":
+        if series == "atelier":
+            credits.append("barlow-condensed-OFL.txt")
+        elif series == "prism":
             credits += ["prism-prompts.txt", "hydro-works-assets.txt"]
         elif series == "voyage":
             credits.append("falcon-flight-assets.txt")

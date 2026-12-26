@@ -1,10 +1,12 @@
-# Three.js 数据可视化大屏 · 66 个开源案例
+# Three.js 数据可视化大屏 · 72 个开源案例
 
 **[在线体验](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [找源码](#按场景找源码) · [离线包](#离线下载) · [本地运行](#本地开发) · [English](docs/README.en.md)
 
 <a href="https://yinweinidongle.github.io/screen-picture-demo/home.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/gallery/cover.jpg"><img src="docs/media/gallery/showreel.webp" width="100%" alt="进入 VIZ / LAB 展厅，观看万架无人机从蓝鲸变成蝴蝶、黑洞吸积盘旋转与机械腕表拆解"></picture></a>
 
-**VIZ / LAB** 收录 66 个用 Three.js、WebGL Shader 和 D3 制作的交互案例。点击动图就能操作大屏，数据在浏览器中模拟，无需后端。每个场景都能导出离线 HTML，也可以[从大屏模板开始改](docs/adding-a-screen.md)。
+**VIZ / LAB** 收录 72 个用 Three.js、WebGL Shader 和 D3 制作的交互案例。点击动图就能操作大屏，数据在浏览器中模拟，无需后端。每个场景都能导出离线 HTML，也可以[从大屏模板开始改](docs/adding-a-screen.md)。
+
+**[本次新增 · 万象系列 6 个大屏](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atelier)**　[操作指南与演示动图](docs/screens/atelier.md) · [离线包](https://yinweinidongle.github.io/screen-picture-demo/atelier-offline.zip)
 
 ### 实时渲染与三维动画
 
@@ -46,7 +48,7 @@
   <a href="https://yinweinidongle.github.io/screen-picture-demo/sky-city.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/sky-city.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/sky-city.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/sky-city.webp" width="464"><img src="docs/media/gallery/sky-city.webp" width="49%" alt="立体城市交通，从轨道列车切到空中航线"></picture></a>
 </p>
 
-[浏览全部 66 个大屏](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [3D 地球飞线](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · [3D 中国地图巡检](https://yinweinidongle.github.io/screen-picture-demo/inspection.html) · [全景巡航源码](src/shared/voyage)
+[浏览全部 72 个大屏](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [3D 地球飞线](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · [3D 中国地图巡检](https://yinweinidongle.github.io/screen-picture-demo/inspection.html) · [全景巡航源码](src/shared/voyage)
 
 ## 按场景找源码
 
@@ -58,9 +60,10 @@
 | 光伏巡检    | [热斑回放](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)                                                                                       | [光圈扫描](src/screens/solar-patrol/scan.js)<br>[热力图](src/screens/solar-patrol/thermal.js)        |
 | 智慧农业    | [农田灌溉](https://yinweinidongle.github.io/screen-picture-demo/agriculture.html)<br>[辣椒生长](https://yinweinidongle.github.io/screen-picture-demo/chili-monitor.html) | [农田模型](src/screens/agriculture/model.js)<br>[植株辉光](src/screens/chili-monitor/plant-bloom.js) |
 | Shader 特效 | [火箭尾焰](https://yinweinidongle.github.io/screen-picture-demo/falcon-flight.html)<br>[黑洞透镜](https://yinweinidongle.github.io/screen-picture-demo/singularity.html) | [尾焰](src/screens/falcon-flight/exhaust.js)<br>[透镜](src/screens/singularity/lens.js)              |
+| 结构与运动  | [涡扇剖切](https://yinweinidongle.github.io/screen-picture-demo/turbofan.html)<br>[过山车回环](https://yinweinidongle.github.io/screen-picture-demo/coaster.html)        | [双转子装配](src/screens/turbofan/engine.js)<br>[轨道定位](src/screens/coaster/track.js)             |
 | 科学可视化  | [飞行编队](https://yinweinidongle.github.io/screen-picture-demo/drone-ballet.html)<br>[四维投影](https://yinweinidongle.github.io/screen-picture-demo/hyperspace.html)   | [编队动画](src/screens/drone-ballet/score.js)<br>[投影场景](src/screens/hyperspace/scene.js)         |
 
-**[查看全部 66 个案例与源码](#体验-66-个大屏)** · [从空白模板新增大屏](docs/adding-a-screen.md) · [渲染架构](docs/architecture.md) · [性能优化](docs/performance.md)
+**[查看全部 72 个案例与源码](#体验-72-个大屏)** · [从空白模板新增大屏](docs/adding-a-screen.md) · [渲染架构](docs/architecture.md) · [性能优化](docs/performance.md)
 
 如果这些示例帮你做出了自己的大屏，欢迎点亮右上角的 **Star**，方便下次回来查源码。
 
@@ -68,20 +71,22 @@
 
 只想演示一个场景？在[单文件目录](https://yinweinidongle.github.io/screen-picture-demo/standalone/home.html)右键点击作品标题，选择「链接另存为」，保存的 HTML 可以断网打开。要改代码，请下载[完整源码 ZIP](https://yinweinidongle.github.io/screen-picture-demo/screen-picture-source.zip) 或按下方步骤克隆仓库。
 
-每个系列包含 12 个大屏。下载后解压，打开 `home.html` 即可浏览。
+万象包含 6 个大屏，其他系列各有 12 个。下载后解压，打开 `home.html` 即可浏览。
 
-| 在线展厅                                                                                   | 代表场景                       | 操作与录屏                               | 离线 ZIP                                                                                  |
-| ------------------------------------------------------------------------------------------ | ------------------------------ | ---------------------------------------- | ----------------------------------------------------------------------------------------- |
-| [维度](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions)   | 机械腕表、无人机编队、四维投影 | [维度指南](docs/screens/dimensions.md)   | [下载维度](https://yinweinidongle.github.io/screen-picture-demo/dimensions-offline.zip)   |
-| [科学前沿](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier) | 脑连接组、光热电站、电池剖面   | [科学前沿指南](docs/screens/frontier.md) | [下载科学前沿](https://yinweinidongle.github.io/screen-picture-demo/frontier-offline.zip) |
-| [棱镜实验室](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism)  | 黑洞、火山、光学实验           | [棱镜指南](docs/screens/prism.md)        | [下载棱镜](https://yinweinidongle.github.io/screen-picture-demo/prism-offline.zip)        |
-| [全景巡航](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage)   | 无人码头、台风、晶圆厂         | [全景巡航指南](docs/screens/voyage.md)   | [下载全景巡航](https://yinweinidongle.github.io/screen-picture-demo/voyage-offline.zip)   |
+| 在线展厅                                                                                   | 代表场景                            | 操作与录屏                               | 离线 ZIP                                                                                  |
+| ------------------------------------------------------------------------------------------ | ----------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [万象](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atelier)      | 水母、涡扇发动机、土星环等 6 个场景 | [万象指南](docs/screens/atelier.md)      | [下载万象](https://yinweinidongle.github.io/screen-picture-demo/atelier-offline.zip)      |
+| [维度](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions)   | 机械腕表、无人机编队、四维投影      | [维度指南](docs/screens/dimensions.md)   | [下载维度](https://yinweinidongle.github.io/screen-picture-demo/dimensions-offline.zip)   |
+| [科学前沿](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier) | 脑连接组、光热电站、电池剖面        | [科学前沿指南](docs/screens/frontier.md) | [下载科学前沿](https://yinweinidongle.github.io/screen-picture-demo/frontier-offline.zip) |
+| [棱镜实验室](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=prism)  | 黑洞、火山、光学实验                | [棱镜指南](docs/screens/prism.md)        | [下载棱镜](https://yinweinidongle.github.io/screen-picture-demo/prism-offline.zip)        |
+| [全景巡航](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=voyage)   | 无人码头、台风、晶圆厂              | [全景巡航指南](docs/screens/voyage.md)   | [下载全景巡航](https://yinweinidongle.github.io/screen-picture-demo/voyage-offline.zip)   |
 
 <details>
 <summary>查看展厅长图、系列总览和手机效果</summary>
 
 [桌面端完整展厅](docs/media/home-preview.png) · [手机端完整展厅](docs/media/home-mobile-preview.png)
 
+- [万象总览](docs/media/atelier/overview.webp) · [手机竖屏](docs/media/atelier/portrait.webp) · [手机横屏](docs/media/atelier/landscape.webp)
 - [维度总览](docs/media/dimensions/overview.webp) · [手机竖屏](docs/media/dimensions/portrait.webp) · [手机横屏](docs/media/dimensions/landscape.webp)
 - [科学前沿总览](docs/media/frontier/overview.webp) · [手机竖屏](docs/media/frontier/portrait.webp) · [手机横屏](docs/media/frontier/landscape.webp)
 - [棱镜实验室总览](docs/media/prism/overview.webp) · [手机竖屏](docs/media/prism/portrait.webp) · [手机横屏](docs/media/prism/landscape.webp)
@@ -112,6 +117,7 @@ npm run dev
 npm run build        # dist/ 网站 + dist/standalone/ 离线单文件 + 源码 ZIP
 npm run export:voyage # 全景巡航与独立首页打包为 dist/voyage-offline.zip
 npm run export:prism  # 棱镜实验室与独立首页打包为 dist/prism-offline.zip
+npm run export:atelier    # 万象系列与独立首页打包为 dist/atelier-offline.zip
 npm run export:dimensions # 维度系列与独立首页打包为 dist/dimensions-offline.zip
 npm run capture:dimensions -- calibre # 截取腕表封面和机位图
 npm run record:dimensions -- calibre # 录制腕表操作动图
@@ -130,12 +136,12 @@ npm run test:browser # Chromium 交互，CI 另外保存截图和失败 trace
 
 </details>
 
-## 体验 66 个大屏
+## 体验 72 个大屏
 
 在[展厅](https://yinweinidongle.github.io/screen-picture-demo/home.html)点击「实时预览」可以直接操作场景。「源码」会打开该案例的实现目录。
 
 <details>
-<summary>展开 66 个案例的在线演示、交互说明与源码</summary>
+<summary>展开 72 个案例的在线演示、交互说明与源码</summary>
 
 | 点击名称在线体验                                                                                  | 核心交互                                                           | 源码                                |
 | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------- |
@@ -205,6 +211,12 @@ npm run test:browser # Chromium 交互，CI 另外保存截图和失败 trace
 | [榫境 · 木构斗拱](https://yinweinidongle.github.io/screen-picture-demo/dougong.html)              | 从出檐下看木构如何咬合，逐层起落斗与拱，追踪荷载传递。             | [源码](src/screens/dougong)         |
 | [星移 · 星空时空漫游](https://yinweinidongle.github.io/screen-picture-demo/parallax.html)         | 从地球出发，侧看星座的深度，调节年代观察星点移动。                 | [源码](src/screens/parallax)        |
 | [四维 · 高维投影实验室](https://yinweinidongle.github.io/screen-picture-demo/hyperspace.html)     | 转动第四维，观察超立方体的投影和截面，切换曲面研究空间关系。       | [源码](src/screens/hyperspace)      |
+| [浮光 · 水母观测舱](https://yinweinidongle.github.io/screen-picture-demo/medusa.html)             | 穿过海中浮游微粒，跟随水母的伞缘收缩，靠近观察口腕和触须的波动。   | [源码](src/screens/medusa)          |
+| [焰轴 · 涡扇发动机](https://yinweinidongle.github.io/screen-picture-demo/turbofan.html)           | 剖开短舱，沿两股气流追踪风扇、压气机和涡轮，拉开各级转子。         | [源码](src/screens/turbofan)        |
+| [环迹 · 土星观测](https://yinweinidongle.github.io/screen-picture-demo/saturn.html)               | 改变太阳入射角，观察环影扫过云带，从冰粒之间回望土星。             | [源码](src/screens/saturn)          |
+| [掠海 · 水翼帆船](https://yinweinidongle.github.io/screen-picture-demo/foiling.html)              | 调整风向和帆角，追踪双体船离水加速，潜到水下观察翼面和尾流。       | [源码](src/screens/foiling)         |
+| [绽形 · 大丽花图谱](https://yinweinidongle.github.io/screen-picture-demo/dahlia.html)             | 拨动花期，逐层展开花瓣，查看筒状花、叶脉和花序中的螺旋。           | [源码](src/screens/dahlia)          |
+| [凌越 · 过山车动力学](https://yinweinidongle.github.io/screen-picture-demo/coaster.html)          | 坐进第一排穿越垂直回环，在轨道纵剖图上拖动列车，对照速度和载荷。   | [源码](src/screens/coaster)         |
 
 </details>
 
@@ -397,6 +409,21 @@ WS 700 驶入 02 站台时，车速曲线与剩余距离随列车同步变化。
 | [65 · 星移 · 星空时空漫游](https://yinweinidongle.github.io/screen-picture-demo/parallax.html)     | 恒星视差 · 星座纵深 · 时间推演 | [动图](docs/media/dimensions/parallax-demo.webp) · [截图](assets/previews/parallax.webp)         |
 | [66 · 四维 · 高维投影实验室](https://yinweinidongle.github.io/screen-picture-demo/hyperspace.html) | 四维旋转 · 截面投影 · 参数曲面 | [动图](docs/media/dimensions/hyperspace-demo.webp) · [截图](assets/previews/hyperspace.webp)     |
 
+### 67—72 / 万象
+
+[六个实时场景](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atelier) · [操作和建模说明](docs/screens/atelier.md) · [离线下载](https://yinweinidongle.github.io/screen-picture-demo/atelier-offline.zip)
+
+[![万象系列六个大屏](docs/media/atelier/overview.webp)](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atelier)
+
+| 大屏                                                                                          | 可体验的功能                     | 演示                                          |
+| --------------------------------------------------------------------------------------------- | -------------------------------- | --------------------------------------------- |
+| [67 · 浮光 · 水母观测舱](https://yinweinidongle.github.io/screen-picture-demo/medusa.html)    | 脉冲游动 · 半透明伞体 · 水下微距 | [动图](docs/media/atelier/medusa-demo.webp)   |
+| [68 · 焰轴 · 涡扇发动机](https://yinweinidongle.github.io/screen-picture-demo/turbofan.html)  | 双转子 · 分级拆解 · 热流剖面     | [动图](docs/media/atelier/turbofan-demo.webp) |
+| [69 · 环迹 · 土星观测](https://yinweinidongle.github.io/screen-picture-demo/saturn.html)      | 环系光影 · 冰粒穿行 · 轨道观测   | [动图](docs/media/atelier/saturn-demo.webp)   |
+| [70 · 掠海 · 水翼帆船](https://yinweinidongle.github.io/screen-picture-demo/foiling.html)     | 航行仪表 · 动态海面 · 水翼升力   | [动图](docs/media/atelier/foiling-demo.webp)  |
+| [71 · 绽形 · 大丽花图谱](https://yinweinidongle.github.io/screen-picture-demo/dahlia.html)    | 花序几何 · 花期回放 · 微距解剖   | [动图](docs/media/atelier/dahlia-demo.webp)   |
+| [72 · 凌越 · 过山车动力学](https://yinweinidongle.github.io/screen-picture-demo/coaster.html) | 第一视角 · 轨道回环 · 速度与载荷 | [动图](docs/media/atelier/coaster-demo.webp)  |
+
 </details>
 
 ## 从哪里改
@@ -409,6 +436,7 @@ src/shared/runtime.js     舞台适配与清理回调
 src/shared/voyage/        三维场景共用的手势、相机、批量建模、着色器和图表
 src/shared/prism/         棱镜实验室共用的曲面、交互控件、移动界面与 SVG 流光
 src/shared/frontier/      科学前沿共用的场景光照、相机过渡、图表与移动布局
+src/shared/atelier/       万象系列的响应式仪表、图表和机位控制
 src/shared/dimensions/    维度系列共用的场景、交互和界面组件
 assets/                   本地依赖、地图、纹理、模型和预览；附来源清单
 scripts/                  确定性构建、预览服务和新增大屏生成器
@@ -431,4 +459,4 @@ PR 自动运行构建、格式、单元测试和 Chromium 交互检查；合并 
 
 原创代码、程序化几何和工厂网格采用 **[MIT](LICENSE)**。地图和地形来自 Natural Earth 公共领域数据。Solar System Scope 的地球贴图和 Arion Digital 的 Aventador 模型采用 CC BY 4.0。风洞影棚 HDRI 采用 CC0，生成的美术素材及第三方软件各自保留许可。[素材声明](THIRD_PARTY_NOTICES.md) · [来源清单](assets/manifest.json) · [重建方法](docs/assets.md)
 
-所有统计和设备控制均为演示。参考图重建案例中，不可见结构与尺寸为示意。总装车间使用原项目的车身和底盘 GLB 及工位运动程序。全景巡航、棱镜实验室、科学前沿和维度支持桌面与手机，窄屏时数据面板改为侧栏。早期大屏按固定设计比例适配窗口，建议横屏浏览。
+所有统计和设备控制均为演示。参考图重建案例中，不可见结构与尺寸为示意。总装车间使用原项目的车身和底盘 GLB 及工位运动程序。全景巡航、棱镜实验室、科学前沿、维度和万象支持桌面与手机，窄屏时数据面板改为侧栏。早期大屏按固定设计比例适配窗口，建议横屏浏览。

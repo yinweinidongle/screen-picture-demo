@@ -1718,6 +1718,102 @@
       "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/dimensions-assets.txt",
       "status": "composite",
       "sha256": "7e6c30407dbf6bcc652d548ea2058004eaa6f11f250aaa482446a17c1d122a73"
+    },
+    {
+      "path": "assets/previews/medusa.webp",
+      "source": "Gallery preview of the MEDUSA WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atelier-assets.txt",
+      "status": "composite",
+      "sha256": "7824dfcea431fa6949532b344a1309412f32af81ea8e55448e8ff03da279ab4c"
+    },
+    {
+      "path": "assets/art/medusa-views.webp",
+      "source": "Landscape and portrait browser captures of the five medusa views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atelier-assets.txt",
+      "status": "composite",
+      "sha256": "35942bec0cfa50b50be32d0188ba8708598098ab1a214e51c4a221cc65c26b76"
+    },
+    {
+      "path": "assets/previews/turbofan.webp",
+      "source": "Gallery preview of the TURBOFAN WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atelier-assets.txt",
+      "status": "composite",
+      "sha256": "5a5ed5a9e02d27ba3a460b9321dfb2790aed9fecaaa197d93c42f61a4cb0be8d"
+    },
+    {
+      "path": "assets/art/turbofan-views.webp",
+      "source": "Landscape and portrait browser captures of the five turbofan views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atelier-assets.txt",
+      "status": "composite",
+      "sha256": "bb5271e6375b0863c1bfefcb6a8e014a64a41425b67b9cc26911a3c8a9b47b36"
+    },
+    {
+      "path": "assets/previews/saturn.webp",
+      "source": "Gallery preview of the SATURN WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atelier-assets.txt",
+      "status": "composite",
+      "sha256": "daa609abe8c4594db109d4dae75f37e430fc067e68fd1af1021145402500a215"
+    },
+    {
+      "path": "assets/art/saturn-views.webp",
+      "source": "Landscape and portrait browser captures of the five saturn views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atelier-assets.txt",
+      "status": "composite",
+      "sha256": "dc52922683ba1bf426a355664dc3627628a0f59b87fc3e0b60314617f81af5b4"
+    },
+    {
+      "path": "assets/previews/foiling.webp",
+      "source": "Gallery preview of the FOILING WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atelier-assets.txt",
+      "status": "composite",
+      "sha256": "d7c92aa60eff17a75c5312b6302add8936881b34330442d39247ee9010ef15e2"
+    },
+    {
+      "path": "assets/art/foiling-views.webp",
+      "source": "Landscape and portrait browser captures of the five foiling views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atelier-assets.txt",
+      "status": "composite",
+      "sha256": "8bc560a4c301b0b669d3053e1b33a626907ea92657e5bfaca6ded8640aad5e5a"
+    },
+    {
+      "path": "assets/previews/dahlia.webp",
+      "source": "Gallery preview of the DAHLIA WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atelier-assets.txt",
+      "status": "composite",
+      "sha256": "7f27172db411543d5193e9bdfcbee17ad60d33a351e7f60cbafc2aa7415af644"
+    },
+    {
+      "path": "assets/art/dahlia-views.webp",
+      "source": "Landscape and portrait browser captures of the five dahlia views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atelier-assets.txt",
+      "status": "composite",
+      "sha256": "ddc285d360e6a4ee1c42a1d4c363631bf71facc207a2b9c0afbe46ad1fc832c9"
+    },
+    {
+      "path": "assets/previews/coaster.webp",
+      "source": "Gallery preview of the COASTER WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atelier-assets.txt",
+      "status": "composite",
+      "sha256": "307b99d03c7ae3ddb5642435eece43b557fe48322dfbfe2ae27b7a27eddf096e"
+    },
+    {
+      "path": "assets/art/coaster-views.webp",
+      "source": "Landscape and portrait browser captures of the five coaster views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atelier-assets.txt",
+      "status": "composite",
+      "sha256": "124a02dd82bc1850625acd87adb57ffb300fcaaba5d4ab43a3d025dc847b45c6"
     }
   ]
 }

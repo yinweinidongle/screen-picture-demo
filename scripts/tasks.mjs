@@ -27,7 +27,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try {
     if (task === 'build') run(python(), ['-X', 'utf8', 'scripts/build.py', ...args]);
     else if (
-      ['export-voyage', 'export-prism', 'export-frontier', 'export-dimensions'].includes(task)
+      [
+        'export-voyage',
+        'export-prism',
+        'export-frontier',
+        'export-dimensions',
+        'export-atelier',
+      ].includes(task)
     )
       run(python(), ['-X', 'utf8', 'scripts/export_voyage.py', '--series', task.slice(7)]);
     else if (task === 'format-python')
