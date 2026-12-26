@@ -4,6 +4,11 @@ import { expect, test } from '@playwright/test';
 test.use({ viewport: { width: 1140, height: 650 }, reducedMotion: 'reduce' });
 const button = (page, key) => page.locator('[data-act="' + key + '"]:not(.pin)').first();
 const read = (page, key) => page.locator('[data-out="' + key + '"]').first();
+// Let the reduced-motion camera apply a requested change before probing its pixels.
+const painted = (page) =>
+  page.evaluate(
+    () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok()))),
+  );
 async function boot(page, id) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -56,9 +61,7 @@ test('Manhattan links the 24-hour plot, bridge cameras, map layers and building 
     [603, 344],
   ]) {
     await page.mouse.move(x, y);
-    await page.evaluate(
-      () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok()))),
-    );
+    await painted(page);
     if ((await tooltip.isVisible()) && (await tooltip.textContent()).startsWith('#')) break;
   }
   await expect(tooltip).toBeVisible();
@@ -93,6 +96,7 @@ test('Rainier scrubs the elevation profile, measures terrain and changes relief 
   await expect(page.locator('.survey-tip')).toContainText('坡度');
   await page.mouse.click(575, 322);
   await expect(read(page, 'reading')).toHaveText('地面采样');
+  const initialLongitude = await read(page, 'longitude').textContent();
   await button(page, 'track').click();
   await expect(page.locator('main')).toHaveAttribute('data-view', '2');
   await button(page, 'stop:1').click();
@@ -132,11 +136,14 @@ test('Rainier scrubs the elevation profile, measures terrain and changes relief 
   await dragMap();
   await expect(compass).toHaveText('359');
   await button(page, 'pan').click();
+  await painted(page);
   await page.mouse.click(575, 322);
-  const shifted = await read(page, 'longitude').textContent();
+  await expect(read(page, 'reading')).toHaveText('地面采样');
+  await expect(read(page, 'longitude')).not.toHaveText(initialLongitude);
   await button(page, 'reset').click();
+  await painted(page);
   await page.mouse.click(575, 322);
-  await expect(read(page, 'longitude')).not.toHaveText(shifted);
+  await expect(read(page, 'longitude')).toHaveText(initialLongitude);
   done();
 });
 
@@ -190,5 +197,28 @@ test('Atlas static fallback supports five views and touch drawers offline', asyn
       await expect(trigger).toBeFocused();
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+  }
+});
+
+test('A lost WebGL context clears the map probe before changing static views', async ({ page }) => {
+  test.setTimeout(120000);
+  for (const id of ['manhattan', 'rainier']) {
+    const done = await boot(page, id);
+    await button(page, 'labels').click();
+    const tip = page.locator('.survey-tip');
+    await page.mouse.move(575, 322);
+    await expect(tip).toBeVisible();
+    await page.locator('.world canvas').evaluate((canvas) => {
+      const loss = canvas.getContext('webgl2').getExtension('WEBGL_lose_context');
+      if (loss) loss.loseContext();
+      else canvas.dispatchEvent(new Event('webglcontextlost', { cancelable: true }));
+    });
+    await expect(page.locator('main')).toHaveAttribute('data-renderer', 'static');
+    await expect(tip).toBeHidden();
+    await expect(tip).toBeEmpty();
+    await page.keyboard.press('2');
+    await expect(page.locator('main')).toHaveAttribute('data-view', '1');
+    await expect(tip).toBeHidden();
+    done();
   }
 });

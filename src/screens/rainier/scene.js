@@ -39,6 +39,7 @@ export function create(ctx, dem, plan) {
   });
   return {
     reset: map.reset,
+    dispose: map.dispose,
     drag: map.drag,
     clip: () => [0.007, 123],
     transition: 2.17,

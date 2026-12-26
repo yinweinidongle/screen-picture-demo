@@ -65,14 +65,15 @@ export function mapControls(ctx, bounds, probe) {
     probe(null);
     ctx.invalidate();
   };
-  ui.listen(world, 'pointermove', (e) => {
+  function hover(e) {
     if (e.buttons || e.pointerType === 'touch' || ui.s.immersive || ui.s.pan) return;
     const rect = world.getBoundingClientRect();
     point.set(e.clientX - rect.left, e.clientY - rect.top);
     cursor.set((point.x / rect.width) * 2 - 1, 1 - (point.y / rect.height) * 2);
     pending = inside = true;
     ctx.invalidate();
-  });
+  }
+  ui.listen(world, 'pointermove', hover);
   ui.listen(world, 'pointerleave', hide);
   ui.listen(world, 'pointerdown', hide);
   function drag(ray, s, e) {
@@ -128,6 +129,16 @@ export function mapControls(ctx, bounds, probe) {
   return {
     drag,
     frame,
+    dispose() {
+      // Context loss keeps the dashboard and its world element alive.
+      // Detach the probe before replacing the interactive map with a still.
+      world.removeEventListener('pointermove', hover);
+      world.removeEventListener('pointerleave', hide);
+      world.removeEventListener('pointerdown', hide);
+      ui.s.pan = false;
+      tip.hidden = true;
+      tip.textContent = '';
+    },
     apply(pose) {
       pose[0] += placeX;
       pose[2] += placeZ;

@@ -60,6 +60,7 @@ export function create(ctx, city) {
     fit: (s, m, a) => (a < 0.85 ? 1.29 : a < 1.19 ? 1.12 : 1),
     clip: () => [0.024, 162],
     reset: map.reset,
+    dispose: map.dispose,
     drag: map.drag,
     camera(s) {
       const pose = poses[s.view].slice();
