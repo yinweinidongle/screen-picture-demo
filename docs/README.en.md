@@ -69,7 +69,7 @@ Click any recording to open the live scene. Try the [drone show](https://yinwein
   <a href="https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/solar-patrol.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/solar-patrol.webp"><source media="(max-width: 640px)" srcset="media/gallery/solar-patrol.webp" width="464"><img src="media/gallery/solar-patrol.webp" width="49%" alt="Drone scanning a solar farm and revealing a thermal map"></picture></a>
 </p>
 
-[Floor plans](../src/screens/lumina/interior.js) · [Six-axis robot](../src/screens/assembly-hall/robotics.js) · [Wind turbine](../src/screens/wind/model.js) · [Solar heatmap](../src/screens/solar-patrol/thermal.js)
+[Floor plans](../src/screens/lumina/interior.js) · [Six-axis robot](../src/screens/assembly-hall/robotics.js) · [Wind turbine](../src/screens/wind/model.js) · [Wind demo data fields and units](screens/wind.md#演示数据字段与单位) · [Solar heatmap](../src/screens/solar-patrol/thermal.js)
 
 ### 3D maps, transport and exploration
 
