@@ -1,12 +1,47 @@
-# Three.js 数据可视化大屏 · 72 个开源案例
+# Three.js 数据可视化大屏 · 74 个开源案例
 
 **[在线体验](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [找源码](#按场景找源码) · [离线包](#离线下载) · [本地运行](#本地开发) · [English](docs/README.en.md)
 
 <a href="https://yinweinidongle.github.io/screen-picture-demo/home.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/gallery/cover.jpg"><img src="docs/media/gallery/showreel.webp" width="100%" alt="进入 VIZ / LAB 展厅，观看万架无人机从蓝鲸变成蝴蝶、黑洞吸积盘旋转与机械腕表拆解"></picture></a>
 
-**VIZ / LAB** 收录 72 个用 Three.js、WebGL Shader 和 D3 制作的交互案例。点击动图就能操作大屏，数据在浏览器中模拟，无需后端。每个场景都能导出离线 HTML，也可以[从大屏模板开始改](docs/adding-a-screen.md)。
+**VIZ / LAB** 收录 74 个用 Three.js、WebGL Shader 和 D3 制作的交互案例。点击动图就能操作大屏，数据在浏览器中模拟，无需后端。每个场景都能导出离线 HTML，也可以[从大屏模板开始改](docs/adding-a-screen.md)。
 
-**[本次新增 · 万象系列 6 个大屏](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atelier)**　[操作指南与演示动图](docs/screens/atelier.md) · [离线包](https://yinweinidongle.github.io/screen-picture-demo/atelier-offline.zip)
+### 交互地图 · 城市与山地
+
+**[新作 · 地图孪生](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atlas)**　[操作与高清动图](docs/screens/atlas.md) · [下载地图离线包](https://yinweinidongle.github.io/screen-picture-demo/atlas-offline.zip)
+
+在曼哈顿点选一栋楼，拖动车流曲线回看全天通行压力。在雷尼尔山拖动高程剖面，让直升机停在山脊上，再用「伴飞」靠近。两张地图分别基于 NYC Open Data 和 USGS 3DEP，车流、雪线与巡护飞行为模拟。
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/manhattan.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/manhattan.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/manhattan.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/manhattan.webp" width="464"><img src="docs/media/gallery/manhattan.webp" width="49%" alt="曼哈顿交通孪生，沿布鲁克林桥飞向下城并切换路网压力"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/rainier.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/rainier.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/rainier.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/rainier.webp" width="464"><img src="docs/media/gallery/rainier.webp" width="49%" alt="雷尼尔山地巡护，跟随直升机越过山脊，俯瞰航线和等高线"></picture></a>
+</p>
+
+**地图精选**　转动地球追踪跨洲链路，或将鼠标移到中国地图的省份上查看巡检数据。
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/earth-link.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/earth-link.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/earth-link.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/earth-link.webp" width="464"><img src="docs/media/gallery/earth-link.webp" width="49%" alt="全球链路监测，拖动三维地球查看跨洲链路"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/inspection.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/inspection.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/inspection.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/inspection.webp" width="464"><img src="docs/media/gallery/inspection.webp" width="49%" alt="AI 智能巡检，逐省悬停查看在线车辆和今日里程"></picture></a>
+</p>
+
+### 万象 · 六个三维交互场景
+
+[在线展厅](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atelier) · [操作与高清动图](docs/screens/atelier.md) · [下载万象离线包](https://yinweinidongle.github.io/screen-picture-demo/atelier-offline.zip)
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/medusa.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/medusa.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/medusa.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/medusa.webp" width="464"><img src="docs/media/gallery/medusa.webp" width="49%" alt="水母观测舱，靠近观察伞体收缩与触须摆动"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/turbofan.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/turbofan.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/turbofan.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/turbofan.webp" width="464"><img src="docs/media/gallery/turbofan.webp" width="49%" alt="涡扇发动机，从短舱剖面到双转子分级拆解"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/saturn.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/saturn.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/saturn.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/saturn.webp" width="464"><img src="docs/media/gallery/saturn.webp" width="49%" alt="土星观测，改变太阳高度并穿行冰粒之间"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/foiling.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/foiling.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/foiling.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/foiling.webp" width="464"><img src="docs/media/gallery/foiling.webp" width="49%" alt="水翼帆船，从海面加速到水下观察水翼"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/dahlia.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/dahlia.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/dahlia.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/dahlia.webp" width="464"><img src="docs/media/gallery/dahlia.webp" width="49%" alt="大丽花图谱，拖动花期使花瓣逐层绽开"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/coaster.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/coaster.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/coaster.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/coaster.webp" width="464"><img src="docs/media/gallery/coaster.webp" width="49%" alt="过山车动力学，第一视角穿越回环，切换夜景"></picture></a>
+</p>
 
 ### 实时渲染与三维动画
 
@@ -48,7 +83,7 @@
   <a href="https://yinweinidongle.github.io/screen-picture-demo/sky-city.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/previews/sky-city.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="assets/previews/sky-city.webp"><source media="(max-width: 640px)" srcset="docs/media/gallery/sky-city.webp" width="464"><img src="docs/media/gallery/sky-city.webp" width="49%" alt="立体城市交通，从轨道列车切到空中航线"></picture></a>
 </p>
 
-[浏览全部 72 个大屏](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [3D 地球飞线](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · [3D 中国地图巡检](https://yinweinidongle.github.io/screen-picture-demo/inspection.html) · [全景巡航源码](src/shared/voyage)
+[浏览全部 74 个大屏](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [3D 地球飞线](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · [3D 中国地图巡检](https://yinweinidongle.github.io/screen-picture-demo/inspection.html) · [全景巡航源码](src/shared/voyage)
 
 ## 按场景找源码
 
@@ -56,6 +91,7 @@
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
 | 数字孪生    | [智慧园区](https://yinweinidongle.github.io/screen-picture-demo/park.html)<br>[楼层剖面](https://yinweinidongle.github.io/screen-picture-demo/lumina.html)               | [园区建模](src/screens/park/model.js)<br>[室内布局](src/screens/lumina/interior.js)                  |
 | 智慧工厂    | [昼夜切换](https://yinweinidongle.github.io/screen-picture-demo/factory.html)<br>[总装车间](https://yinweinidongle.github.io/screen-picture-demo/assembly-hall.html)     | [厂区模型](src/screens/factory/model.js)<br>[喷涂工位](src/screens/assembly-hall/paintCell.js)       |
+| 地图孪生    | [曼哈顿楼群](https://yinweinidongle.github.io/screen-picture-demo/manhattan.html)<br>[雷尼尔山](https://yinweinidongle.github.io/screen-picture-demo/rainier.html)       | [楼群渲染](src/screens/manhattan/skyline.js)<br>[高程与坡度](src/screens/rainier/elevation.js)       |
 | 3D 地球飞线 | [中国地图](https://yinweinidongle.github.io/screen-picture-demo/inspection.html)<br>[跨洲链路](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html)     | [地图厚度](src/screens/inspection/map-depth.js)<br>[飞线路径](src/screens/earth-link/earth.js)       |
 | 光伏巡检    | [热斑回放](https://yinweinidongle.github.io/screen-picture-demo/solar-patrol.html)                                                                                       | [光圈扫描](src/screens/solar-patrol/scan.js)<br>[热力图](src/screens/solar-patrol/thermal.js)        |
 | 智慧农业    | [农田灌溉](https://yinweinidongle.github.io/screen-picture-demo/agriculture.html)<br>[辣椒生长](https://yinweinidongle.github.io/screen-picture-demo/chili-monitor.html) | [农田模型](src/screens/agriculture/model.js)<br>[植株辉光](src/screens/chili-monitor/plant-bloom.js) |
@@ -63,7 +99,7 @@
 | 结构与运动  | [涡扇剖切](https://yinweinidongle.github.io/screen-picture-demo/turbofan.html)<br>[过山车回环](https://yinweinidongle.github.io/screen-picture-demo/coaster.html)        | [双转子装配](src/screens/turbofan/engine.js)<br>[轨道定位](src/screens/coaster/track.js)             |
 | 科学可视化  | [飞行编队](https://yinweinidongle.github.io/screen-picture-demo/drone-ballet.html)<br>[四维投影](https://yinweinidongle.github.io/screen-picture-demo/hyperspace.html)   | [编队动画](src/screens/drone-ballet/score.js)<br>[投影场景](src/screens/hyperspace/scene.js)         |
 
-**[查看全部 72 个案例与源码](#体验-72-个大屏)** · [从空白模板新增大屏](docs/adding-a-screen.md) · [渲染架构](docs/architecture.md) · [性能优化](docs/performance.md)
+**[查看全部 74 个案例与源码](#体验-74-个大屏)** · [从空白模板新增大屏](docs/adding-a-screen.md) · [渲染架构](docs/architecture.md) · [性能优化](docs/performance.md)
 
 如果这些示例帮你做出了自己的大屏，欢迎点亮右上角的 **Star**，方便下次回来查源码。
 
@@ -71,10 +107,11 @@
 
 只想演示一个场景？在[单文件目录](https://yinweinidongle.github.io/screen-picture-demo/standalone/home.html)右键点击作品标题，选择「链接另存为」，保存的 HTML 可以断网打开。要改代码，请下载[完整源码 ZIP](https://yinweinidongle.github.io/screen-picture-demo/screen-picture-source.zip) 或按下方步骤克隆仓库。
 
-万象包含 6 个大屏，其他系列各有 12 个。下载后解压，打开 `home.html` 即可浏览。
+地图孪生包含 2 个大屏，万象包含 6 个，其他系列各有 12 个。下载后解压，打开 `home.html` 即可浏览。
 
 | 在线展厅                                                                                   | 代表场景                            | 操作与录屏                               | 离线 ZIP                                                                                  |
 | ------------------------------------------------------------------------------------------ | ----------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [地图孪生](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atlas)    | 曼哈顿交通与雷尼尔山地巡护          | [地图指南](docs/screens/atlas.md)        | [下载地图](https://yinweinidongle.github.io/screen-picture-demo/atlas-offline.zip)        |
 | [万象](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atelier)      | 水母、涡扇发动机、土星环等 6 个场景 | [万象指南](docs/screens/atelier.md)      | [下载万象](https://yinweinidongle.github.io/screen-picture-demo/atelier-offline.zip)      |
 | [维度](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions)   | 机械腕表、无人机编队、四维投影      | [维度指南](docs/screens/dimensions.md)   | [下载维度](https://yinweinidongle.github.io/screen-picture-demo/dimensions-offline.zip)   |
 | [科学前沿](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier) | 脑连接组、光热电站、电池剖面        | [科学前沿指南](docs/screens/frontier.md) | [下载科学前沿](https://yinweinidongle.github.io/screen-picture-demo/frontier-offline.zip) |
@@ -86,6 +123,7 @@
 
 [桌面端完整展厅](docs/media/home-preview.png) · [手机端完整展厅](docs/media/home-mobile-preview.png)
 
+- [地图孪生总览](docs/media/atlas/overview.webp) · [手机竖屏](docs/media/atlas/portrait.webp) · [手机横屏](docs/media/atlas/landscape.webp)
 - [万象总览](docs/media/atelier/overview.webp) · [手机竖屏](docs/media/atelier/portrait.webp) · [手机横屏](docs/media/atelier/landscape.webp)
 - [维度总览](docs/media/dimensions/overview.webp) · [手机竖屏](docs/media/dimensions/portrait.webp) · [手机横屏](docs/media/dimensions/landscape.webp)
 - [科学前沿总览](docs/media/frontier/overview.webp) · [手机竖屏](docs/media/frontier/portrait.webp) · [手机横屏](docs/media/frontier/landscape.webp)
@@ -117,6 +155,7 @@ npm run dev
 npm run build        # dist/ 网站 + dist/standalone/ 离线单文件 + 源码 ZIP
 npm run export:voyage # 全景巡航与独立首页打包为 dist/voyage-offline.zip
 npm run export:prism  # 棱镜实验室与独立首页打包为 dist/prism-offline.zip
+npm run export:atlas      # 两个离线地图与独立首页打包为 dist/atlas-offline.zip
 npm run export:atelier    # 万象系列与独立首页打包为 dist/atelier-offline.zip
 npm run export:dimensions # 维度系列与独立首页打包为 dist/dimensions-offline.zip
 npm run capture:dimensions -- calibre # 截取腕表封面和机位图
@@ -136,12 +175,12 @@ npm run test:browser # Chromium 交互，CI 另外保存截图和失败 trace
 
 </details>
 
-## 体验 72 个大屏
+## 体验 74 个大屏
 
 在[展厅](https://yinweinidongle.github.io/screen-picture-demo/home.html)点击「实时预览」可以直接操作场景。「源码」会打开该案例的实现目录。
 
 <details>
-<summary>展开 72 个案例的在线演示、交互说明与源码</summary>
+<summary>展开 74 个案例的在线演示、交互说明与源码</summary>
 
 | 点击名称在线体验                                                                                  | 核心交互                                                           | 源码                                |
 | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------- |
@@ -217,6 +256,8 @@ npm run test:browser # Chromium 交互，CI 另外保存截图和失败 trace
 | [掠海 · 水翼帆船](https://yinweinidongle.github.io/screen-picture-demo/foiling.html)              | 调整风向和帆角，追踪双体船离水加速，潜到水下观察翼面和尾流。       | [源码](src/screens/foiling)         |
 | [绽形 · 大丽花图谱](https://yinweinidongle.github.io/screen-picture-demo/dahlia.html)             | 拨动花期，逐层展开花瓣，查看筒状花、叶脉和花序中的螺旋。           | [源码](src/screens/dahlia)          |
 | [凌越 · 过山车动力学](https://yinweinidongle.github.io/screen-picture-demo/coaster.html)          | 坐进第一排穿越垂直回环，在轨道纵剖图上拖动列车，对照速度和载荷。   | [源码](src/screens/coaster)         |
+| [夜脉 · 曼哈顿交通孪生](https://yinweinidongle.github.io/screen-picture-demo/manhattan.html)      | 点选建筑、推演跨河车流，在桥面与街区上空切换视角。                 | [源码](src/screens/manhattan)       |
+| [雪线 · 雷尼尔山地巡护](https://yinweinidongle.github.io/screen-picture-demo/rainier.html)        | 点选山坡读取海拔，拖动航线剖面，在等高线与伴飞机位之间切换。       | [源码](src/screens/rainier)         |
 
 </details>
 
@@ -424,6 +465,15 @@ WS 700 驶入 02 站台时，车速曲线与剩余距离随列车同步变化。
 | [71 · 绽形 · 大丽花图谱](https://yinweinidongle.github.io/screen-picture-demo/dahlia.html)    | 花序几何 · 花期回放 · 微距解剖   | [动图](docs/media/atelier/dahlia-demo.webp)   |
 | [72 · 凌越 · 过山车动力学](https://yinweinidongle.github.io/screen-picture-demo/coaster.html) | 第一视角 · 轨道回环 · 速度与载荷 | [动图](docs/media/atelier/coaster-demo.webp)  |
 
+### 73—74 / 地图孪生
+
+[操作与数据说明](docs/screens/atlas.md) · [地理数据来源](docs/licensing/atlas-assets.txt) · [在线展厅](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atlas)
+
+| 大屏                                                                                              | 地图交互                         | 演示                                             |
+| ------------------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------ |
+| [73 · 夜脉 · 曼哈顿交通孪生](https://yinweinidongle.github.io/screen-picture-demo/manhattan.html) | 楼宇拾取 · 车流回看 · 跨桥巡游   | [高清动图](docs/media/atlas/manhattan-demo.webp) |
+| [74 · 雪线 · 雷尼尔山地巡护](https://yinweinidongle.github.io/screen-picture-demo/rainier.html)   | 高程采样 · 雪线与坡度 · 航线伴飞 | [高清动图](docs/media/atlas/rainier-demo.webp)   |
+
 </details>
 
 ## 从哪里改
@@ -437,6 +487,8 @@ src/shared/voyage/        三维场景共用的手势、相机、批量建模、
 src/shared/prism/         棱镜实验室共用的曲面、交互控件、移动界面与 SVG 流光
 src/shared/frontier/      科学前沿共用的场景光照、相机过渡、图表与移动布局
 src/shared/atelier/       万象系列的响应式仪表、图表和机位控制
+src/shared/atlas/         地图坐标探查、平移和读数
+scripts/prepare_atlas.py  从已校验的地理数据生成离线地图
 src/shared/dimensions/    维度系列共用的场景、交互和界面组件
 assets/                   本地依赖、地图、纹理、模型和预览；附来源清单
 scripts/                  确定性构建、预览服务和新增大屏生成器
@@ -457,6 +509,6 @@ docs/                     架构、素材、性能记录、场景说明和实际
 
 PR 自动运行构建、格式、单元测试和 Chromium 交互检查；合并 `master` 后由 GitHub Actions 发布 `dist/` 到 Pages。`index.html` 和 `home.html` 均为展厅。开发者提交源码，生成目录不入库。
 
-原创代码、程序化几何和工厂网格采用 **[MIT](LICENSE)**。地图和地形来自 Natural Earth 公共领域数据。Solar System Scope 的地球贴图和 Arion Digital 的 Aventador 模型采用 CC BY 4.0。风洞影棚 HDRI 采用 CC0，生成的美术素材及第三方软件各自保留许可。[素材声明](THIRD_PARTY_NOTICES.md) · [来源清单](assets/manifest.json) · [重建方法](docs/assets.md)
+原创代码、程序化几何和工厂网格采用 **[MIT](LICENSE)**。中国与全球底图采用 Natural Earth 公共领域数据。曼哈顿建筑、路网与岸线来自 NYC Open Data，雷尼尔山高程来自 USGS 3DEP，详见[地图数据说明](docs/licensing/atlas-assets.txt)。Solar System Scope 的地球贴图和 Arion Digital 的 Aventador 模型采用 CC BY 4.0。风洞影棚 HDRI 采用 CC0，生成的美术素材及第三方软件各自保留许可。[素材声明](THIRD_PARTY_NOTICES.md) · [来源清单](assets/manifest.json) · [重建方法](docs/assets.md)
 
-所有统计和设备控制均为演示。参考图重建案例中，不可见结构与尺寸为示意。总装车间使用原项目的车身和底盘 GLB 及工位运动程序。全景巡航、棱镜实验室、科学前沿、维度和万象支持桌面与手机，窄屏时数据面板改为侧栏。早期大屏按固定设计比例适配窗口，建议横屏浏览。
+所有统计和设备控制均为演示。参考图重建案例中，不可见结构与尺寸为示意。总装车间使用原项目的车身和底盘 GLB 及工位运动程序。全景巡航、棱镜实验室、科学前沿、维度、万象和地图孪生支持桌面与手机，窄屏时数据面板改为侧栏。早期大屏按固定设计比例适配窗口，建议横屏浏览。

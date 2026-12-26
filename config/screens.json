@@ -862,5 +862,29 @@
     "preview": "assets/previews/coaster.webp",
     "tags": ["第一视角", "轨道回环", "速度与载荷"],
     "renderer": "generic"
+  },
+  {
+    "id": "manhattan",
+    "title": "夜脉 · 曼哈顿交通孪生",
+    "description": "在纽约下城的真实路网与楼群之间穿行，点选建筑，回看全天交通流，切换通行压力和楼高分层。",
+    "category": "geo",
+    "label": "MANHATTAN",
+    "width": 1920,
+    "height": 1080,
+    "preview": "assets/previews/manhattan.webp",
+    "tags": ["实景路网", "建筑拾取", "潮汐车流"],
+    "renderer": "generic"
+  },
+  {
+    "id": "rainier",
+    "title": "雪线 · 雷尼尔山地巡护",
+    "description": "贴着山脊追随巡护直升机，拖动高程剖面，点选真实地形量测海拔与坡度，观察雪线和等高线。",
+    "category": "geo",
+    "label": "RAINIER",
+    "width": 1920,
+    "height": 1080,
+    "preview": "assets/previews/rainier.webp",
+    "tags": ["实测高程", "地形剖面", "空中巡护"],
+    "renderer": "generic"
   }
 ]

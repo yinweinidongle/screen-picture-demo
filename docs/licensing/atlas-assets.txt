@@ -1,0 +1,21 @@
+Atlas · 地图孪生 / 2026-12-26
+
+Manhattan · NYC Open Data, City of New York
+Office of Technology and Innovation – Building Footprints, data updated 2026-12-21
+https://data.cityofnewyork.us/d/5zhs-2jue
+Office of Technology and Innovation – Centerline, data updated 2026-12-20
+https://data.cityofnewyork.us/d/inkn-q76z
+Department of City Planning – 2020 Census Tracts, data updated 2026-11-02
+https://data.cityofnewyork.us/d/63ge-mke6
+NYC Open Data Technical Standards Manual, public reuse terms
+https://cityofnewyork.github.io/opendatatsm/publicpolicies.html
+https://www.nyc.gov/content/dam/nycgov/opendata/downloads/open-data-coordinators/NYC_OpenData_TechnicalStandardsManual.pdf
+
+Rainier · USGS 3D Elevation Program (3DEP), public domain
+1 arc-second DEM, n47w122. Source file dated 2025-08-13.
+https://www.usgs.gov/3d-elevation-program/about-3dep-products-services
+https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n47w122/USGS_1_n47w122.tif
+
+VIZ / LAB selected, clipped, simplified, reprojected and quantized the data. NYC tract polygons were dissolved into a shoreline mask. Building roof heights were converted from feet to metres. The elevation field was bilinearly resampled in a local NAD83 approximation. The map packs, previews and recordings incorporate these derivatives. No city or government endorsement. Information is provided as is without warranty. The models, lighting, weather, traffic, flight and readings are illustrative. Do not rely on them for navigation, aviation, safety or emergency decisions.
+
+地图数据经裁剪、简化、局部投影与量化。岸线合并自人口普查区，楼高从英尺换算为米，地形高程经双线性重采样。预览图与录屏使用这些衍生数据。建筑细节、桥梁、雪线、光照、交通与巡护流程为演示。数据按原样提供，未经相关机构背书，不可用于导航、飞行、安全或救援决策。数据单独适用上述来源条款，原创代码采用仓库 MIT 许可。

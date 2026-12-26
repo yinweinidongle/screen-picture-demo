@@ -1,2 +1,3 @@
 # Formatting and asset checksums use the same source bytes on every platform.
 * text=auto eol=lf
+*.bin binary

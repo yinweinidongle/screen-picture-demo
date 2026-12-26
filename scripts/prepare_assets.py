@@ -6,6 +6,7 @@ texture is an input to this pipeline.
 """
 
 from pathlib import Path
+from urllib.parse import urlsplit
 import argparse
 import hashlib
 import io
@@ -75,10 +76,12 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def acquire(folder, offline=False):
+def acquire(folder, offline=False, family=None):
     folder.mkdir(parents=True, exist_ok=True)
     for source in SOURCES:
-        target = folder / (source["id"] + Path(source["url"]).suffix)
+        if source.get("family") != family:
+            continue
+        target = folder / (source["id"] + Path(urlsplit(source["url"]).path).suffix)
         if not target.exists():
             if offline:
                 raise FileNotFoundError(f"Missing pinned archive: {target}")
@@ -88,6 +91,7 @@ def acquire(folder, offline=False):
                     "curl",
                     "--fail",
                     "--location",
+                    "--compressed",
                     "--silent",
                     "--show-error",
                     "--retry",
@@ -381,7 +385,9 @@ def main():
     manifest_path = ROOT / "assets/manifest.json"
     manifest = json.loads(manifest_path.read_text())
     for row in manifest["assets"]:
-        if row["path"].startswith(("assets/geo/", "assets/textures/")):
+        if row.get("generator") != "scripts/prepare_atlas.py" and row[
+            "path"
+        ].startswith(("assets/geo/", "assets/textures/")):
             row["sha256"] = sha256(ROOT / row["path"])
     manifest_path.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",

@@ -1,0 +1,19 @@
+VIZ / LAB · 地图孪生 ATLAS
+
+解压后打开 home.html，也可直接双击任一大屏 HTML。运行不需要地图服务或登录。
+拖动旋转，按住 Shift 拖动平移，也可点顶栏的平移图标切换拖动方式。滚轮或双指缩放，双击或按 R 复位。数字键 1–5 选择机位，H 隐藏面板，空格暂停。图表支持拖动、方向键和 Home / End。三维交互需要 WebGL 2，静态预览可切换五个机位。
+
+夜脉 · 曼哈顿交通孪生
+点选建筑查看屋顶高度，点击聚焦靠近。拖动跨河车流图切换模拟时段。选择桥梁或切换通行压力与楼高图层。
+
+雪线 · 雷尼尔山地巡护
+点选地形查看海拔、坡度与经纬度。拖动高程剖面定位直升机并暂停，点击播放继续巡护。试试伴飞、地形图、等高线和雪线控制。
+
+Open home.html after extracting this archive, or open either standalone HTML file.
+Drag to orbit, Shift-drag or use the pan toggle to move, scroll or pinch to zoom. Press 1–5 to switch cameras, H to hide panels, R to reset the view or Space to pause. Use arrow keys, Home and End on focused plots. WebGL 2 is required for 3D. Five static camera views are provided for other devices.
+
+Manhattan · Select a building for its recorded roof height. Scrub the hourly traffic plot and try the bridge, congestion and height views.
+Rainier · Probe a point for elevation and slope. Scrub the elevation profile to pause and relocate the aircraft. Resume to follow the flight or explore the contours and snow line.
+
+NYC Open Data 与 USGS 3DEP 衍生地图。车流、天气、航线、飞行状态与设施细节为模拟。请勿据此导航、飞行或实施救援。地图边界与数据抽稀见 credits/atlas-assets.txt。
+Map derivatives use NYC Open Data and USGS 3DEP. Traffic, weather, flights and structural details are illustrative. Do not use for navigation, flight or rescue. See LICENSE and credits/atlas-assets.txt.

@@ -1,0 +1,195 @@
+/* SPDX-License-Identifier: MIT */
+main.atlas {
+  isolation: isolate;
+}
+.atlas .scenic {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.survey-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: rgb(var(--panel) / 0.94);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  border-radius: 0.25rem;
+  box-shadow: 0 0.5rem 1.6rem #0003;
+  color: var(--ink);
+  font: 0.86rem/1.35 var(--mono);
+  padding: 0.48rem 0.7rem;
+  white-space: nowrap;
+}
+.atlas[data-mode='pan'] .world {
+  cursor: move;
+}
+.atlas .identity h1 {
+  white-space: nowrap;
+}
+.atlas .tools .drag-mode {
+  gap: 0.42rem;
+  width: auto;
+  padding-inline: 0.78rem;
+  border-radius: 2rem;
+  font-size: 0.79rem;
+}
+.atlas .tools .drag-mode[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--active);
+}
+.atlas .drag-mode svg {
+  width: 1.14rem;
+  height: 1.14rem;
+}
+.atlas[data-renderer='static'] .drag-mode,
+.atlas[data-renderer='static'] .orientation {
+  display: none;
+}
+.atlas .focus-note {
+  top: auto;
+  transform: none;
+  left: var(--edge);
+  bottom: 1.74rem;
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+  pointer-events: none;
+}
+.orientation {
+  display: flex;
+  align-items: center;
+  gap: 0.52rem;
+  font: 0.85rem var(--mono);
+  color: var(--dim);
+}
+.orientation b {
+  font-weight: 500;
+  color: var(--ink);
+  margin-right: 0.45rem;
+}
+.compass {
+  width: 2.72rem;
+  height: 2.72rem;
+  color: var(--accent);
+}
+.atlas[data-hide='true'] :is(.focus-note, .transport, .scenic, .float-tools, .desk, .view-tools) {
+  display: none;
+}
+.atlas .instrument {
+  box-shadow: 0 0.5rem 2rem #020b1526;
+}
+.atlas .stamp {
+  background: none;
+}
+.atlas .tools .key {
+  background: rgb(var(--panel) / 0.32);
+}
+.atlas .emblem svg {
+  width: 100%;
+  height: 100%;
+}
+.atlas .pin {
+  white-space: nowrap;
+}
+.atlas .subdock:empty,
+.atlas .subline:empty {
+  display: none;
+}
+.atlas .key:focus-visible,
+.atlas a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0.16rem;
+}
+@media (min-width: 1021px) and (min-height: 601px) and (min-aspect-ratio: 13/10) {
+  .atlas .desk {
+    inset-block: 6.55rem 6.8rem;
+  }
+  .atlas aside {
+    gap: 0.7rem;
+  }
+  .atlas .instrument + .instrument {
+    margin-top: 0;
+  }
+  .atlas .view-tools .key {
+    background: rgb(var(--panel) / 0.63);
+  }
+  .atlas .instrument h2 {
+    font-size: max(12px, 0.97rem);
+  }
+  .atlas .instrument h2 small {
+    font-size: max(10px, 0.69rem);
+  }
+}
+@media (max-width: 1020px), (max-height: 600px), (max-aspect-ratio: 13/10) {
+  .atlas .focus-note {
+    display: none;
+  }
+  .atlas .tools .drag-mode span {
+    display: none;
+  }
+  .atlas .tools .drag-mode {
+    width: 2.26rem;
+    padding: 0;
+  }
+  .atlas .float-tools .key,
+  .atlas nav,
+  .atlas .instrument {
+    background: rgb(var(--panel) / 0.84);
+  }
+  .atlas .float-tools .key {
+    border-color: var(--line);
+  }
+  .atlas .identity h1 {
+    letter-spacing: 0.045em;
+  }
+  .atlas .identity div > span {
+    white-space: nowrap;
+  }
+  .atlas .left,
+  .atlas .right {
+    background: rgb(var(--panel) / 0.94);
+  }
+}
+@media (max-width: 460px) {
+  .atlas .tools {
+    gap: 0.26rem;
+  }
+  .atlas .identity {
+    gap: 0.55rem;
+  }
+  .atlas .tools .key,
+  .atlas .tools .drag-mode {
+    width: 2.52rem;
+    height: 2.52rem;
+  }
+  .atlas .identity h1 {
+    font-size: 1.15rem;
+  }
+  .atlas .identity div > span {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+  .atlas .emblem {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+  .atlas nav .key {
+    font-size: 1.02rem;
+  }
+}
+@media (max-width: 360px) {
+  .atlas header {
+    gap: 0.45rem;
+    padding-inline: 0.8rem;
+  }
+  .atlas .tools .key,
+  .atlas .tools .drag-mode {
+    width: 2.24rem;
+    height: 2.24rem;
+  }
+  .atlas .identity h1 {
+    font-size: 1.04rem;
+  }
+}

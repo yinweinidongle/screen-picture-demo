@@ -200,6 +200,7 @@ export function boot(c) {
     invalidate();
   }
   function restart() {
+    stage?.reset?.(s);
     dissolve = false;
     if (stage && current) {
       prior = current.slice();

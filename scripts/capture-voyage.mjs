@@ -59,19 +59,22 @@ const voyagePresets = {
 };
 const args = process.argv.slice(2);
 const prism = args[0] === '--prism';
+const maps = args[0] === '--atlas';
 const atelier = args[0] === '--atelier';
 const dimensions = args[0] === '--dimensions';
 const frontier = args[0] === '--frontier';
-if (prism || frontier || dimensions || atelier) args.shift();
-const series = atelier
-  ? 'atelier'
-  : dimensions
-    ? 'dimensions'
-    : frontier
-      ? 'frontier'
-      : prism
-        ? 'prism'
-        : 'voyage';
+if (prism || frontier || dimensions || atelier || maps) args.shift();
+const series = maps
+  ? 'atlas'
+  : atelier
+    ? 'atelier'
+    : dimensions
+      ? 'dimensions'
+      : frontier
+        ? 'frontier'
+        : prism
+          ? 'prism'
+          : 'voyage';
 const presets = atelier
   ? {
       medusa: {},
@@ -126,7 +129,9 @@ const presets = atelier
             'research-engine': {},
             'sky-city': {},
           }
-        : voyagePresets;
+        : maps
+          ? { manhattan: {}, rainier: {} }
+          : voyagePresets;
 const galleryOnly = args.length === 1 && args[0] === '--gallery';
 const selected = galleryOnly ? [] : args.length ? [...new Set(args)] : Object.keys(presets);
 for (const id of selected) assert.ok(Object.hasOwn(presets, id), 'Unknown scene ' + id);
@@ -215,7 +220,7 @@ async function render(browser, id) {
       if (width === 1920) cover = await encode(page, [await page.screenshot()], 'single', 0.902);
       await page.addStyleTag({ content: '[data-hide=true] .exit{display:none}' });
       // Keep the asymmetric camera projection used by the visible dashboard.
-      if (prism || frontier || dimensions || atelier)
+      if (prism || frontier || dimensions || atelier || maps)
         await page.addStyleTag({ content: 'main>:not(.world){visibility:hidden!important}' });
       else await action(page, 'hide');
       const count = await page.locator('nav .view').count();
@@ -413,7 +418,7 @@ async function gallery(browser) {
       const w = 640,
         h = 360,
         gap = 10,
-        cols = 3,
+        cols = Math.min(images.length, 3),
         rows = Math.ceil(images.length / cols);
       canvas.width = cols * (w + gap) + gap;
       canvas.height = rows * (h + gap) + gap;
@@ -444,9 +449,15 @@ async function gallery(browser) {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       output.set(name, compactPreview(await captureHome(page)));
     }
-    if (prism || frontier || dimensions || atelier) {
-      output.set(series + '/portrait.webp', await phoneSheet(browser, ids, 390, 844, 6));
-      output.set(series + '/landscape.webp', await phoneSheet(browser, ids, 844, 390, 3));
+    if (prism || frontier || dimensions || atelier || maps) {
+      output.set(
+        series + '/portrait.webp',
+        await phoneSheet(browser, ids, 390, 844, Math.min(ids.length, 6)),
+      );
+      output.set(
+        series + '/landscape.webp',
+        await phoneSheet(browser, ids, 844, 390, Math.min(ids.length, 3)),
+      );
     }
     for (const [name, bytes] of output) {
       await writeFile(new URL('docs/media/' + name, root), bytes);

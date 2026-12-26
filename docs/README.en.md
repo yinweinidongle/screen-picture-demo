@@ -1,4 +1,4 @@
-# Three.js examples · 72 interactive 3D dashboards
+# Three.js examples · 74 interactive 3D dashboards
 
 **[Live demos ↗](https://yinweinidongle.github.io/screen-picture-demo/home.html)** · [Source index](#find-source-code) · [Offline HTML](#offline-html) · [Run locally](#run-locally) · [中文](../README.md)
 
@@ -6,7 +6,42 @@
 
 **VIZ / LAB** is a collection of open-source data visualization examples built with Three.js, WebGL shaders and D3. Explore digital twins, 3D maps and scientific simulations in the browser. Each example uses simulated data and can run offline without a backend.
 
-**[New · Six interactive 3D scenes](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atelier)**　[Controls and recordings](screens/atelier.en.md) · [Offline ZIP](https://yinweinidongle.github.io/screen-picture-demo/atelier-offline.zip)
+### Interactive maps · City streets and mountain terrain
+
+**[New · Atlas](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atlas)**　[Controls and full recordings](screens/atlas.en.md) · [Download offline maps](https://yinweinidongle.github.io/screen-picture-demo/atlas-offline.zip)
+
+Pick a building in Manhattan and scrub a day of bridge traffic. On Mount Rainier, drag the elevation profile to position the helicopter, then switch to the chase camera. The maps use NYC Open Data and USGS 3DEP. Traffic, snow cover and flights are simulated.
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/manhattan.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/manhattan.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/manhattan.webp"><source media="(max-width: 640px)" srcset="media/gallery/manhattan.webp" width="464"><img src="media/gallery/manhattan.webp" width="49%" alt="Fly over the Brooklyn Bridge and inspect traffic pressure across Lower Manhattan"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/rainier.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/rainier.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/rainier.webp"><source media="(max-width: 640px)" srcset="media/gallery/rainier.webp" width="464"><img src="media/gallery/rainier.webp" width="49%" alt="Follow a helicopter around Mount Rainier and read the terrain contours"></picture></a>
+</p>
+
+**Two more maps**　Rotate the globe to trace intercontinental links or hover over a province in China to inspect vehicle activity.
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/earth-link.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/earth-link.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/earth-link.webp"><source media="(max-width: 640px)" srcset="media/gallery/earth-link.webp" width="464"><img src="media/gallery/earth-link.webp" width="49%" alt="Rotate the globe to follow intercontinental connections"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/inspection.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/inspection.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/inspection.webp"><source media="(max-width: 640px)" srcset="media/gallery/inspection.webp" width="464"><img src="media/gallery/inspection.webp" width="49%" alt="Hover over provinces on the 3D map of China to check active vehicles and distance"></picture></a>
+</p>
+
+### Atelier · Six studies in motion
+
+[Explore Atelier](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atelier) · [Controls and full recordings](screens/atelier.en.md) · [Download offline scenes](https://yinweinidongle.github.io/screen-picture-demo/atelier-offline.zip)
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/medusa.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/medusa.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/medusa.webp"><source media="(max-width: 640px)" srcset="media/gallery/medusa.webp" width="464"><img src="media/gallery/medusa.webp" width="49%" alt="Move close to the swimming jellyfish and its pulsing bell"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/turbofan.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/turbofan.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/turbofan.webp"><source media="(max-width: 640px)" srcset="media/gallery/turbofan.webp" width="464"><img src="media/gallery/turbofan.webp" width="49%" alt="Open a turbofan and separate the compressor and turbine stages"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/saturn.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/saturn.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/saturn.webp"><source media="(max-width: 640px)" srcset="media/gallery/saturn.webp" width="464"><img src="media/gallery/saturn.webp" width="49%" alt="Adjust the light on Saturn and fly through ring particles"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/foiling.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/foiling.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/foiling.webp"><source media="(max-width: 640px)" srcset="media/gallery/foiling.webp" width="464"><img src="media/gallery/foiling.webp" width="49%" alt="Follow a foiling catamaran above and below the surface"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/dahlia.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/dahlia.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/dahlia.webp"><source media="(max-width: 640px)" srcset="media/gallery/dahlia.webp" width="464"><img src="media/gallery/dahlia.webp" width="49%" alt="Scrub the growth cycle of a dahlia and inspect the florets"></picture></a>
+  <a href="https://yinweinidongle.github.io/screen-picture-demo/coaster.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/coaster.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/coaster.webp"><source media="(max-width: 640px)" srcset="media/gallery/coaster.webp" width="464"><img src="media/gallery/coaster.webp" width="49%" alt="Ride a roller coaster through a loop and switch to its night view"></picture></a>
+</p>
 
 ### Real-time rendering and animation
 
@@ -48,7 +83,7 @@ Click any recording to open the live scene. Try the [drone show](https://yinwein
   <a href="https://yinweinidongle.github.io/screen-picture-demo/sky-city.html"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="../assets/previews/sky-city.webp" width="464"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/previews/sky-city.webp"><source media="(max-width: 640px)" srcset="media/gallery/sky-city.webp" width="464"><img src="media/gallery/sky-city.webp" width="49%" alt="Explore a vertical city from the rail line to the air shuttle"></picture></a>
 </p>
 
-[Explore all 72 dashboards](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [3D globe and arcs](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · [China map](https://yinweinidongle.github.io/screen-picture-demo/inspection.html) · [Source code](../src/screens)
+[Explore all 74 dashboards](https://yinweinidongle.github.io/screen-picture-demo/home.html) · [3D globe and arcs](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · [China map](https://yinweinidongle.github.io/screen-picture-demo/inspection.html) · [Source code](../src/screens)
 
 ## Find source code
 
@@ -56,6 +91,8 @@ Open any [gallery card](https://yinweinidongle.github.io/screen-picture-demo/hom
 
 | Try a live example                                                                                                                                                                                        | View source                                                                                            |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [Manhattan traffic](https://yinweinidongle.github.io/screen-picture-demo/manhattan.html) · Pick a building and compare hourly flows                                                                       | [Building shaders](../src/screens/manhattan/skyline.js)                                                |
+| [Rainier patrol](https://yinweinidongle.github.io/screen-picture-demo/rainier.html) · Read the elevation under the helicopter                                                                             | [Terrain sampling](../src/screens/rainier/elevation.js)                                                |
 | [Building digital twin](https://yinweinidongle.github.io/screen-picture-demo/lumina.html) · Pick a room and switch the lights                                                                             | [Floor layouts](../src/screens/lumina/interior.js)                                                     |
 | [Smart factory](https://yinweinidongle.github.io/screen-picture-demo/factory.html) · Change the time of day                                                                                               | [Factory model](../src/screens/factory/model.js)                                                       |
 | [3D globe](https://yinweinidongle.github.io/screen-picture-demo/earth-link.html) · Trace a link between two ground stations                                                                               | [Globe and arcs](../src/screens/earth-link/earth.js)                                                   |
@@ -69,10 +106,11 @@ If you use an example in your own project, **star this repository** to find it a
 
 For one dashboard, right-click its title in the [standalone gallery](https://yinweinidongle.github.io/screen-picture-demo/standalone/home.html) and choose **Save link as**. Open the saved HTML file offline. To edit the code, [download the source ZIP](https://yinweinidongle.github.io/screen-picture-demo/screen-picture-source.zip) or clone the repository.
 
-Atelier includes six scenes. Each earlier collection includes twelve. Extract a pack and open `home.html`.
+Atlas includes two maps, Atelier includes six scenes and each earlier collection includes twelve. Extract a pack and open `home.html`.
 
 | Live collection                                                                                                                                              | Guide and ZIP                                                                                                               |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| [Atlas](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atlas) · Manhattan and Mount Rainier                                           | [Guide](screens/atlas.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/atlas-offline.zip)           |
 | [Atelier](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=atelier) · Jellyfish, turbofan, Saturn, sailing, dahlias and roller coasters | [Guide](screens/atelier.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/atelier-offline.zip)       |
 | [Dimensions](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=dimensions) · Mechanical watch, drone show, 4D projection                 | [Guide](screens/dimensions.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/dimensions-offline.zip) |
 | [Frontier](https://yinweinidongle.github.io/screen-picture-demo/home.html?filter=frontier) · Brain networks, solar tower, battery                            | [Guide](screens/frontier.en.md) · [Download](https://yinweinidongle.github.io/screen-picture-demo/frontier-offline.zip)     |
@@ -99,6 +137,15 @@ Sources are in `src/screens/<id>/`. Gallery metadata lives in `config/screens.js
 
 <details>
 <summary>Explore the full collections, controls and recordings</summary>
+
+### Atlas · Interactive 3D maps
+
+[Guide](screens/atlas.en.md) · [Geodata credits](licensing/atlas-assets.txt) · [Portrait](media/atlas/portrait.webp) · [Landscape](media/atlas/landscape.webp)
+
+| Map                                                                                            | Full recording                           | Source                           |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------- | -------------------------------- |
+| [73 · Manhattan mobility](https://yinweinidongle.github.io/screen-picture-demo/manhattan.html) | [Watch](media/atlas/manhattan-demo.webp) | [Code](../src/screens/manhattan) |
+| [74 · Mount Rainier patrol](https://yinweinidongle.github.io/screen-picture-demo/rainier.html) | [Watch](media/atlas/rainier-demo.webp)   | [Code](../src/screens/rainier)   |
 
 ### Atelier · Six studies in form and motion
 
@@ -240,4 +287,4 @@ The three new operations dashboards adapt owner-authorized procedural scenes fro
 
 ## License and credits
 
-Original code, procedural geometry and the factory grid use the MIT license. Maps and terrain come from public-domain Natural Earth data. Solar System Scope provides the day, night and cloud textures for Orbital Relay, Storm Atlas and Orbital Lab under CC BY 4.0. Generated decoration, third-party software and composite previews have separate provenance. Controls and statistics are simulated. [Code license](../LICENSE) · [Third-party notices](../THIRD_PARTY_NOTICES.md)
+Original code, procedural geometry and the factory grid use the MIT license. The China and world maps use public-domain Natural Earth data. [Atlas credits](licensing/atlas-assets.txt) cover the NYC Open Data buildings, roads and shoreline, and USGS 3DEP terrain. Solar System Scope provides the day, night and cloud textures for Orbital Relay, Storm Atlas and Orbital Lab under CC BY 4.0. Generated decoration, third-party software and composite previews have separate provenance. Controls and statistics are simulated. [Code license](../LICENSE) · [Third-party notices](../THIRD_PARTY_NOTICES.md)

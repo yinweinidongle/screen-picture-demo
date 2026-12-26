@@ -33,6 +33,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         'export-frontier',
         'export-dimensions',
         'export-atelier',
+        'export-atlas',
       ].includes(task)
     )
       run(python(), ['-X', 'utf8', 'scripts/export_voyage.py', '--series', task.slice(7)]);

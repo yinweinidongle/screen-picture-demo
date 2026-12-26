@@ -1814,6 +1814,70 @@
       "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atelier-assets.txt",
       "status": "composite",
       "sha256": "124a02dd82bc1850625acd87adb57ffb300fcaaba5d4ab43a3d025dc847b45c6"
+    },
+    {
+      "path": "assets/geo/manhattan.bin",
+      "source": "NYC Open Data (OTI and DCP); docs/licensing/atlas-assets.txt",
+      "license": "NYC Open Data",
+      "status": "verified",
+      "sha256": "2d8ec5ac50b3fe7620a659d0a07d9b2d9c66f04e8b6394c3a01a9e68e04ff0cb",
+      "upstream": [
+        "footprints",
+        "streets",
+        "tracts"
+      ],
+      "licenseEvidence": "https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "generator": "scripts/prepare_atlas.py"
+    },
+    {
+      "path": "assets/geo/rainier.bin",
+      "source": "USGS 3DEP; docs/licensing/atlas-assets.txt",
+      "license": "Public domain",
+      "status": "verified",
+      "sha256": "c00f027fc916f8fa817ec263e1a7b09a1a54f11712d838a6c27a295fb1e5d7ff",
+      "upstream": [
+        "usgs"
+      ],
+      "licenseEvidence": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "generator": "scripts/prepare_atlas.py"
+    },
+    {
+      "path": "assets/previews/manhattan.webp",
+      "source": "Gallery preview of the MANHATTAN WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atlas-assets.txt",
+      "status": "composite",
+      "sha256": "2258a11da09ac3fa6e078fb74e1674b62197ce70dd73c5be253327c37e747668"
+    },
+    {
+      "path": "assets/art/manhattan-views.webp",
+      "source": "Landscape and portrait browser captures of the five manhattan views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atlas-assets.txt",
+      "status": "composite",
+      "sha256": "c8eab9c4e566d266e3d526c681aa69f17c1ea57e6510556371b002e553ba2fe8"
+    },
+    {
+      "path": "assets/previews/rainier.webp",
+      "source": "Gallery preview of the RAINIER WebGL dashboard.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atlas-assets.txt",
+      "status": "composite",
+      "sha256": "d68c1338b2c1d9fb4d158ec0b64c24c45a43649db57bf8a3aff45163adcac59f"
+    },
+    {
+      "path": "assets/art/rainier-views.webp",
+      "source": "Landscape and portrait browser captures of the five rainier views for devices without WebGL.",
+      "author": "VIZ / LAB contributors",
+      "license": "Browser capture. Underlying scene assets retain their terms in docs/licensing/atlas-assets.txt",
+      "status": "composite",
+      "sha256": "f85b7194a0cdcca2cd14643614999f1f186e0a27b1fe1d2193fb58c3b8f427ba"
     }
   ]
 }

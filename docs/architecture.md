@@ -16,6 +16,8 @@ Web builds publish identical `index.html` and `home.html` entry points. In the s
 
 Atelier uses `src/shared/atelier/control.js` on top of the Frontier instruments and the Voyage render loop. One state object drives a scene, its readings, camera presets and keyboard-accessible plots. The per-screen simulation modules can be tested without a GPU. Paired landscape and portrait images cover all five views if WebGL 2 is unavailable.
 
+Atlas extends those controls with a compass, pan gestures and ray picking in `src/shared/atlas/`. The build embeds local binary data in each map bundle. Manhattan batches extruded footprints into tiles and maps triangle hits to building records. Rainier uses one height field for its surface, measurements, flight profile and camera clearance. [Controls and data formats](screens/atlas.en.md)
+
 Orbital Relay imports Three.js WebGPU, TSL and GSAP as modules. The builder uses esbuild to bundle its entry only for templates with the Earth bundle marker. Its four globe textures, header and fallback use the same hashed web and embedded offline resource paths as the other screens. [Orbital Relay rendering notes](screens/earth-link.md)
 
 The wind scene separates DOM charts, deterministic demo data (`data.js`), procedural geometry and material shaders (`model.js`). Opaque static leaf parts sharing geometry/material under the same parent become `InstancedMesh` batches. Glass, selectable parts and objects with children remain separate; animated parent groups and exploded transforms still work. Hidden source meshes retain the transforms used by the optional wire view.
