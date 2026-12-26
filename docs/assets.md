@@ -1,10 +1,10 @@
 # Asset provenance and regeneration
 
-`assets/manifest.json` tracks runtime asset paths, SHA-256, permission status and source identifiers. `config/asset-sources.json` records the download URLs, checksums, providers and permission evidence for the Natural Earth archives and Solar System Scope images.
+`assets/manifest.json` tracks runtime asset paths, SHA-256, permission status and source identifiers. `config/asset-sources.json` records the download URLs, checksums, providers and permission evidence for Natural Earth, Solar System Scope, Poly Haven, NYC Open Data and USGS 3DEP.
 
 ## Current map and texture permissions
 
-All files under `assets/geo/`, the population globe's textures and the relief map derive from public-domain Natural Earth data. The population globe's city lights are an illustration derived from populated places. The factory grid is original procedural material under MIT. Orbital Relay, Storm Atlas and Orbital Lab share three 2K equirectangular JPEGs by Solar System Scope for day, night and cloud layers. The pages and exports credit the publisher and describe the adaptations. [Original textures](https://www.solarsystemscope.com/textures/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+The JSON files under `assets/geo/`, the population globe's textures and the relief map derive from public-domain Natural Earth data. The population globe's city lights are an illustration derived from populated places. The factory grid is original procedural material under MIT. Orbital Relay, Storm Atlas and Orbital Lab share three 2K equirectangular JPEGs by Solar System Scope for day, night and cloud layers. The pages and exports credit the publisher and describe the adaptations. [Original textures](https://www.solarsystemscope.com/textures/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Natural Earth geometries follow the upstream dataset's generalized boundaries. Admin-1 regions for Taiwan, Hong Kong and Macao are dissolved into the existing demo groups; other names are mapped to stable display identifiers. A shared-edge simplification at 0.018° keeps adjacent borders aligned. The outline is dissolved from the same polygons. The relief retains the existing Mercator extent and design dimensions so material placement, glow, side depth and hover coordinates remain aligned.
 
@@ -39,7 +39,7 @@ Run `node scripts/capture-gallery-covers.mjs` after updating the gallery. The sc
 
 The VIZ / LAB contributors made the layouts in `media/gallery/` from this project's browser captures. The artwork and recordings retain the [source scenes' credits and licenses](../THIRD_PARTY_NOTICES.md). Both READMEs use the same loops. Readers who prefer reduced motion see the static gallery cover and scene previews.
 
-To refresh the animated gallery, install the project's dependencies and Chromium, then run the commands below. When FFmpeg with `libwebp_anim` is on your PATH, it encodes the animation. Otherwise Chromium encodes the WebP frames and the local recording script assembles the loop. Use a WebGL-capable browser. The reel captures the actual drone choreography, black hole and watch in immersive mode. The cards sample the original GIF and WebP recordings listed in the capture manifest. The script adds captions, checks that each result is animated and updates the SHA-256 entries.
+To refresh the animated gallery, install the project's dependencies and Chromium, then run the commands below. When FFmpeg with `libwebp_anim` is on your PATH, it encodes the animation. Otherwise Chromium encodes the WebP frames and the local recording script assembles the loop. Use a WebGL-capable browser. The reel captures the actual drone choreography, black hole and watch in immersive mode. Most cards sample GIF and WebP recordings listed in the capture manifest. [Map replay](../scripts/replay-maps.mjs) records the globe drag and province hovers directly in the Earth Link and Inspection pages. The script adds captions, checks that each result is animated and updates the SHA-256 entries.
 
 ```sh
 npm run build:standalone
@@ -130,3 +130,25 @@ npm run build
 ```
 
 For a single screen, use `npm run capture:atelier -- medusa` or `npm run record:atelier -- medusa`. The gallery step also captures the full desktop and mobile home pages. When FFmpeg is available, the script reduces those two long PNGs to indexed colour at the original resolution. Without it, the screenshots keep their original RGB encoding. Commit the previews, stills, recordings and corresponding inventories together. Run `npm run export:atelier` for a separate offline bundle.
+
+## Atlas
+
+The [two interactive maps](screens/atlas.en.md) read the committed numerical packs in `assets/geo/`. The [source notes](licensing/atlas-assets.txt) list each provider, extraction date, changes and use limitations. Normal development and the offline downloads require no live tiles, accounts or GIS tools.
+
+To refresh the geography, first install the optional asset requirements above. Then run `.venv/bin/python scripts/prepare_atlas.py`. A repeat from a verified cache accepts `--offline --cache /path/to/cache`. The four inputs are `footprints.geojson`, `streets.geojson`, `tracts.geojson` and `usgs.tif`. The generator validates pinned hashes, writes the two binary packs and updates their inventory rows. The provider endpoints can change. Review any new snapshot, source terms, geometric changes and tests before updating a pin.
+
+To update the captures, run the following commands in order. Each one uses the previous build or the shared capture manifest. The Atlas gallery step also refreshes the desktop and mobile Home screenshots.
+
+```sh
+npm run build
+npm run capture:atlas
+npm run build
+npm run capture:atlas -- --gallery
+node scripts/capture-gallery-covers.mjs
+npm run record:atlas
+node scripts/record-gallery.mjs manhattan rainier earth-link inspection
+node scripts/record-gallery.mjs medusa turbofan saturn foiling dahlia coaster showreel
+npm run build
+```
+
+To work on a single map, pass its ID after `--`, for example `npm run record:atlas -- rainier`. Check the reduced-motion cover, the loop in both READMEs and the corresponding standalone page. Commit captures and manifests together.

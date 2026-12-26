@@ -80,6 +80,7 @@ SERIES = {
     "frontier": "科学前沿",
     "dimensions": "维度",
     "atelier": "万象",
+    "atlas": "地图孪生",
 }
 
 
@@ -357,7 +358,7 @@ class Builder:
                 style += "\n" + (folder / "prism/controls.css").read_text()
             if series == "dimensions":
                 style += "\n" + (folder / "dimensions/exhibit.css").read_text()
-            if series == "atelier":
+            if series in ("atelier", "atlas"):
                 style += "\n" + (folder / "atelier/instruments.css").read_text()
                 if entry["id"] in ("foiling", "coaster"):
                     font = safe_path(
@@ -367,6 +368,8 @@ class Builder:
                         font.read_bytes(), font.stem, "ttf", "font/ttf"
                     )
                     extra_notices.append("docs/licensing/barlow-condensed-OFL.txt")
+            if series == "atlas":
+                style += "\n" + (folder / "atlas/cartography.css").read_text()
             if series == "frontier":
                 style += "\n" + (folder / "frontier/studio.css").read_text()
             replacements[f"/*__{series.upper()}_CSS__*/"] = style

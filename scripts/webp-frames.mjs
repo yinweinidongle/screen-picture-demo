@@ -37,9 +37,12 @@ function unpack(frame) {
   assert.fail('Missing VP8 frame');
 }
 
-export function animatedWebP(frames, fps) {
+// Optional top-aligned updates keep a static caption from being encoded on
+// every frame. Frame zero still defines the full canvas and rounded mask.
+export function animatedWebP(frames, fps, updateHeight) {
   const images = frames.map(unpack);
   const { width, height } = images[0];
+  if (updateHeight !== undefined) assert.ok(updateHeight > 0 && updateHeight <= height);
   const flags = Buffer.alloc(10);
   flags[0] = images.some((f) => f.transparent) ? 0x12 : 2;
   flags.writeUIntLE(width - 1, 4, 3);
@@ -48,12 +51,12 @@ export function animatedWebP(frames, fps) {
   const ms = (i) => Math.round((i * 1000) / fps);
   for (const [i, image] of images.entries()) {
     assert.equal(image.width, width, 'Mixed frame widths');
-    assert.equal(image.height, height, 'Mixed frame heights');
+    assert.equal(image.height, i && updateHeight ? updateHeight : height, 'Mixed frame heights');
     const head = Buffer.alloc(16);
     head.writeUIntLE(width - 1, 6, 3);
-    head.writeUIntLE(height - 1, 9, 3);
+    head.writeUIntLE(image.height - 1, 9, 3);
     head.writeUIntLE(ms(i + 1) - ms(i), 12, 3);
-    head[15] = 2; // replace the entire previous frame, including transparent corners
+    head[15] = 2; // replace this region including alpha, retain the rest of the canvas
     chunks.push(chunk('ANMF', Buffer.concat([head, image.bytes])));
   }
   return chunk('RIFF', Buffer.concat(chunks));

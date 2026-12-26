@@ -2,7 +2,7 @@
 
 AERO / LAB uses Arion Digital’s **Lamborghini Aventador** under CC BY 4.0. The derivative converts the mesh to metres, centres each wheel at its axle and separates the paint from wheel materials. The scene and its captures add custom finishes, lighting, an original ImageGen racing-pilot decal, airflow and driving effects. The historic Car Concept recording retains its original attribution. Studio Small 09 by Sergej Majboroda is CC0. Barlow Condensed uses SIL OFL 1.1. Three.js and meshoptimizer use MIT, and GSAP uses its Standard License. [Model credits and sources](docs/licensing/aero-lab-assets.txt) · [Font license](docs/licensing/barlow-condensed-OFL.txt) · [meshoptimizer notice](docs/licensing/meshoptimizer-MIT.txt) · [Generated-art details](docs/screens/aero-lab.md)
 
-Original project code, procedural model geometry and contributor-authored documentation use the root [MIT license](LICENSE). Third-party components retain their own permissions. Maps and terrain use **public-domain Natural Earth data**. Orbital Relay combines this terrain with Solar System Scope imagery.
+Original project code, procedural model geometry and contributor-authored documentation use the root [MIT license](LICENSE). Third-party components retain their own permissions. The world and China basemaps use **public-domain Natural Earth data**. Orbital Relay combines this terrain with Solar System Scope imagery.
 
 Orbital Relay uses the Earth Day Map, Earth Night Map and Earth Clouds by Solar System Scope under CC BY 4.0. The build converts the publisher’s JPEGs to WebP. The scene and its captures add lighting, moving clouds, an atmosphere and network graphics. The cropped titanium header is project-generated ImageGen art covered by the generated-art policy below. The screen bundles Three.js r187 under MIT and GSAP 3.15.1 under the GSAP Standard License. Credits and upstream notices travel with both the web and offline distributions. [Original textures](https://www.solarsystemscope.com/textures/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Three.js notice](docs/licensing/three-webgpu-MIT.txt) · [GSAP license](https://gsap.com/standard-license/) · [Asset credits](docs/licensing/earth-link-assets.txt)
 
@@ -69,3 +69,12 @@ Scenes 55 through 66 include original meshes, shaders, procedural motion and dia
 ## Atelier collection
 
 Scenes 67 through 72 use original procedural geometry, materials, animations, charts and browser captures. The [Atelier asset notes](docs/licensing/atelier-assets.txt) identify the references for the illustrative turbofan and Saturn models. The collection includes [Three.js](docs/licensing/three-webgpu-MIT.txt), [Chakra Petch](docs/licensing/chakra-petch-OFL.txt) and, for the sailing and roller coaster displays, [Barlow Condensed](docs/licensing/barlow-condensed-OFL.txt). The offline collection includes these license texts.
+
+## Atlas collection
+
+The two scenes, their offline packs, previews and recordings include derivatives of the following datasets. [Source notes and dates](docs/licensing/atlas-assets.txt) · [Processing and controls](docs/screens/atlas.en.md)
+
+- Manhattan uses the City of New York’s [Building Footprints](https://data.cityofnewyork.us/d/5zhs-2jue), [Centerline](https://data.cityofnewyork.us/d/inkn-q76z) and [2020 Census Tracts](https://data.cityofnewyork.us/d/63ge-mke6). VIZ / LAB clipped, projected, simplified and quantized features, converted roof heights from feet to metres and dissolved tract polygons to approximate the shoreline. [NYC Open Data public reuse terms](https://cityofnewyork.github.io/opendatatsm/publicpolicies.html)
+- Mount Rainier uses [USGS 3DEP public-domain elevation data](https://www.usgs.gov/3d-elevation-program/about-3dep-products-services). VIZ / LAB projected and resampled a 24 km square of the one-arc-second DEM and quantized the elevations to decimetres.
+
+The providers do not endorse these demonstrations. Data is supplied as is without warranty. Traffic, weather, the flight plan and operations are simulated. These scenes are unsuitable for navigation or safety decisions. The original code and [Three.js](docs/licensing/three-webgpu-MIT.txt) use MIT. [Chakra Petch](docs/licensing/chakra-petch-OFL.txt) uses the SIL Open Font License.

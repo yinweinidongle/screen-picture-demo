@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-11-24",
-  "provider": "Natural Earth / NACIS, Solar System Scope and Poly Haven",
+  "checkedOn": "2026-12-26",
+  "provider": "Natural Earth / NACIS, Solar System Scope, Poly Haven, NYC Open Data and USGS",
   "sources": [
     {
       "id": "admin1",
@@ -145,6 +145,62 @@
       "sourcePage": "https://polyhaven.com/a/gravelly_sand",
       "license": "CC0-1.0",
       "licenseEvidence": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true
+    },
+    {
+      "id": "usgs",
+      "family": "atlas",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n47w122/USGS_1_n47w122.tif",
+      "bytes": 55171956,
+      "sha256": "4aa4673c9cfc33139c020462c06700c5b7fb2bfd7e4c2cbb39c2287a5a98df3e",
+      "version": "USGS 3DEP 1 arc-second n47w122, 2025-08-13",
+      "sourcePage": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "license": "Public domain",
+      "licenseEvidence": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true
+    },
+    {
+      "id": "footprints",
+      "family": "atlas",
+      "url": "https://data.cityofnewyork.us/resource/5zhs-2jue.geojson?%24select=the_geom%2Cheight_roof%2Cconstruction_year%2Cobjectid&%24where=intersects%28the_geom%2C+%27POLYGON%28%28-74.024+40.689%2C-73.967+40.689%2C-73.967+40.740%2C-74.024+40.740%2C-74.024+40.689%29%29%27%29&%24order=objectid&%24limit=50000",
+      "bytes": 9506819,
+      "sha256": "e2ed8f5b90f49fa84ee3d3ac08578772a0935983e07f11d6068fe7b25b434391",
+      "version": "BUILDING, 2026-12-21",
+      "sourcePage": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "license": "NYC Open Data",
+      "licenseEvidence": "https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true
+    },
+    {
+      "id": "streets",
+      "family": "atlas",
+      "url": "https://data.cityofnewyork.us/resource/inkn-q76z.geojson?%24select=the_geom%2Cfull_street_name%2Crw_type%2Cstreetwidth%2Cobjectid&%24where=intersects%28the_geom%2C+%27POLYGON%28%28-74.024+40.689%2C-73.967+40.689%2C-73.967+40.740%2C-74.024+40.740%2C-74.024+40.689%29%29%27%29&%24order=objectid&%24limit=50000",
+      "bytes": 1875115,
+      "sha256": "86c498d4b6513573e8816e6a0452639903f2b65aa97ef5989f56c2b8a5349ed8",
+      "version": "Centerline, 2026-12-20",
+      "sourcePage": "https://data.cityofnewyork.us/d/inkn-q76z",
+      "license": "NYC Open Data",
+      "licenseEvidence": "https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true
+    },
+    {
+      "id": "tracts",
+      "family": "atlas",
+      "url": "https://data.cityofnewyork.us/resource/63ge-mke6.geojson?%24select=the_geom%2Cboroct2020&%24where=intersects%28the_geom%2C+%27POLYGON%28%28-74.024+40.689%2C-73.967+40.689%2C-73.967+40.740%2C-74.024+40.740%2C-74.024+40.689%29%29%27%29&%24order=boroct2020&%24limit=50000",
+      "bytes": 262999,
+      "sha256": "70eef4fdc1d0ff3a8f26ce291868df26f2b94ba90ae1ca7d89dc0aa7ecfa107d",
+      "version": "2020 Census Tracts, 2026-11-02",
+      "sourcePage": "https://data.cityofnewyork.us/d/63ge-mke6",
+      "license": "NYC Open Data",
+      "licenseEvidence": "https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
       "commercialUse": true,
       "redistribution": true,
       "modification": true

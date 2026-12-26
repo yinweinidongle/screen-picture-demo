@@ -6,7 +6,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-CLEARED = {"Public domain", "MIT", "CC0-1.0", "CC-BY-4.0"}
+CLEARED = {"Public domain", "MIT", "NYC Open Data", "CC0-1.0", "CC-BY-4.0"}
 STATUSES = {"verified", "provider-stated", "original", "generated", "composite"}
 
 

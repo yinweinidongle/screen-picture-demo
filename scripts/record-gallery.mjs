@@ -7,6 +7,7 @@ import { once } from 'node:events';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { captureMap } from './replay-maps.mjs';
 import { installClock } from './replay-clock.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -16,6 +17,7 @@ const captures = JSON.parse(await readFile(manifest, 'utf8'));
 const count = JSON.parse(await readFile(new URL('config/screens.json', root), 'utf8')).length;
 
 // Source, caption and fraction of the original recording to play.
+const cardUpdateHeight = 272; // next 16-pixel block below the 261px scene
 const cards = [
   ['falcon-flight', '火箭发射与回收', 'FALCON FLIGHT', 1],
   ['singularity', '黑洞引力透镜', 'BLACK HOLE', 0.76],
@@ -29,6 +31,16 @@ const cards = [
   ['tideport', '自动化码头', 'CONTAINER PORT', 1],
   ['blue-abyss', '深海科考', 'DEEP OCEAN', 0.86],
   ['sky-city', '立体城市交通', 'SKY CITY', 1],
+  ['manhattan', '曼哈顿交通孪生', 'MANHATTAN', 1, 'M1'],
+  ['rainier', '雷尼尔山地巡护', 'RAINIER', 1, 'M2'],
+  ['earth-link', '全球链路监测', 'EARTH LINK', 1, 'M3'],
+  ['inspection', '智能巡检调度', 'AI OPERATIONS', 1, 'M4'],
+  ['medusa', '水母观测舱', 'MEDUSA', 1, 'A1'],
+  ['turbofan', '涡扇发动机', 'TURBOFAN', 1, 'A2'],
+  ['saturn', '土星环观测', 'SATURN', 1, 'A3'],
+  ['foiling', '水翼帆船', 'HYDROFOIL', 1, 'A4'],
+  ['dahlia', '大丽花图谱', 'DAHLIA', 1, 'A5'],
+  ['coaster', '过山车动力学', 'ROLLER COASTER', 1, 'A6'],
 ];
 const scenes = [
   ['drone-ballet', 'DRONE BALLET', 3.3, 0.22],
@@ -126,19 +138,26 @@ function makeCover({ shots, count }) {
   };
 }
 
-async function makeCard({ data, type, caption, english, fraction, number, frames }) {
-  const decoder = new ImageDecoder({
-    type,
-    data: Uint8Array.from(atob(data), (x) => x.charCodeAt(0)),
-  });
-  await decoder.tracks.ready;
-  const length = decoder.tracks.selectedTrack.frameCount;
+async function makeCard({ data, type, caption, english, fraction, number, frames, code }) {
+  const live = Array.isArray(data);
+  const decoder = live
+    ? null
+    : new ImageDecoder({
+        type,
+        data: Uint8Array.from(atob(data), (x) => x.charCodeAt(0)),
+      });
+  if (decoder) await decoder.tracks.ready;
+  const length = live ? data.length : decoder.tracks.selectedTrack.frameCount;
   const canvas = document.createElement('canvas');
   canvas.width = 464;
   canvas.height = 316;
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingQuality = 'high';
-  const color = ['#c2aeff', '#8ceadb', '#8acdff'][Math.floor((number - 1) / 4)];
+  const color = code
+    ? code[0] === 'M'
+      ? '#81eddf'
+      : '#ffb899'
+    : ['#c2aeff', '#8ceadb', '#8acdff'][Math.floor((number - 1) / 4)];
   ctx.fillStyle = '#101c2a';
   ctx.beginPath();
   ctx.roundRect(0, 0, 464, 316, 12);
@@ -146,7 +165,7 @@ async function makeCard({ data, type, caption, english, fraction, number, frames
   ctx.clip();
   ctx.fillStyle = color;
   ctx.font = 'bold 16px Consolas,monospace';
-  ctx.fillText(String(number).padStart(2, '0'), 16, 295);
+  ctx.fillText(code ?? String(number).padStart(2, '0'), 16, 295);
   ctx.fillRect(47, 282, 2, 14);
   ctx.fillStyle = '#ecf6fc';
   ctx.font = 'bold 18px "Microsoft YaHei",sans-serif';
@@ -165,12 +184,33 @@ async function makeCard({ data, type, caption, english, fraction, number, frames
   ctx.lineTo(440, 283);
   ctx.lineTo(440, 294);
   ctx.stroke();
-  return async (index, quality) => {
+  // After the first frame Chromium only needs the moving part of the card.
+  // FFmpeg gets complete PNGs and chooses its own frame rectangles.
+  const patch = document.createElement('canvas');
+  patch.width = canvas.width;
+  const copy = patch.getContext('2d');
+  copy.globalCompositeOperation = 'copy';
+  return async (index, quality, updateHeight) => {
     const frameIndex = Math.round((index * (length - 1) * fraction) / (frames - 1));
-    const { image } = await decoder.decode({ frameIndex });
-    ctx.drawImage(image, 0, 0, 464, 261);
-    image.close();
-    if (index === frames - 1) decoder.close();
+    if (live) {
+      const image = new Image();
+      image.src = 'data:image/jpeg;base64,' + data[frameIndex];
+      await image.decode();
+      ctx.drawImage(image, 0, 0, 464, 261);
+    } else {
+      const { image } = await decoder.decode({ frameIndex });
+      ctx.drawImage(image, 0, 0, 464, 261);
+      image.close();
+      if (index === frames - 1) decoder.close();
+    }
+    if (index > 0 && updateHeight) {
+      if (patch.height !== updateHeight) {
+        patch.height = updateHeight;
+        copy.globalCompositeOperation = 'copy';
+      }
+      copy.drawImage(canvas, 0, 0);
+      return patch.toDataURL('image/webp', quality).split(',')[1];
+    }
     return (quality ? canvas.toDataURL('image/webp', quality) : canvas.toDataURL()).split(',')[1];
   };
 }
@@ -223,14 +263,17 @@ async function encodeFFmpeg(render, frames, fps, quality) {
   return Buffer.concat(chunks);
 }
 
-async function encodeChromium(render, frames, fps, quality) {
+async function encodeChromium(render, frames, fps, quality, updateHeight) {
   const shots = [];
   try {
     for (let i = 0; i < frames; i++) {
-      const data = await render.evaluate((fn, args) => fn(...args), [i, quality / 100]);
+      const data = await render.evaluate(
+        (fn, args) => fn(...args),
+        [i, quality / 100, updateHeight],
+      );
       shots.push(Buffer.from(data, 'base64'));
     }
-    return animatedWebP(shots, fps);
+    return animatedWebP(shots, fps, updateHeight);
   } finally {
     await render.dispose();
   }
@@ -242,6 +285,7 @@ async function encode(page, render, id, frames, fps, quality) {
     frames,
     fps,
     quality,
+    id === 'showreel' ? undefined : cardUpdateHeight,
   );
   const length = await page.evaluate(async (b) => {
     const d = new ImageDecoder({
@@ -283,15 +327,18 @@ try {
       68,
     );
   }
-  for (const [i, [id, caption, english, fraction]] of cards.entries()) {
+  for (const [i, [id, caption, english, fraction, code]] of cards.entries()) {
     if (!requested(id)) continue;
     const source =
       Object.keys(captures.files).find((path) => path.endsWith(id + '-demo.gif')) ??
       Object.keys(captures.files).find((path) => path.endsWith(id + '-demo.webp'));
-    assert.ok(source, 'Missing recording for ' + id + ' in the capture manifest');
-    const type = source.endsWith('.gif') ? 'image/gif' : 'image/webp';
-    const data = (await readFile(new URL(source, media))).toString('base64');
+    const live = id === 'earth-link' || id === 'inspection';
+    assert.ok(live || source, 'Missing recording for ' + id + ' in the capture manifest');
+    const type = source?.endsWith('.gif') ? 'image/gif' : 'image/webp';
     const frames = 40;
+    const data = live
+      ? await captureMap(browser, id, frames)
+      : (await readFile(new URL(source, media))).toString('base64');
     const render = await page.evaluateHandle(makeCard, {
       data,
       type,
@@ -299,6 +346,7 @@ try {
       english,
       fraction,
       number: i + 1,
+      code,
       frames,
     });
     await encode(page, render, id, frames, 8, 59);

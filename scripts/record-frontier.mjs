@@ -8,9 +8,10 @@ import assert from 'node:assert/strict';
 import { animatedWebP } from './webp-frames.mjs';
 import { installClock } from './replay-clock.mjs';
 
+const maps = process.argv[2] === '--atlas';
 const atelier = process.argv[2] === '--atelier';
 const dimensions = process.argv[2] === '--dimensions';
-const shots = atelier
+const otherShots = atelier
   ? {
       medusa: [
         ['', 0, 23, 1.32],
@@ -214,6 +215,25 @@ const shots = atelier
         ],
       };
 
+const shots = maps
+  ? {
+      manhattan: [
+        ['', 0, 15, 1.26],
+        ['view:2', 0.14, 22, 1.27],
+        ['view:4', 0.38, 17, 1.28],
+        ['layer:1', 0, 9, 1],
+        ['layer:0 view:0', 0.28, 20, 1.38],
+      ],
+      rainier: [
+        ['', 0, 17, 1.16],
+        ['view:3', 0.25, 24, 1.21],
+        ['view:4', 0.41, 16, 1.32],
+        ['mode:1 contours', 0, 11, 1],
+        ['view:0 mode:0 contours', 0.11, 21, 1.32],
+      ],
+    }
+  : otherShots;
+
 const root = new URL('../', import.meta.url);
 const fps = 12,
   width = 736,
@@ -292,7 +312,7 @@ async function record(browser, id) {
     await page.close();
   }
 }
-const selected = process.argv.slice(atelier || dimensions ? 3 : 2);
+const selected = process.argv.slice(maps || atelier || dimensions ? 3 : 2);
 if (!selected.length) selected.push(...Object.keys(shots));
 for (const id of selected) assert.ok(Object.hasOwn(shots, id), 'Unknown scene ' + id);
 const browser = await chromium.launch({
@@ -303,7 +323,9 @@ try {
   for (const id of selected) {
     const bytes = await record(browser, id);
     const path =
-      (atelier ? 'atelier/' : dimensions ? 'dimensions/' : 'frontier/') + id + '-demo.webp';
+      (maps ? 'atlas/' : atelier ? 'atelier/' : dimensions ? 'dimensions/' : 'frontier/') +
+      id +
+      '-demo.webp';
     const index = new URL('docs/media/capture-manifest.json', root);
     const manifest = JSON.parse(await readFile(index, 'utf8'));
     manifest.files[path] = createHash('sha256').update(bytes).digest('hex');

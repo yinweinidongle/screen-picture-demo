@@ -3,7 +3,7 @@ import { basename, dirname } from 'node:path';
 
 const options = {
   platform: 'browser',
-  loader: { '.glb': 'binary' },
+  loader: { '.glb': 'binary', '.bin': 'binary' },
   target: 'es2022',
   bundle: true,
   minify: true,
