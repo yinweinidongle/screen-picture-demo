@@ -65,7 +65,9 @@ for (const [name, cmd, field, result] of screens) {
         );
         await expect(main).toHaveAttribute('data-view', '4');
       }
+      await expect(main).toHaveAttribute('data-compact', 'false');
       await page.setViewportSize({ width: 375, height: 812 });
+      await expect(main).toHaveAttribute('data-compact', 'true');
       for (const side of ['L', 'R']) {
         const trigger = page.locator(`[data-act="drawer:${side}"]`);
         await trigger.click();
@@ -79,6 +81,16 @@ for (const [name, cmd, field, result] of screens) {
         }
         await page.keyboard.press('Escape');
         await expect(trigger).toBeFocused();
+      }
+      if (name === 'medusa') {
+        // A drawer open at rotation must not leave the desktop controls inert.
+        await page.locator('[data-act="drawer:L"]').click();
+        await expect(page.getByRole('dialog')).toBeVisible();
+        await page.setViewportSize({ width: 1280, height: 720 });
+        await expect(main).toHaveAttribute('data-compact', 'false');
+        await expect(page.getByRole('dialog')).toHaveCount(0);
+        await page.locator('nav .view').first().click();
+        await expect(main).toHaveAttribute('data-view', '0');
       }
       expect(errors).toEqual([]);
     },

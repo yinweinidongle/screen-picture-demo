@@ -707,6 +707,11 @@ export function boot(c) {
     stop3d();
   });
   listen(window, 'resize', size);
+  // WebKit can report the previous media query during resize. Reconcile the
+  // camera fit and drawer state once the breakpoint change is delivered.
+  listen(narrow, 'change', () => {
+    if (s.compact !== narrow.matches) size();
+  });
   listen(canvas, 'webglcontextlost', (e) => {
     e.preventDefault();
     fallback();
