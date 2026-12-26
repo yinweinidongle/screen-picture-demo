@@ -39,7 +39,7 @@ Run `node scripts/capture-gallery-covers.mjs` after updating the gallery. The sc
 
 The VIZ / LAB contributors made the layouts in `media/gallery/` from this project's browser captures. The artwork and recordings retain the [source scenes' credits and licenses](../THIRD_PARTY_NOTICES.md). Both READMEs use the same loops. Readers who prefer reduced motion see the static gallery cover and scene previews.
 
-To refresh the animated gallery, install the project's dependencies and Chromium, then put FFmpeg with the `libwebp_anim` encoder on your PATH. Use a WebGL-capable browser. The reel captures the actual drone choreography, black hole and watch in immersive mode. The cards sample the original GIF and WebP recordings listed in the capture manifest. The script adds captions, checks that each result is animated and updates the SHA-256 entries.
+To refresh the animated gallery, install the project's dependencies and Chromium, then run the commands below. When FFmpeg with `libwebp_anim` is on your PATH, it encodes the animation. Otherwise Chromium encodes the WebP frames and the local recording script assembles the loop. Use a WebGL-capable browser. The reel captures the actual drone choreography, black hole and watch in immersive mode. The cards sample the original GIF and WebP recordings listed in the capture manifest. The script adds captions, checks that each result is animated and updates the SHA-256 entries.
 
 ```sh
 npm run build:standalone
@@ -111,3 +111,22 @@ npm run build
 ```
 
 A screen ID after `--` limits page captures or recordings to a specific screen. The scripts update the capture checksums. Commit the changed files and matching manifests together. For the portable gallery alone, use `npm run export:dimensions`.
+
+## Atelier
+
+The [six scenes](screens/atelier.en.md) generate their models, materials and animation locally. Their [asset notes](licensing/atelier-assets.txt) list physical references, simulation limits and bundled fonts. Each cover and animated WebP comes from an actual browser rendering. Each fallback atlas holds one landscape and one portrait still for each of five cameras.
+
+After installing dependencies and Chromium, run these commands in order. Capture and recording tasks update a shared manifest, so let each command finish before starting the next.
+
+```sh
+npm run build
+npm run capture:atelier
+npm run build
+npm run capture:atelier -- --gallery
+npm run record:atelier
+node scripts/capture-gallery-covers.mjs
+node scripts/record-gallery.mjs showreel
+npm run build
+```
+
+For a single screen, use `npm run capture:atelier -- medusa` or `npm run record:atelier -- medusa`. The gallery step also captures the full desktop and mobile home pages. When FFmpeg is available, the script reduces those two long PNGs to indexed colour at the original resolution. Without it, the screenshots keep their original RGB encoding. Commit the previews, stills, recordings and corresponding inventories together. Run `npm run export:atelier` for a separate offline bundle.

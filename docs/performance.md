@@ -88,7 +88,7 @@ For an animation check, open each standalone scene separately, allow ordinary mo
 
 ## Dimensions
 
-Full web builds share ECMAScript modules across Voyage, Prism, Frontier and Dimensions. On this 66-screen build the entry scripts for those 48 pages totalled 36,337,978 bytes when built individually. Shared chunks and screen entries together totalled 1,633,647 bytes before transfer compression. These figures exclude static images, styles and the common runtime. Each offline page still embeds its dependencies so it opens directly from disk.
+Full web builds share ECMAScript modules across Voyage, Prism, Frontier and Dimensions. On the earlier 66-screen build the entry scripts for those 48 pages totalled 36,337,978 bytes when built individually. Shared chunks and screen entries together totalled 1,633,647 bytes before transfer compression. These figures exclude static images, styles and the common runtime. Each offline page still embeds its dependencies so it opens directly from disk.
 
 The table records one local run of the [twelve scenes](screens/dimensions.en.md). Each standalone page opened offline in Chromium on an Apple M5 using ANGLE Metal. The viewport was 1920 × 1080 at device scale 1. All default cameras retained a 1920 px drawing buffer width. The sample started 950 ms after the scene and fonts were ready and lasted 3.6 seconds with normal motion enabled.
 
@@ -110,3 +110,18 @@ To measure cadence, count animation frames containing WebGL draws and compute th
 | `hyperspace`   |             30 |              33.4 |          9 |     7,418 |
 
 The test environment delivered 30 frames per second for every initial view. This is an observed cadence for that run. Allow for differences in display refresh rate, resolution, browser and camera. Repeat with the intended device, especially during close-ups, full-screen playback and camera transitions.
+
+## Atelier
+
+The six [Atelier scenes](screens/atelier.en.md) ran separately in offline Chromium with ANGLE Metal on an Apple M5. Both runs used the initial camera, default motion and a device scale factor of 1. The canvas kept the full viewport resolution at 1280 × 720 and 1920 × 1080.
+
+| Scene      | FPS at 720p | FPS at 1080p | p95 at 1080p (ms) | Draw calls | Triangles |
+| ---------- | ----------: | -----------: | ----------------: | ---------: | --------: |
+| `medusa`   |          60 |           60 |              16.8 |         46 |   152,824 |
+| `turbofan` |          60 |           60 |              16.7 |        182 |   292,360 |
+| `saturn`   |          60 |           60 |              16.7 |         13 |    54,970 |
+| `foiling`  |          60 |           60 |              16.8 |         79 |   158,670 |
+| `dahlia`   |          60 |           60 |              16.7 |         53 |   267,166 |
+| `coaster`  |          60 |           60 |              16.7 |        165 |   451,670 |
+
+To sample the same way, open a standalone page and let WebGL initialize. Wait another 950 ms, then record animation frame timestamps for 3.6 seconds. Include only frames with WebGL draw calls, including instanced draws. Compute the 95th percentile of consecutive timestamp differences. Read the final `data-draws` and `data-triangles` values on `main` and verify the drawing buffer width. These intervals reflect the local display cadence. Sustained frame rates may differ on mobile devices, on other GPUs and during camera moves.

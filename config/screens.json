@@ -790,5 +790,77 @@
     "preview": "assets/previews/hyperspace.webp",
     "tags": ["四维旋转", "截面投影", "参数曲面"],
     "renderer": "generic"
+  },
+  {
+    "id": "medusa",
+    "title": "浮光 · 水母观测舱",
+    "description": "穿过海中浮游微粒，跟随水母的伞缘收缩，靠近观察口腕和触须的波动。",
+    "category": "3d",
+    "label": "MEDUSA",
+    "width": 1920,
+    "height": 1080,
+    "preview": "assets/previews/medusa.webp",
+    "tags": ["脉冲游动", "半透明伞体", "水下微距"],
+    "renderer": "generic"
+  },
+  {
+    "id": "turbofan",
+    "title": "焰轴 · 涡扇发动机",
+    "description": "剖开短舱，沿两股气流追踪风扇、压气机和涡轮，拉开各级转子。",
+    "category": "3d",
+    "label": "TURBOFAN",
+    "width": 1920,
+    "height": 1080,
+    "preview": "assets/previews/turbofan.webp",
+    "tags": ["双转子", "分级拆解", "热流剖面"],
+    "renderer": "generic"
+  },
+  {
+    "id": "saturn",
+    "title": "环迹 · 土星观测",
+    "description": "改变太阳入射角，观察环影扫过云带，从冰粒之间回望土星。",
+    "category": "3d",
+    "label": "SATURN",
+    "width": 1920,
+    "height": 1080,
+    "preview": "assets/previews/saturn.webp",
+    "tags": ["环系光影", "冰粒穿行", "轨道观测"],
+    "renderer": "generic"
+  },
+  {
+    "id": "foiling",
+    "title": "掠海 · 水翼帆船",
+    "description": "调整风向和帆角，追踪双体船离水加速，潜到水下观察翼面和尾流。",
+    "category": "3d",
+    "label": "FOILING",
+    "width": 1920,
+    "height": 1080,
+    "preview": "assets/previews/foiling.webp",
+    "tags": ["航行仪表", "动态海面", "水翼升力"],
+    "renderer": "generic"
+  },
+  {
+    "id": "dahlia",
+    "title": "绽形 · 大丽花图谱",
+    "description": "拨动花期，逐层展开花瓣，查看筒状花、叶脉和花序中的螺旋。",
+    "category": "3d",
+    "label": "DAHLIA",
+    "width": 1920,
+    "height": 1080,
+    "preview": "assets/previews/dahlia.webp",
+    "tags": ["花序几何", "花期回放", "微距解剖"],
+    "renderer": "generic"
+  },
+  {
+    "id": "coaster",
+    "title": "凌越 · 过山车动力学",
+    "description": "坐进第一排穿越垂直回环，在轨道纵剖图上拖动列车，对照速度和载荷。",
+    "category": "3d",
+    "label": "COASTER",
+    "width": 1920,
+    "height": 1080,
+    "preview": "assets/previews/coaster.webp",
+    "tags": ["第一视角", "轨道回环", "速度与载荷"],
+    "renderer": "generic"
   }
 ]

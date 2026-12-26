@@ -19,10 +19,10 @@ const shots = [
   'tideport',
   'aero-lab',
   'lumina',
-  'ion-cell',
+  'medusa',
   'solar-patrol',
   'assembly-hall',
-  'hyperspace',
+  'saturn',
   'wafer-fab',
 ];
 const imgs = {};

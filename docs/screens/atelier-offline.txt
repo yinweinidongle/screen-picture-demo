@@ -1,0 +1,6 @@
+VIZ / LAB · 万象 ATELIER
+
+请完整解压，双击 home.html 浏览 6 个大屏。单个 HTML 文件也可独立使用。
+拖动旋转，滚轮或双指缩放，双击或按 R 复位，1–5 切换机位，H 隐藏面板，空格暂停。聚焦交互图表后可用方向键微调，Home 和 End 可跳到两端。数据为本地演示。三维画面需要 WebGL 2，静态模式支持切换机位。
+Extract the entire folder and open home.html, or run a single HTML file on its own. Drag to orbit, scroll or pinch to zoom. Use 1–5 for cameras, H for a clean view, Space for pause, R for reset. Tab to an interactive plot and use the arrow keys, Home or End. All readings are simulated.
+See LICENSE and credits for terms and references.

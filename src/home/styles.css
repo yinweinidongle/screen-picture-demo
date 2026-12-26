@@ -810,3 +810,25 @@ footer > a:last-child:hover {
     flex-wrap: wrap;
   }
 }
+.filters button[data-filter='atelier']:not([aria-pressed='true']) {
+  color: #ffbaaa;
+}
+@media (max-width: 680px) {
+  .filters:has(button:nth-child(9)) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .filters:has(button:nth-child(9)) button {
+    grid-column: auto;
+    min-height: 38px;
+  }
+}
+@media (min-width: 681px) and (max-width: 1130px) {
+  .collection-heading:has(button:nth-child(9)) {
+    flex-wrap: wrap;
+  }
+  .filters:has(button:nth-child(9)) button {
+    padding-inline: 6px;
+  }
+}

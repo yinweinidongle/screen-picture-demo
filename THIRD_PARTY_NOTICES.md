@@ -65,3 +65,7 @@ Scenes 43 through 54 use original, procedurally generated geometry, shaders, tex
 ## Dimensions collection
 
 Scenes 55 through 66 include original meshes, shaders, procedural motion and diagrams under the project MIT license. See the [asset notes](docs/licensing/dimensions-assets.txt) and [star distance references](docs/screens/dimensions.en.md#65--stellar-parallax). The [Three.js license](docs/licensing/three-webgpu-MIT.txt) and the [Chakra Petch font license](docs/licensing/chakra-petch-OFL.txt) are included in the offline archive.
+
+## Atelier collection
+
+Scenes 67 through 72 use original procedural geometry, materials, animations, charts and browser captures. The [Atelier asset notes](docs/licensing/atelier-assets.txt) identify the references for the illustrative turbofan and Saturn models. The collection includes [Three.js](docs/licensing/three-webgpu-MIT.txt), [Chakra Petch](docs/licensing/chakra-petch-OFL.txt) and, for the sailing and roller coaster displays, [Barlow Condensed](docs/licensing/barlow-condensed-OFL.txt). The offline collection includes these license texts.

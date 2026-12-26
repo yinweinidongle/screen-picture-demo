@@ -79,6 +79,7 @@ SERIES = {
     "prism": "棱镜实验室",
     "frontier": "科学前沿",
     "dimensions": "维度",
+    "atelier": "万象",
 }
 
 
@@ -356,6 +357,16 @@ class Builder:
                 style += "\n" + (folder / "prism/controls.css").read_text()
             if series == "dimensions":
                 style += "\n" + (folder / "dimensions/exhibit.css").read_text()
+            if series == "atelier":
+                style += "\n" + (folder / "atelier/instruments.css").read_text()
+                if entry["id"] in ("foiling", "coaster"):
+                    font = safe_path(
+                        "assets/fonts/barlow-condensed-extrabold-italic.ttf"
+                    )
+                    replacements["/*__SPORT_FONT__*/"] = self.resource(
+                        font.read_bytes(), font.stem, "ttf", "font/ttf"
+                    )
+                    extra_notices.append("docs/licensing/barlow-condensed-OFL.txt")
             if series == "frontier":
                 style += "\n" + (folder / "frontier/studio.css").read_text()
             replacements[f"/*__{series.upper()}_CSS__*/"] = style
@@ -720,5 +731,19 @@ class Builder:
                 for key, count in counts.items()
                 if count
             )
+        if counts.get("atelier"):
+            notices.append("docs/licensing/barlow-condensed-OFL.txt")
         self.finish("home.html", content, notices)
-        shutil.copyfile(self.out / "home.html", self.out / "index.html")
+        if self.mode == "web":
+            shutil.copyfile(self.out / "home.html", self.out / "index.html")
+        else:
+            # The standalone Home contains every inline preview. Keep the directory
+            # URL usable without distributing another full copy of that payload.
+            (self.out / "index.html").write_text(
+                '<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                '<title>VIZ / LAB</title><body style="background:#080f19">'
+                '<a style="color:white" href="home.html">VIZ / LAB · 打开作品集</a>'
+                '<script>location.replace("home.html"+location.search+location.hash)</script></html>',
+                encoding="utf-8",
+            )

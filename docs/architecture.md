@@ -10,7 +10,11 @@
 
 `dist/` is generated and ignored by Git. A full build removes files named by the previous build manifest, then writes a fresh manifest with SHA-256 checksums. It does not recursively delete arbitrary output directories. Offline exports still use HTML for linked pages, so download the whole `standalone/` directory for cross-page navigation. Web URLs keep the original `home.html`, `wind.html`, `factory.html`, `population.html` and `inspection.html` paths.
 
+Web builds publish identical `index.html` and `home.html` entry points. In the standalone directory, `index.html` points to its local `home.html` and preserves the query and fragment. This avoids packing the full collection of inline card previews twice. Each collection ZIP includes its own smaller `home.html`, all its pages and their credits.
+
 ## Rendering and lifecycle
+
+Atelier uses `src/shared/atelier/control.js` on top of the Frontier instruments and the Voyage render loop. One state object drives a scene, its readings, camera presets and keyboard-accessible plots. The per-screen simulation modules can be tested without a GPU. Paired landscape and portrait images cover all five views if WebGL 2 is unavailable.
 
 Orbital Relay imports Three.js WebGPU, TSL and GSAP as modules. The builder uses esbuild to bundle its entry only for templates with the Earth bundle marker. Its four globe textures, header and fallback use the same hashed web and embedded offline resource paths as the other screens. [Orbital Relay rendering notes](screens/earth-link.md)
 

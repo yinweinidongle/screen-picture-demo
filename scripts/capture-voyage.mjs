@@ -5,6 +5,7 @@ import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 const root = new URL('../', import.meta.url);
 const voyagePresets = {
   tideport: {
@@ -58,56 +59,74 @@ const voyagePresets = {
 };
 const args = process.argv.slice(2);
 const prism = args[0] === '--prism';
+const atelier = args[0] === '--atelier';
 const dimensions = args[0] === '--dimensions';
 const frontier = args[0] === '--frontier';
-if (prism || frontier || dimensions) args.shift();
-const series = dimensions ? 'dimensions' : frontier ? 'frontier' : prism ? 'prism' : 'voyage';
-const presets = dimensions
-  ? {
-      calibre: {},
-      'drone-ballet': {},
-      cenote: {},
-      tomogram: {},
-      murmuration: {},
-      anamorph: {},
-      kinetic: {},
-      photogram: {},
-      crease: {},
-      dougong: {},
-      parallax: {},
-      hyperspace: {},
-    }
-  : prism
-    ? {
-        pulse: {},
-        caldera: {},
-        singularity: {},
-        floe: { 2: 'phase=11.7', 3: 'day:1' },
-        resonance: {},
-        optica: {},
-        descent: { 1: 'timepoint=14.2', 2: 'timepoint=17.8', 3: 'ghost', 4: 'timepoint=23.1' },
-        span: { 2: 'night', 3: 'night' },
-        relic: {},
-        canopy: {},
-        selvedge: {},
-        orderflow: {},
-      }
+if (prism || frontier || dimensions || atelier) args.shift();
+const series = atelier
+  ? 'atelier'
+  : dimensions
+    ? 'dimensions'
     : frontier
+      ? 'frontier'
+      : prism
+        ? 'prism'
+        : 'voyage';
+const presets = atelier
+  ? {
+      medusa: {},
+      turbofan: {},
+      saturn: {},
+      foiling: {},
+      dahlia: {},
+      coaster: {},
+    }
+  : dimensions
+    ? {
+        calibre: {},
+        'drone-ballet': {},
+        cenote: {},
+        tomogram: {},
+        murmuration: {},
+        anamorph: {},
+        kinetic: {},
+        photogram: {},
+        crease: {},
+        dougong: {},
+        parallax: {},
+        hyperspace: {},
+      }
+    : prism
       ? {
-          'ice-array': {},
-          moire: {},
-          transit: { 1: 'mid' },
-          connectome: {},
-          attosecond: {},
-          heliostat: {},
-          electrolyzer: {},
-          'carbon-vault': {},
-          refinery: {},
-          'ion-cell': {},
-          'research-engine': {},
-          'sky-city': {},
+          pulse: {},
+          caldera: {},
+          singularity: {},
+          floe: { 2: 'phase=11.7', 3: 'day:1' },
+          resonance: {},
+          optica: {},
+          descent: { 1: 'timepoint=14.2', 2: 'timepoint=17.8', 3: 'ghost', 4: 'timepoint=23.1' },
+          span: { 2: 'night', 3: 'night' },
+          relic: {},
+          canopy: {},
+          selvedge: {},
+          orderflow: {},
         }
-      : voyagePresets;
+      : frontier
+        ? {
+            'ice-array': {},
+            moire: {},
+            transit: { 1: 'mid' },
+            connectome: {},
+            attosecond: {},
+            heliostat: {},
+            electrolyzer: {},
+            'carbon-vault': {},
+            refinery: {},
+            'ion-cell': {},
+            'research-engine': {},
+            'sky-city': {},
+          }
+        : voyagePresets;
 const galleryOnly = args.length === 1 && args[0] === '--gallery';
 const selected = galleryOnly ? [] : args.length ? [...new Set(args)] : Object.keys(presets);
 for (const id of selected) assert.ok(Object.hasOwn(presets, id), 'Unknown scene ' + id);
@@ -196,7 +215,7 @@ async function render(browser, id) {
       if (width === 1920) cover = await encode(page, [await page.screenshot()], 'single', 0.902);
       await page.addStyleTag({ content: '[data-hide=true] .exit{display:none}' });
       // Keep the asymmetric camera projection used by the visible dashboard.
-      if (prism || frontier || dimensions)
+      if (prism || frontier || dimensions || atelier)
         await page.addStyleTag({ content: 'main>:not(.world){visibility:hidden!important}' });
       else await action(page, 'hide');
       const count = await page.locator('nav .view').count();
@@ -321,6 +340,40 @@ async function captureHome(page) {
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   }
 }
+// The full-length PNGs also ship at the legacy URLs and in the source archive.
+// Quantise these two documentation previews only. Screens, covers and fallback
+// images retain the colours and resolution of the WebGL renderer.
+function compactPreview(png) {
+  const proc = spawnSync(
+    'ffmpeg',
+    [
+      '-loglevel',
+      'error',
+      '-i',
+      'pipe:0',
+      '-filter_complex',
+      '[0:v]split[a][b];[a]palettegen=reserve_transparent=0[pal];[b][pal]paletteuse=dither=none',
+      '-frames:v',
+      '1',
+      '-compression_level',
+      '9',
+      '-c:v',
+      'png',
+      '-f',
+      'image2pipe',
+      'pipe:1',
+    ],
+    { input: png, maxBuffer: 96 * 1024 * 1024 },
+  );
+  if (proc.error?.code === 'ENOENT') {
+    console.warn('Install ffmpeg for compact full-length gallery screenshots.');
+    return png;
+  }
+  if (proc.error) throw proc.error;
+  assert.equal(proc.status, 0, proc.stderr.toString());
+  assert.ok(proc.stdout.subarray(0, 24).equals(png.subarray(0, 24)), 'PNG dimensions changed');
+  return proc.stdout.length < png.length ? proc.stdout : png;
+}
 // Run after the updated covers have been built into the offline Home page.
 async function gallery(browser) {
   const page = await browser.newPage({
@@ -389,9 +442,9 @@ async function gallery(browser) {
       await page.setViewportSize({ width, height });
       await settle(page);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
-      output.set(name, await captureHome(page));
+      output.set(name, compactPreview(await captureHome(page)));
     }
-    if (prism || frontier || dimensions) {
+    if (prism || frontier || dimensions || atelier) {
       output.set(series + '/portrait.webp', await phoneSheet(browser, ids, 390, 844, 6));
       output.set(series + '/landscape.webp', await phoneSheet(browser, ids, 844, 390, 3));
     }

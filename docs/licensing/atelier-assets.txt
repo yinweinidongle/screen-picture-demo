@@ -1,0 +1,12 @@
+万象 / Atelier · 67–72
+
+All six models, meshes, shader programs, procedural textures, simulated data, original icons and diagrams are by VIZ / LAB contributors under the MIT license (LICENSE). No third-party models, images, training sets, music, telemetry or brand assets are embedded. Browser stills and recordings show the same procedural scenes. The Three.js library and Chakra Petch font retain their accompanying MIT and OFL licenses. The sailboat and roller coaster use the locally bundled Barlow Condensed typeface under the accompanying SIL Open Font License.
+
+Saturn's geometric scale and gravity use rounded values from NASA/JPL and the Planetary Data System.
+https://pds-rings.seti.org/saturn/saturn_tables.html
+https://ssd.jpl.nasa.gov/astro_par.html
+https://ssd.jpl.nasa.gov/planets/phys_par.html
+Turbofan component arrangement is illustrated with reference to NASA Glenn's educational notes.
+https://www.grc.nasa.gov/www/k-12/airplane/aturbf.html
+
+The displays use illustrative simulations. They do not provide operational or engineering specifications.

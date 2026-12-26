@@ -1,0 +1,329 @@
+/* SPDX-License-Identifier: MIT */
+:root {
+  --ink: #fff3da;
+  --accent: #ff6528;
+  --contrast: #fff9ed;
+  --dim: #f8d9bd;
+  --panel: 27 24 42;
+  --radius: 0.48rem;
+  --line: #f3d3b836;
+  --surface: #191721ce;
+  --soft: #ffe4c411;
+  --edge: 2.58rem;
+  --width: 15.3rem;
+  --race: Race, Impact, sans-serif;
+}
+.veil {
+  background: linear-gradient(#180e269f, transparent 17%, transparent 77%, #181326a8);
+}
+
+.identity h1 {
+  font-size: 1.49rem;
+  font-weight: 870;
+  font-style: italic;
+}
+.identity div > span {
+  font: 1.09rem var(--race);
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+.emblem {
+  color: var(--ink);
+  background: var(--accent);
+  border-radius: 0.58rem;
+  padding: 0.26rem;
+  width: 3.13rem;
+  height: 3.13rem;
+  transform: skew(-8deg);
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  color: var(--ink);
+  font-size: 0.817rem;
+  letter-spacing: 0.14em;
+}
+.heading strong {
+  font: 1.52rem var(--race);
+  letter-spacing: 0.04em;
+}
+.heading i {
+  height: 0.9rem;
+  width: 1px;
+  background: #ffe4cd66;
+}
+.tools .key,
+.view-tools .key {
+  border-color: transparent;
+  background: #231a2aaa;
+}
+.tools .stamp {
+  color: var(--ink);
+}
+.instrument {
+  background: linear-gradient(112deg, #201a2adf, #251d28bc);
+  box-shadow: 0 0.81rem 2.65rem #24162c29;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  letter-spacing: 0.11em;
+  font-weight: 600;
+  font-size: 0.99rem;
+}
+.status strong {
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  width: 2.25rem;
+  height: 1.57rem;
+  font: 1.21rem var(--race);
+  transform: skew(-11deg);
+  border-radius: 0.17rem;
+}
+.km {
+  font: 4.67rem/1.21 var(--race);
+  letter-spacing: -0.03em;
+  color: #fff7e3;
+  white-space: nowrap;
+}
+.km small {
+  font: 1.19rem var(--race);
+  color: var(--accent);
+  margin-left: 0.36rem;
+}
+.force {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1rem 0;
+  border-block: 1px dashed var(--line);
+}
+.force .stat {
+  padding: 0;
+  align-items: flex-start;
+  flex: 1;
+  flex-direction: column;
+}
+.force .stat:last-child {
+  padding-left: 1rem;
+  border-left: 1px solid var(--line);
+}
+.force .reading {
+  font: 1.92rem/1 var(--race);
+  white-space: nowrap;
+}
+.force .reading small {
+  font: 1.23rem var(--race);
+  color: var(--dim);
+}
+#plan {
+  height: 5.06rem;
+  margin: 1.11rem 0 0.49rem;
+}
+.mapline {
+  font: 0.76rem var(--mono);
+  color: var(--dim);
+}
+.mapline .reading {
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+.plot .scope {
+  height: 2.54rem;
+}
+.scale {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.067rem;
+  font-size: 0.865rem;
+}
+.scale b {
+  font: 1rem var(--race);
+  margin-left: auto;
+  color: var(--accent);
+}
+.scale span {
+  font-size: 0.71rem;
+  color: var(--dim);
+}
+.scale span:first-child {
+  color: var(--ink);
+  font-size: 0.853rem;
+}
+.mode {
+  padding: 0.26rem 0.93rem;
+  border-radius: 3rem;
+  height: 2.53rem;
+  background: #1d172cc4;
+  gap: 0.52rem;
+}
+.mode[aria-pressed='true'] {
+  background: #ff6024;
+  color: white;
+}
+.again {
+  width: 100%;
+  height: 2.05rem;
+  margin-top: 0.24rem;
+  background: var(--soft);
+  font-size: 0.81rem;
+}
+.again svg {
+  width: 1.03rem;
+}
+.again:hover {
+  color: var(--accent);
+}
+.velocity {
+  display: none;
+}
+.replay .chooser .key {
+  height: 1.84rem;
+  font-family: var(--mono);
+}
+.replay h2 {
+  margin-bottom: 0.64rem;
+}
+@media (min-width: 1021px) and (min-height: 601px) and (min-aspect-ratio: 13/10) {
+  header {
+    height: 6.38rem;
+  }
+  .desk {
+    inset: 6.34rem var(--edge) 9.73rem;
+  }
+  .desk .left {
+    width: 15.71rem;
+  }
+  .desk .right {
+    position: absolute;
+    bottom: -7.89rem;
+    left: 0;
+    width: calc(100% - 10rem);
+  }
+  .scrub {
+    display: flex;
+    align-items: center;
+    gap: 1.69rem;
+    padding: 0.86rem 1.34rem;
+    height: 6.84rem;
+  }
+  .scrub .replay {
+    width: 12.25rem;
+  }
+  .replay h2 {
+    display: none;
+  }
+  .plot {
+    flex: 1;
+    padding-left: 1.56rem;
+    border-left: 1px solid var(--line);
+  }
+  .view-tools {
+    bottom: 3.88rem;
+  }
+  .view-tools .key {
+    height: 2.54rem;
+    width: 2.54rem;
+  }
+  .transport {
+    left: auto;
+    right: var(--edge);
+    top: 47%;
+    bottom: auto;
+    transform: translateY(-50%);
+    gap: 1rem;
+    align-items: flex-end;
+  }
+  nav {
+    flex-direction: column;
+    gap: 0.31rem;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  nav .key {
+    width: 7.06rem;
+    text-align: left;
+    gap: 0.67rem;
+    justify-content: flex-start;
+    border-radius: 0.41rem;
+    background: #221927b8;
+    height: 2.89rem;
+    padding-left: 0.94rem;
+    color: var(--ink);
+    transition: transform 0.33s;
+  }
+  nav .key[aria-pressed='true'] {
+    background: var(--accent);
+    color: white;
+    transform: translateX(-0.64rem);
+  }
+  nav .key:hover {
+    background-color: #211726df;
+  }
+  nav i {
+    width: 74%;
+    height: 1px;
+    margin: 0.431rem 0;
+  }
+  .mode {
+    width: 7.06rem;
+    margin-right: 0.34rem;
+    border: 1px solid #ffe4bb72;
+  }
+}
+@media (max-width: 1020px), (max-height: 600px), (max-aspect-ratio: 13/10) {
+  .heading {
+    display: none;
+  }
+  .identity h1 {
+    font-size: 1.16rem;
+  }
+  .identity div > span {
+    font-size: 0.78rem;
+  }
+  .replay .chooser .key,
+  .again {
+    height: 3rem;
+  }
+  .plot {
+    margin-top: 2rem;
+  }
+  .plot .scope {
+    height: 6rem;
+  }
+  .velocity {
+    display: block;
+    background: var(--surface);
+    font: 1.36rem var(--race);
+    padding: 0.46rem 0.91rem;
+    border-radius: 2rem;
+  }
+  .subdock {
+    gap: 0.38rem;
+  }
+  nav .key[aria-pressed='true'] {
+    background: var(--accent);
+    color: white;
+  }
+}
+@media (max-height: 498px) {
+  .subdock {
+    position: fixed;
+    bottom: 3.34rem;
+    right: 0.35rem;
+  }
+  .velocity {
+    display: none;
+  }
+  .mode {
+    height: 2rem;
+  }
+}
